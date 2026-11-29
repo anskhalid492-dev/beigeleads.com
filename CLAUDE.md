@@ -1619,3 +1619,5 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 - Hero copy (29 Nov 2026, owner, amends §38/§39): home H1 "Your next customer is on a list. Let's find the right one for you." (two lines, text-5xl/sm:7xl) and description "Discover ready-made email databases for your ideal prospect. Preview the contacts, and start building your next B2B campaigns." The kicker pill and co-pilot are unchanged.
 
 - Hero second line (29 Nov 2026, owner): now "Let's find the right one for you."
+
+- Hero H1 (29 Nov 2026, owner, replaces the two notes above): "Buy the data you need. / Leave subscriptions behind." Description unchanged.

@@ -112,9 +112,9 @@ export default async function Home() {
             THE SMARTER WAY TO FIND BUSINESS CONTACT LISTS
           </p>
           <h1 className="hero-in display mt-6 text-5xl text-sand-50 sm:text-7xl" style={{ animationDelay: "80ms" }}>
-            Your next customer is on a list.
+            Buy the data you need.
             <br />
-            Let&apos;s find the right one for you.
+            Leave subscriptions behind.
           </h1>
           <p className="hero-in mx-auto mt-5 max-w-2xl text-lg text-sand-100" style={{ animationDelay: "160ms" }}>
             Discover ready-made email databases for your ideal prospect. Preview the contacts, and start building your next B2B campaigns.
