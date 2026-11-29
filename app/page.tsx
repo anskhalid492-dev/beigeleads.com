@@ -111,13 +111,13 @@ export default async function Home() {
           <p className="hero-in mx-auto inline-block rounded-full border border-sand-200/30 px-4 py-1.5 text-xs font-semibold tracking-wide text-sand-100" style={{ animationDelay: "0ms" }}>
             THE SMARTER WAY TO FIND BUSINESS CONTACT LISTS
           </p>
-          <h1 className="hero-in display mt-6 text-6xl text-sand-50 sm:text-8xl" style={{ animationDelay: "80ms" }}>
-            Find the right leads.
+          <h1 className="hero-in display mt-6 text-5xl text-sand-50 sm:text-7xl" style={{ animationDelay: "80ms" }}>
+            Your next customer is on a list.
             <br />
-            Own the list.
+            Let&apos;s find it.
           </h1>
           <p className="hero-in mx-auto mt-5 max-w-2xl text-lg text-sand-100" style={{ animationDelay: "160ms" }}>
-            Search ready-made business contact lists by industry and location. Preview available data, pay once, or request a custom list built around your prospects.
+            Discover ready-made email databases for your ideal prospect. Preview the contacts, and start building your next B2B campaigns.
           </p>
           <div className="hero-in mt-10" style={{ animationDelay: "240ms" }}><Copilot /></div>
           <p className="mt-12 text-sm text-sand-200">One-time purchase · No subscription · No account · Masked sample on every list page</p>

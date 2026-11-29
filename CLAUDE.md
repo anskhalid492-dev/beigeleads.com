@@ -1615,3 +1615,5 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 - Every provider statement is a shortened restatement of the facts already in `lib/compare-data.ts`; no new competitor claims. The owner's brief was cut off after "Replace long paragraphs with concise statements", so anything after that point was not received. Browser-checked at 1280 and 375 px (no horizontal scroll). Not checked: Lighthouse, screen reader.
 
 - Update (29 Nov 2026, amends §175): the "Recurring plans." card's logo row shows Apollo, ZoomInfo and Lusha only (owner request); UpLead stays in the comparison rows and the full-comparison links.
+
+- Hero copy (29 Nov 2026, owner, amends §38/§39): home H1 "Your next customer is on a list. Let's find it." (two lines, text-5xl/sm:7xl) and description "Discover ready-made email databases for your ideal prospect. Preview the contacts, and start building your next B2B campaigns." The kicker pill and co-pilot are unchanged.
