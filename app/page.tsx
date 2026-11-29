@@ -114,7 +114,7 @@ export default async function Home() {
           <h1 className="hero-in display mt-6 text-5xl text-sand-50 sm:text-7xl" style={{ animationDelay: "80ms" }}>
             Your next customer is on a list.
             <br />
-            Let&apos;s find it.
+            Let&apos;s find the right one for you.
           </h1>
           <p className="hero-in mx-auto mt-5 max-w-2xl text-lg text-sand-100" style={{ animationDelay: "160ms" }}>
             Discover ready-made email databases for your ideal prospect. Preview the contacts, and start building your next B2B campaigns.
