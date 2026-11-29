@@ -61,8 +61,8 @@ export function CompareMatrix() {
 
           <div className="flex flex-col justify-between rounded-[2rem] border border-sand-300 bg-white p-8 sm:p-10">
             <div>
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Apollo, ZoomInfo, Lusha and UpLead">
-                {VENDORS.map((v) => (
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Apollo, ZoomInfo and Lusha">
+                {VENDORS.filter((v) => v.slug !== "uplead").map((v) => (
                   <li key={v.slug} className="flex items-center gap-2"><Mark slug={v.slug} size={32} /><span className="text-sm font-bold text-forest-900">{v.name}</span></li>
                 ))}
               </ul>
