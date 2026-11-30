@@ -13,5 +13,11 @@ export const solutionFocus: Record<string, { audience: string; focus: string }> 
   "ecommerce-market-research": { audience: "e-commerce teams", focus: "e-commerce" },
   "influencer-marketing": { audience: "creator marketers", focus: "influencer marketing" },
   "business-expansion": { audience: "expanding businesses", focus: "expansion" },
+  "web-design-agencies": { audience: "web design agencies", focus: "web design" },
+  "seo-agencies": { audience: "SEO agencies", focus: "SEO" },
+  "recruitment-agencies": { audience: "recruitment agencies", focus: "recruitment agency" },
+  "saas-companies": { audience: "SaaS companies", focus: "SaaS" },
+  "payment-providers": { audience: "payment providers", focus: "merchant sales" },
+  "commercial-cleaning-companies": { audience: "cleaning companies", focus: "commercial cleaning" },
 };
 export const getFocus = (slug: string) => solutionFocus[slug] ?? { audience: "teams", focus: "outreach" };

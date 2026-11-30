@@ -1621,3 +1621,9 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 - Hero second line (29 Nov 2026, owner): now "Let's find the right one for you."
 
 - Hero H1 (29 Nov 2026, owner, replaces the two notes above): "Buy the data you need. / Leave subscriptions behind." Description unchanged.
+
+## 176. Six audience solution pages (30 Nov 2026) — extends section 23/27
+
+- Owner request: dedicated SEO landing pages `/solutions/web-design-agencies`, `seo-agencies`, `recruitment-agencies`, `saas-companies`, `payment-providers`, `commercial-cleaning-companies`. They live in ONE file, `lib/solutions-agencies.ts` (full `Solution` objects incl. 5 pains, 5 applications, exactly 7 FAQs each), appended to `solutions` in `lib/solutions.ts` (so the existing template, sitemap, SEO registry and /solutions landing pick them up; footer still shows the first 6). New icons (Palette, SearchCheck, Cloud, CreditCard, SprayCan) and `solutionFocus` entries added. Header Solutions menu NOT changed (it is a fixed 12-slot grid).
+- Honesty: no stats, no counts, no claim that a niche list exists (pages point to /lists and /request-category; hero cards show real catalog lists via `solutionProducts`). Payment-provider and calling answers say rules vary and this is not legal advice. `recruitment-agencies` overlaps `recruitment-staffing`; it is written for agency owners/desk heads (routine, territory split) and says so in an FAQ. Consider canonical/redirect if Search Console shows cannibalisation.
+- Not browser-checked by eye (dev render: all six 200, one H1 each); full build not run.

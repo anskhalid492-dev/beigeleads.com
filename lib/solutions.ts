@@ -4,6 +4,7 @@
 import { solutionFaqs } from "./solution-faqs";
 import { solutionCopy, type Pain } from "./solution-copy";
 import { FIELDS } from "./catalog";
+import { agencySolutions } from "./solutions-agencies";
 
 export type Field = (typeof FIELDS)[number];
 
@@ -12,7 +13,7 @@ export type Solution = {
   name: string;
   /** shown in the footer and on cards */
   navName: string;
-  icon: "Target" | "MailPlus" | "Crosshair" | "Presentation" | "ChartColumn" | "Store" | "HeartPulse" | "House" | "UsersRound" | "ShoppingCart" | "Sparkles" | "Compass";
+  icon: "Target" | "Palette" | "SearchCheck" | "Cloud" | "CreditCard" | "SprayCan" | "MailPlus" | "Crosshair" | "Presentation" | "ChartColumn" | "Store" | "HeartPulse" | "House" | "UsersRound" | "ShoppingCart" | "Sparkles" | "Compass";
   tagline: string;
   seoTitle: string;
   seoDescription: string;
@@ -705,10 +706,10 @@ const base: readonly Omit<Solution, "faqs" | "pains">[] = [
   },
 ];
 
-export const solutions: readonly Solution[] = base.map((s) => {
+export const solutions: readonly Solution[] = [...base.map((s) => {
   const copy = solutionCopy[s.slug];
   if (!copy) throw new Error(`Missing solution copy for ${s.slug}`);
   return { ...s, ...copy, faqs: solutionFaqs[s.slug] ?? [] };
-});
+}), ...agencySolutions];
 
 export const getSolution = (slug: string) => solutions.find((s) => s.slug === slug);
