@@ -49,18 +49,38 @@ function Tile({ name, d, size, dark }: { name: string; d: Detail | null; size: n
   );
 }
 
-function Profile({ name, d, glance, us }: { name: string; d: Detail | null; glance: Detail["glance"]; us?: boolean }) {
-  const rows: [string, string][] = [["Model", glance.model], ["Price", glance.price], ["Try first", glance.trial], ["Best for", glance.best]];
+function Versus({ them, d }: { them: string; d: Detail }) {
+  const rows: [string, string, string][] = [
+    ["Model", US_GLANCE.model, d.glance.model], ["Price", US_GLANCE.price, d.glance.price],
+    ["Try first", US_GLANCE.trial, d.glance.trial], ["Best for", US_GLANCE.best, d.glance.best],
+  ];
+  const grid = "grid grid-cols-2 md:grid-cols-[8rem_1fr_1fr]";
   return (
-    <article className={`rounded-3xl p-6 ${us ? "bg-forest-900 text-sand-100" : "border border-sand-200 bg-white"}`}>
-      <header className="flex items-center gap-4">
-        <Tile name={name} d={d} size={56} dark={us} />
-        <div><h3 className={`text-xl font-extrabold ${us ? "text-sand-50" : "text-forest-900"}`}>{name}</h3><p className="text-sm">{glance.desc}</p></div>
-      </header>
-      <dl className={`mt-5 divide-y text-sm ${us ? "divide-forest-700" : "divide-sand-200"}`}>
-        {rows.map(([k, v]) => (<div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3 py-2.5"><dt className={us ? "text-sand-300" : "text-forest-500"}>{k}</dt><dd className={`font-semibold ${us ? "text-sand-50" : "text-forest-900"}`}>{first(v, 80)}</dd></div>))}
-      </dl>
-    </article>
+    <div className="mt-8 overflow-hidden rounded-3xl border border-sand-200 bg-white">
+      <div className={grid}>
+        <div className="hidden bg-sand-100 md:block" />
+        <header className="flex flex-col gap-3 bg-forest-900 p-5 text-sand-100 sm:flex-row sm:items-center sm:p-6">
+          <Tile name="BeigeLeads" d={null} size={52} />
+          <div><h3 className="text-lg font-extrabold text-sand-50 sm:text-xl">BeigeLeads</h3><p className="text-sm">{US_GLANCE.desc}</p></div>
+        </header>
+        <header className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:p-6">
+          <Tile name={them} d={d} size={52} />
+          <div><h3 className="text-lg font-extrabold text-forest-900 sm:text-xl">{them}</h3><p className="text-sm">{d.glance.desc}</p></div>
+        </header>
+      </div>
+      {rows.map(([k, u, t]) => (
+        <div key={k} className={`${grid} border-t border-sand-200`}>
+          <div className="col-span-2 bg-sand-100 px-5 pb-1 pt-3 text-xs font-bold text-forest-500 md:col-span-1 md:flex md:items-center md:py-4 md:text-sm">{k}</div>
+          <div className="border-t border-forest-700 bg-forest-900 px-5 py-4 text-sm font-semibold text-sand-50 md:border-t-0">{u}</div>
+          <div className="px-5 py-4 text-sm font-semibold text-forest-900">{t}</div>
+        </div>
+      ))}
+      <div className={`${grid} border-t border-sand-200`}>
+        <div className="col-span-2 bg-sand-100 px-5 pb-1 pt-3 text-xs font-bold text-forest-500 md:col-span-1 md:flex md:items-center md:py-4 md:text-sm">Pick it if</div>
+        <p className="border-t border-forest-700 bg-forest-100 px-5 py-4 text-sm md:border-t-0"><strong>BeigeLeads</strong> {first(d.verdict.us, 220).toLowerCase()}</p>
+        <p className="bg-sand-50 px-5 py-4 text-sm"><strong>{them}</strong> {first(d.verdict.them, 220).toLowerCase()}</p>
+      </div>
+    </div>
   );
 }
 
@@ -96,14 +116,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
         <section id="overview" className={sec} aria-labelledby="overview-h">
           <h2 id="overview-h" className={h2}>Overview</h2>
           <p className={sub}>Two ways to buy business contacts, side by side.</p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <Profile name="BeigeLeads" d={null} glance={US_GLANCE} us />
-            <Profile name={them} d={d} glance={d.glance} />
-          </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <p className="rounded-2xl bg-forest-100 p-4 text-sm"><strong>Pick BeigeLeads if</strong> {first(d.verdict.us, 140).toLowerCase()}</p>
-            <p className="rounded-2xl bg-sand-100 p-4 text-sm"><strong>Pick {them} if</strong> {first(d.verdict.them, 140).toLowerCase()}</p>
-          </div>
+          <Versus them={them} d={d} />
         </section>
 
         {/* Pricing */}
@@ -111,7 +124,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
           <div className={sec}>
             <h2 id="pricing-h" className={h2}>Pricing</h2>
             <p className={sub}>What {them} charges, and what BeigeLeads charges.</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {d.plans.map((p) => (
                 <li key={p.name} className={`${card} flex flex-col`}>
                   <h3 className="text-sm font-bold text-forest-500">{p.name}</h3>
@@ -145,9 +158,9 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
         <section id="coverage" className={sec} aria-labelledby="coverage-h">
           <h2 id="coverage-h" className={h2}>Data and coverage</h2>
           <p className={sub}>What each side covers, and which data points you get.</p>
-          {d.coverage.length > 0 && <ul className="mt-8 grid gap-4 md:grid-cols-3">{d.coverage.map((t) => <li key={t} className={`${card} flex gap-3 text-sm leading-relaxed`}><Check className="mt-0.5 size-4 shrink-0 text-forest-500" aria-hidden />{t}</li>)}</ul>}
+          {d.coverage.length > 0 && <ul className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-3">{d.coverage.map((t) => <li key={t} className={`${card} flex gap-3 text-sm leading-relaxed`}><Check className="mt-0.5 size-4 shrink-0 text-forest-500" aria-hidden />{t}</li>)}</ul>}
           <h3 className="mt-12 text-center text-2xl font-bold text-forest-900">Data points, one by one</h3>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {d.dataPoints.map((p) => {
               const u = US_POINTS[p.name];
               const row = (who: string, s: Avail, note?: string, us?: boolean) => (
@@ -157,7 +170,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
                 </div>
               );
               return (
-                <li key={p.name} className={`${card} space-y-2 !p-4`}>
+                <li key={p.name} className={`${card} flex h-full flex-col justify-between gap-2 !p-4`}>
                   <h4 className="font-bold text-forest-900">{p.name}</h4>
                   {row("BeigeLeads", u?.s ?? "nd", u?.note, true)}
                   {row(them, p.them.s, p.them.note)}
@@ -174,7 +187,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
           <div className={sec}>
             <h2 id="quality-h" className={h2}>Data quality</h2>
             <p className={sub}>These are each provider&apos;s own claims. We have not tested accuracy for either side.</p>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-2">
               <div className={card}><h3 className="text-lg font-bold text-forest-900">{them} says</h3>{d.provider.length ? <ul className="mt-3 space-y-2 text-sm">{d.provider.map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest-500" aria-hidden />{t}</li>)}</ul> : <p className="mt-3 text-sm">Not verified yet.</p>}</div>
               <div className={dark}><h3 className="text-lg font-bold text-sand-50">BeigeLeads says</h3><ul className="mt-3 space-y-2 text-sm">{["Every email checked by our team", "Databases refreshed every 90 days", "Bounces above 5% replaced"].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest-300" aria-hidden />{t}</li>)}</ul><p className="mt-4 text-sm"><Link href="/data-sources" className="underline">Data sources</Link> · <Link href="/verification" className="underline">Verification</Link></p></div>
             </div>
@@ -185,7 +198,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
         <section id="features" className={sec} aria-labelledby="features-h">
           <h2 id="features-h" className={h2}>Feature comparison</h2>
           <p className={sub}>36 features in 11 groups, side by side.</p>
-          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          <div className="mt-8 grid auto-rows-fr gap-4 lg:grid-cols-2">
             {FEATURE_GROUPS.map((g) => (
               <article key={g.id} className={`${card} !p-5`}>
                 <h3 className="text-lg font-bold text-forest-900">{g.title} <span className="text-sm font-normal text-forest-500">{g.items.length} features</span></h3>
@@ -217,7 +230,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
           <div className={sec}>
             <h2 id="purchasing-h" className={h2}>How buying works</h2>
             <p className={sub}>From first click to a file you can use.</p>
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="mt-8 grid auto-rows-fr gap-6 lg:grid-cols-2">
               {([["BeigeLeads", US_JOURNEY, true], [them, d.journey, false]] as const).map(([n, steps, us]) => (
                 <div key={n}>
                   <h3 className="mb-3 text-xl font-bold text-forest-900">{n}</h3>
@@ -229,7 +242,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
                 </div>
               ))}
             </div>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-2">
               <article className={`${card} text-sm leading-relaxed`}>
                 <h3 className="text-lg font-bold text-forest-900">Ownership and licensing</h3>
                 <p className="mt-3"><strong>BeigeLeads.</strong> You keep the file for your own lawful outreach. See <Link href="/legal/lawful-use" className="underline">lawful use</Link> and <Link href="/legal/terms" className="underline">terms</Link>.</p>
@@ -247,7 +260,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
         <section id="limitations" className={sec} aria-labelledby="limit-h">
           <h2 id="limit-h" className={h2}>Pros and cons</h2>
           <p className={sub}>The good and the limits of each, plainly.</p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-2">
             <div className={card}>
               <h3 className="text-xl font-bold text-forest-900">{them}</h3>
               <ul className="mt-4 space-y-2 text-sm">{d.pros.slice(0, 4).map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest-500" aria-hidden />{first(t, 100)}</li>)}{d.cons.slice(0, 4).map((t) => <li key={t} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0 text-forest-900" aria-hidden />{first(t, 100)}</li>)}</ul>
@@ -264,7 +277,7 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
           <div className={sec}>
             <h2 id="use-h" className={h2}>Use cases</h2>
             <p className={sub}>Which one fits the job you have.</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {USE.map(([k, title, match]) => {
                 const recs = recommend([...match], 1);
                 const p = recs[0];

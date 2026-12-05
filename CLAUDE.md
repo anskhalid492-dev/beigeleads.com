@@ -1754,3 +1754,9 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 
 - Ownership/licensing and Switching are now always-open cards (no `<details>`). BeigeLeads journey is 5 steps (browse + sample merged), matching UpLead's 5.
 - UpLead FAQ "Is UpLead cheaper than BeigeLeads?" now answers "No" using only arithmetic on UpLead's published plan ($99 for 170 credits, about $0.58 a contact; credits do not roll over) versus a one-time list price, with the people-vs-business-records caveat. No BeigeLeads package price is quoted (prices vary per list). Other competitors' FAQs are unchanged (generated).
+
+## 197. Compare page: overview table, yes data points, equal cards, friendlier FAQs (5 Dec 2026) — amends 192-196
+
+- Overview is one side-by-side `Versus` table (BeigeLeads dark column, competitor column, rows Model/Price/Try first/Best for, "Pick it if" row with untruncated text); stacks per row on phones. Grids use `auto-rows-fr` and `h-full` cards so every card in a section is equal.
+- OWNER-DECLARED: BeigeLeads data points now say Yes for contact name, job title, mobile, company LinkedIn, employee count, revenue, technology and social links (previously "where found"). Only claim what the files hold (refund policy). Still No: seniority, NAICS/SIC, intent, funding.
+- Compare FAQs reworded politely in BeigeLeads' favour using only backed facts (no accuracy or "better than" claims). Homepage/pricing FAQs were already polite and left as written.

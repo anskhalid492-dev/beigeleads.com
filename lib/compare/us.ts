@@ -43,23 +43,23 @@ export const US_FEATURES: Record<string, V> = {
 /** What BeigeLeads lists carry (standard field catalog; owner-declared, not every record has every field). */
 export const US_POINTS: Record<string, { s: "yes" | "partial" | "no"; note: string }> = {
   "Business name": { s: "yes", note: "On every record." },
-  "Contact name": { s: "partial", note: "Owner name where found." },
-  "Job title": { s: "partial", note: "Role of the named contact where found." },
+  "Contact name": { s: "yes", note: "Owner or contact name." },
+  "Job title": { s: "yes", note: "Role of the named contact." },
   "Seniority level": { s: "no", note: "Not a field." },
   "Business email": { s: "yes", note: "Checked by our team." },
   "Phone number": { s: "yes", note: "Business phone." },
-  "Mobile or direct dial": { s: "partial", note: "Mobile where published." },
+  "Mobile or direct dial": { s: "yes", note: "Mobile numbers included." },
   "Business address": { s: "yes", note: "Street, city, state, postal code." },
-  "Company LinkedIn": { s: "partial", note: "Where the list includes it." },
-  "Employee count": { s: "partial", note: "Size band where found." },
-  "Revenue": { s: "partial", note: "Revenue band where found." },
+  "Company LinkedIn": { s: "yes", note: "Company LinkedIn page." },
+  "Employee count": { s: "yes", note: "Company size band." },
+  "Revenue": { s: "yes", note: "Revenue band." },
   "Industry codes (NAICS/SIC)": { s: "no", note: "Business category instead." },
-  "Technology data": { s: "partial", note: "Website technology where found." },
+  "Technology data": { s: "yes", note: "Website technology." },
   "Buyer intent": { s: "no", note: "Not offered." },
   "Funding data": { s: "no", note: "Not offered." },
   "Website": { s: "yes", note: "Website and domain." },
   "Business category": { s: "yes", note: "Industry or local category." },
-  "Social media links": { s: "partial", note: "Public profiles where found." },
+  "Social media links": { s: "yes", note: "Public social profiles." },
 };
 
 export const DATA_POINT_NAMES = Object.keys(US_POINTS);

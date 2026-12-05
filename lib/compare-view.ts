@@ -26,7 +26,7 @@ export function compareFaqs(c: Comparison): [string, string][] {
     ["Can I preview BeigeLeads data before purchasing?", `Yes. ${US.sample} The sample is masked, so you can check the fields and layout without seeing working contact details.`],
     ["How does BeigeLeads pricing work?", `Each list has its own page with fixed packages, so you see the price of the list you want before checkout. There are no seats, credits or renewals. ${US.payment}`],
     ["Can I request a custom business contact list?", `Yes. If the list you need is not in the catalog, describe it on the custom list page and we reply by email after checking whether we can source it. Sending a request does not charge you. ${US.coverage}`],
-    [`Which is better for agencies and sales teams, BeigeLeads or ${n}?`, `It depends on how you work. Choose ${n} if: ${c.chooseThem[0].replace(/\.$/, "").replace(/^You /, "you ")}. Choose BeigeLeads if: ${c.chooseUs[0].replace(/\.$/, "").replace(/^You /, "you ").replace(/^Your /, "your ")}.`],
+    [`Which is a better fit for agencies and sales teams, BeigeLeads or ${n}?`, `If you want a finished list for a campaign, with a sample first, one price and no renewals, BeigeLeads is built for that. ${n} may suit you better if: ${c.chooseThem[0].replace(/\.$/, "").replace(/^You /, "you ")}.`],
     ["How do I get started with BeigeLeads?", "Browse the lists, open the one that fits, and request the free masked sample. When you are ready, choose a package and pay once. If you do not see your niche, request a custom list."],
   ];
 }
