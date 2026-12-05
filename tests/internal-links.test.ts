@@ -96,3 +96,12 @@ describe("contextual links", () => {
     expect(hasAnchor(d, "suppression list")).toBe(true); expect(hasAnchor(d, "Healthcare email lists")).toBe(true);
   });
 });
+
+import { orphanRecovery } from "@/lib/seo/links/clusters";
+describe("orphan recovery", () => {
+  it("points an orphan at its cluster hub when the hub exists", () => {
+    const pages = [pg("/lists/healthcare-lists", []), pg("/lists/dentists-us", [], { h1: "Dentists" })];
+    expect(orphanRecovery(["/lists/dentists-us"], pages)[0].from).toBe("/lists/healthcare-lists");
+    expect(orphanRecovery(["/pricing"], pages)[0].from).toBe("/lists");
+  });
+});

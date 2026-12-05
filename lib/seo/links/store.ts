@@ -32,21 +32,43 @@ export async function buildTargets(env: Env): Promise<LinkTarget[]> {
   return t;
 }
 
+async function scanRow(env: Env, targets: LinkTarget[], r: { id: number; slug: string; title: string; kind: string }): Promise<number> {
+  const kind = asKind(r.kind); const path = `${KINDS[kind].pub}/${r.slug}`;
+  const doc = await readBody(env, r.id).catch(() => null); if (!doc) return 0;
+  const taken = new Set(((await env.DB.prepare("SELECT target_path FROM link_suggestions WHERE source_path = ?").bind(path).all<{ target_path: string }>()).results ?? []).map((x) => x.target_path));
+  let added = 0;
+  for (const o of findOpportunities({ path, title: r.title, doc }, targets, taken)) {
+    const res = await env.DB.prepare("INSERT OR IGNORE INTO link_suggestions (source_kind, source_id, source_path, target_path, anchor, score, reasons, context, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?, 'suggested', ?, ?)").bind(kind, r.id, path, o.href, o.anchor, o.score, JSON.stringify(o.reasons), o.context, now(), now()).run();
+    if (res.meta.changes) added++;
+  }
+  return added;
+}
+
 /** Scan published articles, guides and case studies for places to link. Existing suggestions are never overwritten. */
 export async function scan(env: Env): Promise<{ posts: number; added: number }> {
   const targets = await buildTargets(env);
   const rows = (await env.DB.prepare("SELECT id, slug, title, kind FROM blog_posts WHERE status = 'published' LIMIT 400").all<{ id: number; slug: string; title: string; kind: string }>()).results ?? [];
   let added = 0;
-  for (const r of rows) {
-    const kind = asKind(r.kind); const path = `${KINDS[kind].pub}/${r.slug}`;
-    const doc = await readBody(env, r.id).catch(() => null); if (!doc) continue;
-    const taken = new Set(((await env.DB.prepare("SELECT target_path FROM link_suggestions WHERE source_path = ?").bind(path).all<{ target_path: string }>()).results ?? []).map((x) => x.target_path));
-    for (const o of findOpportunities({ path, title: r.title, doc }, targets, taken)) {
-      const res = await env.DB.prepare("INSERT OR IGNORE INTO link_suggestions (source_kind, source_id, source_path, target_path, anchor, score, reasons, context, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?, 'suggested', ?, ?)").bind(kind, r.id, path, o.href, o.anchor, o.score, JSON.stringify(o.reasons), o.context, now(), now()).run();
-      if (res.meta.changes) added++;
-    }
-  }
+  for (const r of rows) added += await scanRow(env, targets, r);
   return { posts: rows.length, added };
+}
+
+export async function autoEnabled(env: Env): Promise<boolean> {
+  try { const r = await env.DB.prepare("SELECT value FROM system_settings WHERE key = 'links.auto'").first<{ value: string }>(); return r?.value !== "off"; } catch { return true; }
+}
+export async function setAuto(env: Env, on: boolean, actor: string) {
+  await env.DB.prepare("INSERT INTO system_settings (key, value, updated_by) VALUES ('links.auto', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = unixepoch()").bind(on ? "on" : "off", actor).run();
+}
+
+/** Called after an article is published. Only ever ADDS suggestions for review; never changes content, never throws. */
+export async function scanAfterPublish(env: Env, id: number): Promise<void> {
+  try {
+    if (!(await linksReady(env)) || !(await autoEnabled(env))) return;
+    const r = await env.DB.prepare("SELECT id, slug, title, kind FROM blog_posts WHERE id = ? AND status = 'published'").bind(id).first<{ id: number; slug: string; title: string; kind: string }>();
+    if (!r) return;
+    const added = await scanRow(env, await buildTargets(env), r);
+    if (added) await writeAudit(env, "auto-linking", "Internal link scan on publish", `${r.slug}: ${added} new suggestion${added === 1 ? "" : "s"}`);
+  } catch { /* the engine must never block publishing */ }
 }
 
 export async function list(env: Env, status?: string): Promise<Suggestion[]> {

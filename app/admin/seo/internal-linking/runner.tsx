@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Badge, Empty, Panel } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { analyzeGraph } from "@/lib/seo/links/graph";
-import { analyzeClusters } from "@/lib/seo/links/clusters";
+import { analyzeClusters, orphanRecovery } from "@/lib/seo/links/clusters";
 import type { CrawledPage } from "@/lib/seo/links/types";
 import { linkCrawlBatchAction, linkTargetsAction } from "../actions";
 
@@ -81,7 +81,7 @@ export function LinkRunner() {
           </div>
 
           {view === "orphans" && (orphans.length === 0 ? <Empty title="No orphans" text="Every sitemap page has at least one internal link pointing to it." /> : (
-            <Panel title="Pages no other page links to"><ul className="divide-y divide-sand-200 text-sm">{orphans.map((n) => <li key={n.path} className="flex items-center justify-between gap-3 px-5 py-2"><span className="font-mono text-xs font-bold text-forest-900">{n.path}</span><Badge tone="mute">{n.type}</Badge></li>)}</ul></Panel>
+            <Panel title="Pages no other page links to"><ul className="divide-y divide-sand-200 text-sm">{orphanRecovery(orphans.map((n) => n.path), pages).map((f, i) => <li key={f.path} className="px-5 py-2"><span className="font-mono text-xs font-bold text-forest-900">{f.path}</span> <Badge tone="mute">{orphans[i].type}</Badge><p className="mt-1 text-xs">Suggested: link from <span className="font-mono">{f.from}</span>. {f.why}</p></li>)}</ul></Panel>
           ))}
           {view === "bad" && (report.bad.length === 0 ? <Empty title="No broken or redirected links" text="Every checked link points to a page that answers 200." /> : (
             <Panel title="Links to fix"><ul className="divide-y divide-sand-200 text-sm">{report.bad.slice(0, 300).map((b, i) => <li key={i} className="px-5 py-2"><Badge tone={b.kind === "broken" ? "bad" : "mute"}>{b.kind === "broken" ? `HTTP ${b.status}` : `Redirect ${b.status}`}</Badge> <span className="font-mono text-xs">{b.from}</span> → <span className="font-mono text-xs font-bold">{b.to}</span>{b.redirectTo ? <> (goes to <span className="font-mono text-xs">{b.redirectTo}</span>)</> : null} <span className="text-xs text-forest-700">anchor: “{b.anchor || "(image/empty)"}”</span></li>)}</ul></Panel>

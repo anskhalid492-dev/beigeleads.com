@@ -73,3 +73,16 @@ export function topicLinksFor(path: string, h1 = ""): { own: TopicLink | null; r
   const related = (id ? RELATED[id] ?? [] : ["business-email", "cold-email"]).map(mk);
   return { own: own && own.href !== path ? own : null, related: related.filter((r) => r.href !== path) };
 }
+
+export type OrphanFix = { path: string; from: string; why: string };
+/** For each orphan, the page that should link to it: its cluster hub if that page exists, else the lists hub. A suggestion only; editorial links need approval. */
+export function orphanRecovery(orphans: string[], pages: CrawledPage[]): OrphanFix[] {
+  const ok = new Set(pages.filter((p) => p.status === 200).map((p) => p.path));
+  const byPath = new Map(pages.map((p) => [p.path, p]));
+  return orphans.map((path) => {
+    const id = clusterOf(path, byPath.get(path)?.h1 ?? "");
+    const hub = CLUSTERS.find((c) => c.id === id)?.hub;
+    if (hub && hub !== path && ok.has(hub)) return { path, from: hub, why: `Add it to the ${CLUSTERS.find((c) => c.id === id)!.name} hub, where visitors already look for this topic.` };
+    return { path, from: "/lists", why: "No cluster hub found for this page; add it to the lists directory or a related page." };
+  });
+}

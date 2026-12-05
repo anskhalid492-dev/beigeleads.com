@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { requireAdmin } from "@/lib/admin/require-admin";
-import { decide, scan, writeAudit } from "@/lib/seo/links/store";
+import { decide, scan, setAuto, writeAudit } from "@/lib/seo/links/store";
 
 type R = { ok: boolean; message: string };
 export async function scanAction(): Promise<R> {
@@ -22,4 +22,14 @@ export async function decideAction(id: number, status: "approved" | "rejected" |
     if (r.ok) { await writeAudit(env, admin.email, `Internal link ${status}`, `suggestion ${id}`).catch(() => {}); revalidatePath("/admin/seo/internal-linking/opportunities"); }
     return r;
   } catch { return { ok: false, message: "Could not save the decision." }; }
+}
+
+export async function setAutoAction(on: boolean): Promise<R> {
+  try {
+    const admin = await requireAdmin(); const env = getCloudflareContext().env;
+    await setAuto(env, !!on, admin.email);
+    await writeAudit(env, admin.email, "Auto-scan on publish", on ? "on" : "off").catch(() => {});
+    revalidatePath("/admin/seo/internal-linking/opportunities");
+    return { ok: true, message: on ? "New articles are scanned when published." : "Scanning on publish is off." };
+  } catch { return { ok: false, message: "Could not save the setting." }; }
 }

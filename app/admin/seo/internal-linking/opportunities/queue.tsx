@@ -3,10 +3,10 @@ import { useState, useTransition } from "react";
 import { Badge, Empty, Panel } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import type { Suggestion } from "@/lib/seo/links/store";
-import { decideAction, scanAction } from "./actions";
+import { decideAction, scanAction, setAutoAction } from "./actions";
 
 const FILTERS = ["suggested", "approved", "rejected", "rolled_back"] as const;
-export function Queue({ items }: { items: Suggestion[] }) {
+export function Queue({ items, auto }: { items: Suggestion[]; auto: boolean }) {
   const [view, setView] = useState<(typeof FILTERS)[number]>("suggested");
   const [msg, setMsg] = useState("");
   const [edit, setEdit] = useState<Record<number, string>>({});
@@ -21,6 +21,7 @@ export function Queue({ items }: { items: Suggestion[] }) {
           <Button disabled={pending} onClick={() => run(scanAction)}>{pending ? "Working…" : "Scan for opportunities"}</Button>
         </div>
       </Panel>
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" defaultChecked={auto} onChange={(e) => run(() => setAutoAction(e.target.checked))} /> Scan new articles for link suggestions when they are published (suggestions only; nothing goes live without approval)</label>
       <div className="flex flex-wrap gap-2" role="tablist">
         {FILTERS.map((f) => <button key={f} role="tab" aria-selected={view === f} onClick={() => setView(f)} className={`rounded-full border px-4 py-1.5 text-sm ${view === f ? "border-forest-900 bg-forest-900 text-sand-50" : "border-sand-200 bg-white"}`}>{f.replace("_", " ")} ({items.filter((i) => i.status === f).length})</button>)}
       </div>

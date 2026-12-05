@@ -1,5 +1,5 @@
 import { KINDS, type Kind } from "./kind";
-import { withApprovedLinks } from "@/lib/seo/links/store";
+import { scanAfterPublish, withApprovedLinks } from "@/lib/seo/links/store";
 import { and, asc, desc, eq, inArray, like, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import { getDbFromEnv, schema } from "@/lib/db";
 import { cleanDoc, imagesOf, plainText, readingMinutes, slugifyText, type DocNode } from "./doc";
@@ -195,6 +195,7 @@ export async function transition(env: Env, actor: string, id: number, action: Ac
     await db.update(t).set({ status: "draft", updatedAt: now, updatedBy: actor }).where(eq(t.id, id));
   }
   await audit(env, id, actor, action, action === "schedule" && at ? new Date(at).toISOString() : "");
+  if (action === "publish") await scanAfterPublish(env, id);
 }
 
 /** Cron: flips due scheduled posts to published. Public queries also treat due posts as live, so a late cron never hides a post. */
@@ -203,7 +204,7 @@ export async function publishDue(env: { DB: D1Database } & Partial<CloudflareEnv
   const due = await db.select({ id: t.id, at: t.scheduledAt }).from(t).where(and(eq(t.status, "scheduled"), lte(t.scheduledAt, new Date())));
   for (const p of due) {
     const r = await db.update(t).set({ status: "published", publishedAt: p.at, scheduledAt: null, updatedAt: new Date() }).where(and(eq(t.id, p.id), eq(t.status, "scheduled"))).returning({ id: t.id });
-    if (r[0]) await db.insert(schema.blogAudit).values({ postId: p.id, actor: "scheduler", action: "published (scheduled)", detail: p.at?.toISOString() ?? "" });
+    if (r[0]) { await db.insert(schema.blogAudit).values({ postId: p.id, actor: "scheduler", action: "published (scheduled)", detail: p.at?.toISOString() ?? "" }); await scanAfterPublish(env as Env, p.id); }
   }
   return due.length;
 }
