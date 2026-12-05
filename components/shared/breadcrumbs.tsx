@@ -4,7 +4,7 @@ import { JsonLd } from "./json-ld";
 
 export type Crumb = { name: string; href: string };
 
-export function Breadcrumbs({ items, wide = false }: { items: Crumb[]; wide?: boolean | "xl" }) {
+export function Breadcrumbs({ items, wide = false, schema = true }: { items: Crumb[]; wide?: boolean | "xl"; schema?: boolean }) {
   const all: Crumb[] = [{ name: "Home", href: "/" }, ...items];
   return (
     <>
@@ -26,7 +26,7 @@ export function Breadcrumbs({ items, wide = false }: { items: Crumb[]; wide?: bo
           ))}
         </ol>
       </nav>
-      <JsonLd
+      {schema && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -37,7 +37,7 @@ export function Breadcrumbs({ items, wide = false }: { items: Crumb[]; wide?: bo
             item: `${SITE_URL}${c.href}`,
           })),
         }}
-      />
+      />}
     </>
   );
 }

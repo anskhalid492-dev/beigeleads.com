@@ -28,29 +28,20 @@ function DbWindow({ product, rows }: { product: Product; rows: readonly ProductS
         <span className="size-2.5 rounded-full bg-white/25" />
         <span className="ml-3 truncate font-mono text-xs text-sand-300">{file}</span>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[26rem] text-left text-[0.8rem]">
-          <thead>
-            <tr className="text-forest-300">
-              {["Business", ...(rows.some((r) => r.category) ? ["Category"] : []), "Email", "Phone"].map((h) => (
-                <th key={h} scope="col" className="px-4 py-2.5 font-semibold">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 6).map((r, i) => (
-              <tr key={r.business} className="row-in border-t border-white/10 text-sand-100" style={{ animationDelay: `${i * 140}ms` }}>
-                <td className="whitespace-nowrap px-4 py-2.5 font-medium text-sand-50">{r.business}</td>
-                {rows.some((x) => x.category) && <td className="whitespace-nowrap px-4 py-2.5">{r.category}</td>}
-                <td className="whitespace-nowrap px-4 py-2.5 font-mono">{r.email}</td>
-                <td className="whitespace-nowrap px-4 py-2.5 font-mono">{r.phone}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ul>
+        {rows.slice(0, 6).map((r, i) => (
+          <li key={r.business} className="row-in grid gap-x-4 gap-y-1 border-b border-white/10 px-4 py-3 text-sand-100 last:border-b-0 sm:grid-cols-[1fr_auto]" style={{ animationDelay: `${i * 140}ms` }}>
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-sand-50">{r.business}</p>
+              <p className="mt-0.5 truncate font-mono text-[0.78rem] text-sand-200">{r.email}</p>
+            </div>
+            <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
+              {r.category && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[0.7rem] text-forest-300">{r.category}</span>}
+              <span className="font-mono text-[0.78rem] text-sand-200">{r.phone}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
       <div className="flex items-center justify-between border-t border-white/10 bg-black/20 px-4 py-3 text-xs text-sand-300">
         <span>
           Showing {Math.min(rows.length, 6)} of {fmtNum(product.recordCount) ?? "an uncounted number of"} records
@@ -83,7 +74,7 @@ export function ProductHero({
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-sand-100 to-sand-50">
       <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[40rem] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(216,234,223,0.9), transparent)" }} />
-      <Breadcrumbs wide items={[
+      <Breadcrumbs wide schema={false} items={[
         { name: "Lists", href: "/lists" },
         ...(general ? [{ name: `${country.name} Business Email Lists`, href: `/lists/${country.slug}-business-email-lists` }] : [{ name: category.name, href: `/lists/${category.slug}` }]),
         { name: product.name, href: `/lists/${product.slug}` },

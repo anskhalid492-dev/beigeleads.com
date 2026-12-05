@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PublicReviews } from "@/components/reviews/public-reviews";
 import { SolutionFaq } from "@/components/solutions/sections";
-import { JsonLd } from "@/components/shared/json-ld";
+import { ProductSchema } from "@/components/product/schema";
 import { ProductOverview } from "@/components/product/overview";
-import { productJsonLd, productMetaDescription, productTitle } from "@/lib/product-seo";
+import { productMetaDescription, productTitle } from "@/lib/product-seo";
 import { ProductHero } from "@/components/product/hero";
 import { ProductStats } from "@/components/product/stats";
 import { ProductSample } from "@/components/product/sample";
@@ -58,10 +58,10 @@ export function ProductPageView({ slug }: { slug: string }) {
       <ProductHowItWorks name={p.name} />
       <ProductQuality product={p} />
       <PublicReviews slug={p.slug} />
-      <SolutionFaq name={`the ${p.name}`} items={getProductFaqs(p, c, k)} />
+      <SolutionFaq name={`the ${p.name}`} items={getProductFaqs(p, c, k)} schema={false} />
       <RelatedProducts items={getRelatedProducts(p, 12)} />
       <TopicLinks path={`/lists/${p.slug}`} h1={`${p.name} ${c.name}`} />
-      <JsonLd data={productJsonLd(p, c, k, forSale)} />
+      <ProductSchema slug={p.slug} />
     </>
   );
 }

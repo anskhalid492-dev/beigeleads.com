@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PublicChrome><Footer /></PublicChrome>
         <PopupHost />
         <BeigePilot />
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/brand/png/beigeleads-symbol-light.png` }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", "@id": `${SITE_URL}/#logo`, url: `${SITE_URL}/brand/png/beigeleads-symbol-light.png`, contentUrl: `${SITE_URL}/brand/png/beigeleads-symbol-light.png`, caption: "BeigeLeads logo" } }} />
       </body>
     </html>
   );

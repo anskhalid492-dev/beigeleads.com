@@ -357,7 +357,7 @@ export function RelatedSolutions({ s }: { s: Solution }) {
 }
 
 /** Accordion: native <details>, works without JS. Single centered column. */
-export function SolutionFaq({ name, items }: { name: string; items: readonly (readonly [string, string])[] }) {
+export function SolutionFaq({ name, items, schema = true }: { name: string; items: readonly (readonly [string, string])[]; schema?: boolean }) {
   return (
     <section className="bg-sand-50 py-20 lg:py-24">
       <div className={wrap}>
@@ -378,13 +378,13 @@ export function SolutionFaq({ name, items }: { name: string; items: readonly (re
           ))}
         </div>
       </div>
-      <JsonLd
+      {schema && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
         }}
-      />
+      />}
     </section>
   );
 }

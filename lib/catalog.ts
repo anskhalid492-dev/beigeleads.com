@@ -320,7 +320,7 @@ export function autoProductFaqs(p: Product, c: Category, k: Country): ProductFaq
   const verified = p.lastVerified ?? null;
   const real = !p.placeholderData && p.status === "live";
   const offered = offeredPackages(p).filter((x) => x.priceUsdCents > 0);
-  const from = real && offered.length ? Math.min(...offered.map((x) => x.priceUsdCents)) : null;
+  const from = offered.length ? Math.min(...offered.map((x) => x.priceUsdCents)) : null;
   const countText = p.recordCount === null || p.placeholderData ? null : `${p.recordCount.toLocaleString("en-US")} records`;
   const place = p.coverage?.trim() || k.name;
   const local = p.categorySlug === "local-businesses-database";
@@ -331,7 +331,7 @@ export function autoProductFaqs(p: Product, c: Category, k: Country): ProductFaq
       ? `Each record can include ${fieldSummary(p.fields).toLowerCase()}. Not every business publishes every detail, so some cells can be empty. The fields section above shows what the file can contain.`
       : "The exact columns depend on the list. Request the free sample to see the fields and a set of masked rows before you buy."],
     [`How much does a ${subj} contact list cost?`, from !== null
-      ? `${offered.map((x) => `${x.name}: ${x.records.toLocaleString("en-US")} records for $${(x.priceUsdCents / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}`).join("; ")}. Each price is a one-time payment, with no subscription and no per-export fee.`
+      ? `${p.name} is sold in ${offered.length} one-time package${offered.length === 1 ? "" : "s"}: ${offered.map((x) => `${x.name} is ${x.records.toLocaleString("en-US")} records for $${(x.priceUsdCents / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })} (about $${((x.priceUsdCents / 100) / (x.records / 1000)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} per 1,000 records)`).join("; ")}. Each price is paid once, with no subscription, no per-export fee and no account.`
       : "You pay once per package, with no subscription and no per-export fee. Package sizes and prices show in the pricing section once the list is on sale."],
     ["Do I pay once, or is there a monthly fee?", "You pay once, download the file and keep it. There are no credits, seats or renewals, and no account is needed. Payment is in crypto, and checkout shows the coins that are open."],
     [`Can I see a sample of the ${subj} mailing list before I buy?`, "Yes. Request a free sample by email, or look at the masked sample rows on this page. Sample files only contain masked data, so you can check the layout and fields before you pay."],
