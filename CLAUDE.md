@@ -1738,3 +1738,9 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 ## 193. Admin uploads "Not allowed" fix; data-sources note (5 Dec 2026)
 - Author photo and Open Graph uploads (`/api/admin/media`) answered "Not allowed.": that path is outside the Cloudflare Access app, so the `cf-access-jwt-assertion` header is absent. `requireAccess`/`requireBlogUser` now fall back to the signed `CF_Authorization` cookie (same signature check). Likely cause, not reproduced locally; if it persists, the Origin/host check in the route is the next suspect.
 - Removed the "Illustration with a made-up record..." line from `/data-sources` (`record-journey.tsx`).
+
+## 194. Comparison page redesign pass 2 (5 Dec 2026) — amends sections 191-192
+
+- Owner request: centred hero with only the H1 ("BeigeLeads vs X: which is worth your money?") and both logos (BeigeLeads uses the real brand tile `public/brand/png/beigeleads-symbol-light.png`, not the faint recoloured SVG); NO visible dates anywhere (hero pill and "prices as read on" removed; `dateModified` stays in the Article JSON-LD only); coverage cards show full text (no truncation); data points are 16 cards, each with BeigeLeads and the competitor row plus their notes (source: `US_POINTS` and the competitor's `dataPoints`); Data quality cards fixed (shared `dark` class, the old `card` + `bg-forest-900` mix gave white-on-white); Use cases are exactly 6 cards; FAQs use the homepage `SolutionFaq` accordion; section headings centred with a one-line intro.
+- Competitor favicons/logos: only UpLead, Apollo, ZoomInfo and Lusha have owner-supplied files; the rest show a text tile. Upload files to `public/compare-logos/` and set `logo` in the competitor's detail to use them.
+- Checked: tsc, eslint, compare tests, dev render of four compare pages (200, one H1, no dates, 6 use cases, 16 data cards). Not checked by eye at 1280/375 px.
