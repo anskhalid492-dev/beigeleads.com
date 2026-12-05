@@ -83,6 +83,8 @@ export const uplead: Detail = {
     { name: "Buyer intent", them: { s: "partial", note: "Professional." } },
     { name: "Funding data", them: { s: "yes", note: "Listed on the CEO list page." } },
     { name: "Website", them: { s: "yes" } },
+    { name: "Business category", them: { s: "yes", note: "Industry filters." } },
+    { name: "Social media links", them: { s: "nd" } },
   ],
   coverage: [
     "UpLead says its database covers \"200+ countries\" and holds 200M+ contacts and 16M+ companies. Those are its own figures.",

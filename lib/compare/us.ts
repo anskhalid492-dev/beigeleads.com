@@ -58,6 +58,8 @@ export const US_POINTS: Record<string, { s: "yes" | "partial" | "no"; note: stri
   "Buyer intent": { s: "no", note: "Not offered." },
   "Funding data": { s: "no", note: "Not offered." },
   "Website": { s: "yes", note: "Website and domain." },
+  "Business category": { s: "yes", note: "Industry or local category." },
+  "Social media links": { s: "partial", note: "Public profiles where found." },
 };
 
 export const DATA_POINT_NAMES = Object.keys(US_POINTS);

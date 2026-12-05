@@ -36,10 +36,6 @@ function Icon({ s }: { s: Avail }) {
   if (s === "no") return <span className={`${c} bg-sand-200 text-forest-900`} role="img" aria-label="No"><X className="size-3.5" /></span>;
   return <span className={`${c} bg-sand-100 text-forest-500`} role="img" aria-label="Not verified"><HelpCircle className="size-3.5" /></span>;
 }
-const Mark = ({ v }: { v?: V }) => (
-  <div className="flex items-start gap-2"><Icon s={v?.s ?? "nd"} /><span className="text-sm">{v?.note ? first(v.note, 90) : v?.s === "yes" ? "Yes" : v?.s === "no" ? "No" : v?.s === "partial" ? "Partly" : "Not verified"}</span></div>
-);
-
 function Tile({ name, d, size, dark }: { name: string; d: Detail | null; size: number; dark?: boolean }) {
   if (!d) {
     // eslint-disable-next-line @next/next/no-img-element -- static brand asset
@@ -188,30 +184,30 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
         {/* Features */}
         <section id="features" className={sec} aria-labelledby="features-h">
           <h2 id="features-h" className={h2}>Feature comparison</h2>
-          <p className={sub}>36 features in 11 groups. Open a group to see the rows.</p>
-          <div className="mt-8 space-y-3">
-            {FEATURE_GROUPS.map((g, gi) => (
-              <details key={g.id} open={gi === 0} className="group overflow-hidden rounded-3xl border border-sand-200 bg-white">
-                <summary className="flex cursor-pointer items-center justify-between gap-4 p-5 text-lg font-bold text-forest-900">
-                  <span>{g.title} <span className="text-sm font-normal text-forest-500">{g.items.length} features</span></span>
-                  <ChevronDown className="size-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
-                </summary>
-                <div className="overflow-x-auto border-t border-sand-200">
-                  <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-                    <caption className="sr-only">{g.title}</caption>
-                    <thead><tr className="bg-sand-50"><th scope="col" className="w-1/3 p-3">Feature</th><th scope="col" className="bg-forest-900 p-3 text-sand-50">BeigeLeads</th><th scope="col" className="p-3">{them}</th></tr></thead>
-                    <tbody className="divide-y divide-sand-200 align-top">
-                      {g.items.map((f) => (
-                        <tr key={f.key}>
-                          <th scope="row" className="p-3 font-semibold text-forest-900">{f.name}<span className="mt-0.5 block text-xs font-normal text-forest-500">{f.desc}</span></th>
-                          <td className="bg-forest-100/40 p-3"><Mark v={US_FEATURES[f.key]} /></td>
-                          <td className="p-3"><Mark v={d.features[f.key]} /></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
+          <p className={sub}>36 features in 11 groups, side by side.</p>
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            {FEATURE_GROUPS.map((g) => (
+              <article key={g.id} className={`${card} !p-5`}>
+                <h3 className="text-lg font-bold text-forest-900">{g.title} <span className="text-sm font-normal text-forest-500">{g.items.length} features</span></h3>
+                <ul className="mt-4 space-y-3">
+                  {g.items.map((f) => {
+                    const u = US_FEATURES[f.key];
+                    const t = d.features[f.key];
+                    const chip = (who: string, v: typeof u, us?: boolean) => (
+                      <div className={`flex items-start gap-2 rounded-xl px-3 py-2 ${us ? "bg-forest-900 text-sand-100" : "bg-sand-50"}`}>
+                        <Icon s={v?.s ?? "nd"} />
+                        <p className="text-xs leading-snug"><span className={`block font-bold ${us ? "text-sand-50" : "text-forest-900"}`}>{who}</span>{first(v?.note ?? (v?.s === "yes" ? "Yes" : v?.s === "no" ? "No" : v?.s === "partial" ? "Partly" : "Not verified"), 80)}</p>
+                      </div>
+                    );
+                    return (
+                      <li key={f.key} className="rounded-2xl border border-sand-200 p-3">
+                        <h4 className="text-sm font-bold text-forest-900">{f.name}</h4>
+                        <div className="mt-2 grid gap-2 sm:grid-cols-2">{chip("BeigeLeads", u, true)}{chip(them, t)}</div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </article>
             ))}
           </div>
         </section>
