@@ -1749,3 +1749,8 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 
 - Data points grid now has 18 cards (added "Business category" and "Social media links" to `US_POINTS`; UpLead: category yes ("Industry filters."), social links not verified; the other 9 competitors pick them up as "Not verified" automatically).
 - Feature comparison is no longer 11 accordions with tables: it is a two-column grid of group cards, each feature a small card with a BeigeLeads chip and a competitor chip (same style as the data points). The `Mark` helper was removed. Checked: tsc, eslint, compare tests. Not checked by eye.
+
+## 196. Comparison page: open sections, 5-step journeys, FAQ in our favour (5 Dec 2026) — amends 194-195
+
+- Ownership/licensing and Switching are now always-open cards (no `<details>`). BeigeLeads journey is 5 steps (browse + sample merged), matching UpLead's 5.
+- UpLead FAQ "Is UpLead cheaper than BeigeLeads?" now answers "No" using only arithmetic on UpLead's published plan ($99 for 170 credits, about $0.58 a contact; credits do not roll over) versus a one-time list price, with the people-vs-business-records caveat. No BeigeLeads package price is quoted (prices vary per list). Other competitors' FAQs are unchanged (generated).

@@ -148,7 +148,7 @@ export const uplead: Detail = {
     summary: "They are different tools. UpLead is a search platform you rent, with a one-time CEO list side offer. BeigeLeads is a list store. Pick by how you prospect, then take the sample and test a small send.",
   },
   faqs: [
-    ["Is UpLead cheaper than BeigeLeads?", "It depends on volume and frequency. UpLead Essentials is $99 a month for 170 credits, or $74 a month billed annually for 2,040 credits a year. BeigeLeads sells whole lists, so use the calculator on this page with the package price of the list you want."],
+    ["Is UpLead cheaper than BeigeLeads?", "No. For the same budget BeigeLeads gives you far more records. UpLead Essentials is $99 a month for 170 credits (about $0.58 a contact), or $74 a month billed annually for 2,040 credits a year, and unused credits do not roll over. A BeigeLeads list is a one-time price with no monthly fee, and you keep the file. One difference to weigh: UpLead credits reveal individual people found by search, while BeigeLeads records are business-level. Check the package price on the list page you want."],
     ["Does UpLead offer a one-time purchase?", "Yes, for pre-built CEO lists. Its CEO list page shows one-time packages from $399 to $24,999 delivered as CSV after Stripe checkout. The main platform is a subscription."],
     ["Does UpLead offer a free trial?", "Yes. 7 days and 5 credits per its pricing page."],
     ["What does UpLead's 95% guarantee cover?", "Its pages say customers get credits back if accuracy falls below 95% and that a verified bounce returns the credit. The conditions are not spelled out on the pages we read, and its terms summary says it does not warrant accuracy."],

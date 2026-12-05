@@ -66,8 +66,7 @@ export const DATA_POINT_NAMES = Object.keys(US_POINTS);
 export type { DataPoint };
 
 export const US_JOURNEY = [
-  "Browse /lists or search by industry and place.",
-  "Open a list page and read the masked sample and field list.",
+  "Browse /lists, open a list and read the masked sample and field list.",
   "Pick a package and add it to the cart. No account.",
   "Pay in crypto. The order page shows the exact amount and network.",
   "After the payment is confirmed, your delivery link arrives by email as CSV, Excel or TXT.",

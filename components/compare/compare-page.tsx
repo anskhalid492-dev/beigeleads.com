@@ -229,14 +229,17 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
                 </div>
               ))}
             </div>
-            <details className="group mt-4 rounded-2xl border border-sand-200 bg-white p-4">
-              <summary className="flex cursor-pointer items-center justify-between font-semibold text-forest-900">Ownership and licensing<ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden /></summary>
-              <div className="mt-3 grid gap-4 text-sm md:grid-cols-2"><p><strong>BeigeLeads.</strong> You keep the file for your own lawful outreach. See <Link href="/legal/lawful-use" className="underline">lawful use</Link> and <Link href="/legal/terms" className="underline">terms</Link>.</p><p><strong>{them}.</strong> {d.licensing}</p></div>
-            </details>
-            <details className="group mt-3 rounded-2xl border border-sand-200 bg-white p-4">
-              <summary className="flex cursor-pointer items-center justify-between font-semibold text-forest-900">Switching from {them}<ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden /></summary>
-              <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">{d.switching.map((s) => <li key={s}>{s}</li>)}</ol>
-            </details>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <article className={`${card} text-sm leading-relaxed`}>
+                <h3 className="text-lg font-bold text-forest-900">Ownership and licensing</h3>
+                <p className="mt-3"><strong>BeigeLeads.</strong> You keep the file for your own lawful outreach. See <Link href="/legal/lawful-use" className="underline">lawful use</Link> and <Link href="/legal/terms" className="underline">terms</Link>.</p>
+                <p className="mt-2"><strong>{them}.</strong> {d.licensing}</p>
+              </article>
+              <article className={`${card} text-sm`}>
+                <h3 className="text-lg font-bold text-forest-900">Switching from {them}</h3>
+                <ol className="mt-3 list-decimal space-y-1 pl-5">{d.switching.map((s) => <li key={s}>{s}</li>)}</ol>
+              </article>
+            </div>
           </div>
         </section>
 
