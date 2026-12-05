@@ -49,6 +49,7 @@ const NAV = [
   ["Redirects", "/admin/seo/redirects", Search],
   ["Sitemap", "/admin/seo/sitemap", Search],
   ["Site audit", "/admin/seo/audit", Search],
+  ["Internal linking", "/admin/seo/internal-linking", Search],
   ["Search Console", "/admin/seo/search-console", Search],
   ["BeigePilot AI", "/admin/beigepilot", Bot],
   ["Popups", "/admin/popups", MessageSquare],
@@ -66,7 +67,7 @@ const GROUPS: { name: string; hrefs: string[] }[] = [
   { name: "Services", hrefs: ["/admin/dfy", "/admin/dfy/settings", "/admin/email-verification", "/admin/email-verification/settings", "/admin/custom-requests"] },
   { name: "Inbox", hrefs: ["/admin/sample-requests", "/admin/contact-inquiries", "/admin/creator-inquiries", "/admin/reviews", "/admin/customer-success"] },
   { name: "Content", hrefs: ["/admin/blog", "/admin/blog/authors", "/admin/guides", "/admin/case-studies", "/admin/glossary", "/admin/our-data", "/admin/help", "/admin/media", "/admin/media-kit", "/admin/newsletter"] },
-  { name: "SEO", hrefs: ["/admin/seo", "/admin/seo/site-pages", "/admin/seo/keywords", "/admin/seo/redirects", "/admin/seo/sitemap", "/admin/seo/audit", "/admin/seo/search-console"] },
+  { name: "SEO", hrefs: ["/admin/seo", "/admin/seo/site-pages", "/admin/seo/keywords", "/admin/seo/redirects", "/admin/seo/sitemap", "/admin/seo/audit", "/admin/seo/internal-linking", "/admin/seo/search-console"] },
   { name: "Assistant & Messaging", hrefs: ["/admin/beigepilot", "/admin/popups", "/admin/system-emails"] },
   { name: "Website", hrefs: ["/admin/website/social-links", "/admin/website/ai-platforms", "/admin/website/ai-information", "/admin/settings"] },
 ];

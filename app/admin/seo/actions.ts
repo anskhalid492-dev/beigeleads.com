@@ -105,3 +105,41 @@ export async function liveSeoAction(path: string): Promise<{ ok: true; title: st
     return { ok: true, title: grab(html, /<title[^>]*>([\s\S]*?)<\/title>/i), description: grab(html, /<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=["']([^"']*)["']/i) || grab(html, /<meta\b[^>]*\bcontent=["']([^"']*)["'][^>]*\bname=["']description["']/i) };
   } catch { return { ok: false, error: "Could not read the live page." }; }
 }
+
+import { canonicalOf, extractLinks, h1Of, isNoindex } from "@/lib/seo/links/extract";
+import type { CrawledPage } from "@/lib/seo/links/types";
+import { getProducts } from "@/lib/catalog";
+import { hydrateCatalog } from "@/lib/catalog-db";
+
+const LINK_BATCH = 12;
+async function crawlOne(path: string, inSitemap: boolean): Promise<CrawledPage> {
+  const base: CrawledPage = { path, status: 0, redirectTo: null, canonical: null, noindex: false, h1: "", inSitemap, links: [] };
+  try {
+    const res = await fetch(`${SITE_URL}${path}`, { redirect: "manual", signal: AbortSignal.timeout(8000), headers: { "user-agent": "BeigeLeads-link-audit", accept: "text/html" } });
+    if (res.status >= 300 && res.status < 400) { const loc = res.headers.get("location") ?? ""; return { ...base, status: res.status, redirectTo: loc.replace(SITE_URL, "") || null }; }
+    if (res.status >= 400) return { ...base, status: res.status };
+    const html = (await res.text()).slice(0, 1_500_000);
+    return { ...base, status: res.status, canonical: canonicalOf(html), noindex: isNoindex(html), h1: h1Of(html), links: extractLinks(html) };
+  } catch { return base; }
+}
+
+/** Crawl one batch of the site's own sitemap pages and record their links. Only an offset comes from the browser. */
+export async function linkCrawlBatchAction(offset: number): Promise<{ ok: true; total: number; next: number | null; pages: CrawledPage[]; products: string[] } | { ok: false; error: string }> {
+  try {
+    await requireAdmin();
+    const start = Math.max(0, Math.floor(Number(offset) || 0));
+    const paths = (await sitemap()).map((e) => e.url.replace(SITE_URL, "") || "/").filter((p) => p.startsWith("/") && !p.startsWith("//"));
+    const pages = await Promise.all(paths.slice(start, start + LINK_BATCH).map((p) => crawlOne(p, true)));
+    await hydrateCatalog(getCloudflareContext().env);
+    return { ok: true, total: paths.length, next: start + LINK_BATCH < paths.length ? start + LINK_BATCH : null, pages, products: start === 0 ? getProducts().map((p) => p.slug) : [] };
+  } catch { return { ok: false, error: "The crawl could not run. Sign in again and retry." }; }
+}
+
+/** Second pass: link targets that are not in the sitemap. Paths are re-validated and capped, and fetched on the fixed origin only. */
+export async function linkTargetsAction(targets: string[]): Promise<{ ok: true; pages: CrawledPage[] } | { ok: false; error: string }> {
+  try {
+    await requireAdmin();
+    const list = [...new Set(targets)].filter((p) => typeof p === "string" && /^\/[A-Za-z0-9\-_/.]*$/.test(p) && !p.startsWith("//")).slice(0, LINK_BATCH);
+    return { ok: true, pages: await Promise.all(list.map((p) => crawlOne(p, false))) };
+  } catch { return { ok: false, error: "The check could not run." }; }
+}
