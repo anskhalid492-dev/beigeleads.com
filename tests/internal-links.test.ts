@@ -40,3 +40,21 @@ describe("graph", () => {
     expect(r.nodes.reduce((s, x) => s + x.rank, 0)).toBeCloseTo(1, 5);
   });
 });
+
+import { analyzeClusters, clusterOf } from "@/lib/seo/links/clusters";
+describe("clusters", () => {
+  it("classifies by fixed rules", () => {
+    expect(clusterOf("/lists/dentists-us")).toBe("healthcare");
+    expect(clusterOf("/lists/hvac-contractors")).toBe("local");
+    expect(clusterOf("/compare/beigeleads-vs-apollo")).toBe("providers");
+    expect(clusterOf("/blog/cold-email-deliverability")).toBe("cold-email");
+    expect(clusterOf("/pricing")).toBeNull();
+  });
+  it("finds members that do not link to the hub", () => {
+    const r = analyzeClusters([pg("/compare", ["/compare/beigeleads-vs-a"]), pg("/compare/beigeleads-vs-a", ["/compare"]), pg("/compare/beigeleads-vs-b", [])]);
+    const c = r.clusters.find((x) => x.id === "providers")!;
+    expect(c.hubExists).toBe(true); expect(c.members).toBe(2);
+    expect(c.membersNotLinkingToHub).toEqual(["/compare/beigeleads-vs-b"]);
+    expect(c.membersHubDoesNotLinkTo).toEqual(["/compare/beigeleads-vs-b"]);
+  });
+});
