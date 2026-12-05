@@ -51,3 +51,25 @@ export function analyzeClusters(pages: CrawledPage[]): TopicMap {
   });
   return { clusters, unclassified, assignment: assign };
 }
+
+/** Clusters a visitor in one topic is genuinely likely to need next (fixed, reviewed by hand). */
+const RELATED: Record<string, string[]> = {
+  healthcare: ["local", "decision-makers"], local: ["healthcare", "geographic"], "decision-makers": ["business-email", "lead-gen"],
+  "cold-email": ["business-email", "lead-gen"], providers: ["business-email", "cold-email"], "lead-gen": ["business-email", "cold-email"],
+  geographic: ["business-email", "local"], "business-email": ["geographic", "cold-email"],
+};
+const BLURB: Record<string, string> = {
+  healthcare: "Email lists for dentists, doctors, clinics and other healthcare providers.", local: "Ready-made lists of local businesses, by trade and place.",
+  "decision-makers": "Lists organised by job title, job function and management level.", "cold-email": "Guides and benchmarks on sending, deliverability and verification.",
+  providers: "How BeigeLeads compares with other B2B data providers.", "lead-gen": "How different teams use a bought list to find customers.",
+  geographic: "Browse databases by country, state and city.", "business-email": "Business email databases you buy once and keep.",
+};
+export type TopicLink = { href: string; name: string; text: string };
+/** The hub of this page's own cluster plus the clusters a reader is likely to need next. Never links to the page itself. */
+export function topicLinksFor(path: string, h1 = ""): { own: TopicLink | null; related: TopicLink[] } {
+  const id = clusterOf(path, h1);
+  const mk = (cid: string): TopicLink => { const c = CLUSTERS.find((x) => x.id === cid)!; return { href: c.hub, name: c.name, text: BLURB[cid] }; };
+  const own = id ? mk(id) : null;
+  const related = (id ? RELATED[id] ?? [] : ["business-email", "cold-email"]).map(mk);
+  return { own: own && own.href !== path ? own : null, related: related.filter((r) => r.href !== path) };
+}

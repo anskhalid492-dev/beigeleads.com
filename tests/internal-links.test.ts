@@ -58,3 +58,15 @@ describe("clusters", () => {
     expect(c.membersHubDoesNotLinkTo).toEqual(["/compare/beigeleads-vs-b"]);
   });
 });
+
+import { topicLinksFor } from "@/lib/seo/links/clusters";
+describe("topic links", () => {
+  it("links the own hub and neighbours, never the page itself", () => {
+    const t = topicLinksFor("/lists/dentists-us", "Dentists healthcare");
+    expect(t.own?.href).toBe("/lists/healthcare-lists");
+    expect(t.related.map((r) => r.href)).toEqual(["/lists/local-businesses-database", "/lists/job-title-lists"]);
+    const hub = topicLinksFor("/lists/healthcare-lists");
+    expect(hub.own).toBeNull();
+  });
+  it("gives utility pages sensible defaults", () => { expect(topicLinksFor("/pricing").related.length).toBe(2); });
+});

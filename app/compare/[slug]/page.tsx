@@ -1,3 +1,4 @@
+import { TopicLinks } from "@/components/shared/topic-links";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ComparePage } from "@/components/compare/compare-page";
@@ -29,7 +30,7 @@ export default async function CompareRoute(props: PageProps<"/compare/[slug]">) 
   const { slug } = await props.params;
   const c = find(slug);
   if (!c) notFound();
-  return <ComparePage c={c} />;
+  return <><ComparePage c={c} /><TopicLinks path={`/compare/beigeleads-vs-${c.slug}`} h1={c.slug} /></>;
 }
 
 export async function generateMetadata(...args: Parameters<typeof generateMetadataRaw>) { return fitMeta(await generateMetadataRaw(...args)); }

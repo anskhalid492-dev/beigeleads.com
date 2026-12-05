@@ -1,3 +1,4 @@
+import { TopicLinks } from "@/components/shared/topic-links";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hydrateCatalog } from "@/lib/catalog-db";
@@ -44,6 +45,7 @@ export default async function SolutionPage(props: PageProps<"/solutions/[slug]">
         <ResourcesPanel />
         <FaqPanel name={s.name} items={s.faqs} />
         <CtaPanel heading={s.finalHeading} text={s.finalText} />
+        <TopicLinks path={`/solutions/${s.slug}`} h1={s.name} />
       </div>
     </>
   );

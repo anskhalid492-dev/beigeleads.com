@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { TopicLinks } from "@/components/shared/topic-links";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PublicReviews } from "@/components/reviews/public-reviews";
@@ -47,6 +49,7 @@ export function ProductPageView({ slug }: { slug: string }) {
 
   return (
     <>
+      <Breadcrumbs wide items={[{ name: "Lists", href: "/lists" }, { name: c.name, href: `/lists/${c.slug}` }, { name: p.name, href: `/lists/${p.slug}` }]} />
       <ProductHero product={p} category={c} country={k} rows={rows} forSale={forSale} />
       <ProductOverview product={p} category={c} country={k} />
       <ProductStats product={p} country={k} cityCount={getCities(k.slug).length} />
@@ -59,6 +62,7 @@ export function ProductPageView({ slug }: { slug: string }) {
       <PublicReviews slug={p.slug} />
       <SolutionFaq name={`the ${p.name}`} items={getProductFaqs(p, c, k)} />
       <RelatedProducts items={getRelatedProducts(p, 12)} />
+      <TopicLinks path={`/lists/${p.slug}`} h1={`${p.name} ${c.name}`} />
       <JsonLd data={productJsonLd(p, c, k, forSale)} />
     </>
   );
