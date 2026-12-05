@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/admin/require-admin";
 import { clearImportedCache } from "@/lib/catalog-db";
 import { getDbFromEnv, schema } from "@/lib/db";
 import { applyStandard, localStandardIds, previewStandard, type StdPreview } from "@/lib/import/local-standard-apply";
+import { applyUploadFix, previewUploadFix, uploadFixIds, type UploadPreview } from "@/lib/import/local-upload-fix-apply";
 import type { MetaPrefix } from "@/lib/import/local-standard";
 import { applyLocal, createUsLocalPages, listBatches, movesReady, rollbackLocal, scanLocal, type ScanItem } from "@/lib/import/local-move";
 
@@ -73,5 +74,26 @@ export async function standardApplyAction(ids: number[], prefix: string): Promis
 export async function standardFinishAction(summary: string): Promise<void> {
   const a = await admin(); if (!a) return;
   await audit(a.email, `standard applied: ${String(summary).slice(0, 300)}`);
+  await refresh();
+}
+
+const idList = (ids: unknown, max: number) => (Array.isArray(ids) ? ids : []).map(Number).filter(Number.isInteger).slice(0, max);
+export async function uploadFixIdsAction(): Promise<{ ok: boolean; message?: string; ids: number[]; total: number }> {
+  if (!(await admin())) return { ok: false, message: "Your session ended. Sign in again.", ids: [], total: 0 };
+  const r = await uploadFixIds(db());
+  return { ok: true, ids: r.todo, total: r.total };
+}
+export async function uploadFixPreviewAction(ids: number[]): Promise<{ ok: boolean; message?: string; rows: UploadPreview[] }> {
+  if (!(await admin())) return { ok: false, message: "Your session ended. Sign in again.", rows: [] };
+  return { ok: true, rows: await previewUploadFix(db(), idList(ids, 20)) };
+}
+export async function uploadFixApplyAction(ids: number[]): Promise<{ ok: boolean; message?: string; changed: number; skipped: number; slugKept: number; failed: string[] }> {
+  const a = await admin(); if (!a) return { ok: false, message: "Your session ended. Sign in again.", changed: 0, skipped: 0, slugKept: 0, failed: [] };
+  const r = await applyUploadFix(db(), idList(ids, 10));
+  return { ok: true, ...r };
+}
+export async function uploadFixFinishAction(summary: string): Promise<void> {
+  const a = await admin(); if (!a) return;
+  await audit(a.email, `upload fix applied: ${String(summary).slice(0, 300)}`);
   await refresh();
 }
