@@ -299,24 +299,35 @@ export function getProductFaqs(p: Product, c: Category, k: Country): ProductFaq[
   return autoProductFaqs(p, c, k);
 }
 
-/** The automatic FAQs (templates filled from the product's own data). */
+/** The automatic FAQs: search-style questions (what people type into Google), each answered directly in the first sentence, from the product's own data and our published policies only. */
 export function autoProductFaqs(p: Product, c: Category, k: Country): ProductFaq[] {
-  const count = p.recordCount === null ? "not counted yet" : `${p.recordCount.toLocaleString("en-US")} records`;
-  const verified = p.lastVerified ?? "not verified yet";
+  const noun = c.singular.toLowerCase();
+  const verified = p.lastVerified ?? null;
+  const real = !p.placeholderData && p.status === "live";
+  const offered = offeredPackages(p).filter((x) => x.priceUsdCents > 0);
+  const from = real && offered.length ? Math.min(...offered.map((x) => x.priceUsdCents)) : null;
+  const countText = p.recordCount === null || p.placeholderData ? null : `${p.recordCount.toLocaleString("en-US")} records`;
   return [
-    [`What information is included in the ${p.name}?`, p.fields.length
-      ? `Each record can include ${fieldSummary(p.fields).toLowerCase()}. The fields section on this page lists exactly what is in the file.`
-      : "The exact columns depend on the list. Request the free sample to see the fields and a masked set of rows before you buy."],
-    [`How many ${c.singular.toLowerCase()} contacts are available?`, `The list holds ${count}. The count is shown on this page so you can compare it with the package you pick.`],
-    ["Which countries are covered?", `This list covers ${k.name}. Other countries are added list by list, and you can request one on the custom list page.`],
-    [`Can I see a sample of the ${p.name}?`, "Yes. This page shows masked sample rows, and you can request a free sample by email. Sample files only ever contain masked data."],
-    ["Are email addresses verified?", "BeigeLeads refreshes its databases every 90 days. No check is perfect, because some mail servers accept every address, so a small share of contacts can still bounce. Above a 5% bounce rate, our Refund & Returns policy replaces the bounced emails until the list is back to 95%."],
-    [`Is the ${p.name} a one-time purchase?`, "Yes. You pay once and keep the file. There is no subscription and no account. Payment is in crypto, and checkout shows the coins that are open."],
-    ["What file formats are available?", "CSV, Excel or TXT. These open in Excel, Google Sheets and most email and CRM tools."],
-    ["How do I download the database after purchasing?", "Once your payment is confirmed, we email your download link. Delivery is mostly instant and in some cases takes up to 12 hours at most. You can download the file as many times as you like."],
-    ["Can I use this database for B2B marketing?", "Yes, within the law of your country and the contact's country. Read the lawful use policy and the pages on GDPR, CAN-SPAM and CASL before you send. We are not a law firm and this is not legal advice."],
-    [`How frequently is the ${p.name} updated?`, `All data is re-verified every 90 days. This list was last verified on ${verified}.`],
-    [`Can I request a custom ${c.singular.toLowerCase()} database?`, "Yes. Use the custom list page to describe the places, fields and size you need, and we will tell you what is possible."],
+    [`What is the ${p.name}?`,
+      `The ${p.name} is a ready-made database of ${noun} contacts in ${k.name}, sold as a file you download and keep. Each record is a business with contact details, so you can load it into your email or CRM tool and start outreach.${countText ? ` The list holds ${countText}.` : ""}`],
+    [`What data fields are included in the ${p.name}?`, p.fields.length
+      ? `Each record can include ${fieldSummary(p.fields).toLowerCase()}. Not every business publishes every detail, so some cells can be empty. The fields section on this page lists what the file can contain.`
+      : "The exact columns depend on the list. Request the free sample to see the fields and a set of masked rows before you buy."],
+    [`How much does the ${p.name} cost?`, from !== null
+      ? `Packages start at $${(from / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })} as a one-time payment. Pick the size that fits your campaign on the pricing section of this page. There is no subscription and no per-export fee.`
+      : "You pay once per package, with no subscription and no per-export fee. Package sizes and prices are shown in the pricing section of this page once the list is on sale."],
+    [`Is the ${p.name} a one-time purchase or a subscription?`, "It is a one-time purchase. You pay once, download the file and keep it. There are no credits, seats or renewals, and no account is needed. Payment is in crypto, and checkout shows the coins that are open."],
+    [`Can I get a free sample of the ${noun} email list?`, "Yes. Request a free sample by email, or look at the masked sample rows on this page. Sample files only ever contain masked data, so you can check the layout and fields before you pay."],
+    [`Are the email addresses in the ${p.name} verified?`, "Yes. Email addresses are checked by our team with SMTP checks, and BeigeLeads refreshes its databases every 90 days. No check is perfect, because some mail servers accept every address, so a small share can still bounce. See the Refund & Returns policy for what we do about that."],
+    ["What happens if some emails bounce?", "If more than 5% of the emails bounce, we replace the bounced emails until the list is back to 95%. If a replacement is not possible, you get a proportional refund in crypto. The Refund & Returns policy has the claim window and the steps."],
+    [`How often is the ${p.name} updated?`, verified
+      ? `All BeigeLeads databases are refreshed every 90 days. This list was last updated on ${verified}.`
+      : "All BeigeLeads databases are refreshed every 90 days. The last updated date for this list appears on the page once it is set."],
+    [`Which countries and locations does the ${p.name} cover?`, `This list covers ${p.coverage?.trim() || k.name}. For another country, state or city, browse the other lists or ask for a custom ${noun} database.`],
+    ["How do I receive the database after I pay?", "Once your payment is confirmed, we email you the download link. Delivery is mostly instant and takes up to 12 hours at most in some cases. You can download the file as many times as you like."],
+    ["What file format is the database delivered in?", `${p.fileFormats?.trim() || "CSV, Excel or TXT"}. These open in Excel, Google Sheets and most email tools and CRMs.`],
+    [`Can I use the ${p.name} for cold email and B2B marketing?`, "Yes, within the law of your country and the contact's country. Read the lawful use policy and the GDPR, CAN-SPAM and CASL pages before you send. We are not a law firm and this is not legal advice."],
+    [`Can I get a custom ${noun} database for a specific city or niche?`, "Yes. Use the custom list page to describe the places, fields and size you need. We review each request and tell you what is possible."],
   ];
 }
 
