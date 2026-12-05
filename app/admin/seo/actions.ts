@@ -111,7 +111,15 @@ import type { CrawledPage } from "@/lib/seo/links/types";
 import { getProducts } from "@/lib/catalog";
 import { hydrateCatalog } from "@/lib/catalog-db";
 
-const LINK_BATCH = 12;
+const LINK_BATCH = 6; // small batches keep each request well inside the Worker CPU and time limits
+const PATHS_KEY = "links:paths:v1";
+async function sitemapPaths(): Promise<string[]> {
+  const kv = getCloudflareContext().env.CACHE;
+  try { const c = await kv.get(PATHS_KEY); if (c) return JSON.parse(c) as string[]; } catch { /* rebuild */ }
+  const paths = (await sitemap()).map((e) => e.url.replace(SITE_URL, "") || "/").filter((p) => p.startsWith("/") && !p.startsWith("//"));
+  try { await kv.put(PATHS_KEY, JSON.stringify(paths), { expirationTtl: 600 }); } catch { /* optional cache */ }
+  return paths;
+}
 async function crawlOne(path: string, inSitemap: boolean): Promise<CrawledPage> {
   const base: CrawledPage = { path, status: 0, redirectTo: null, canonical: null, noindex: false, h1: "", inSitemap, links: [] };
   try {
@@ -128,10 +136,11 @@ export async function linkCrawlBatchAction(offset: number): Promise<{ ok: true; 
   try {
     await requireAdmin();
     const start = Math.max(0, Math.floor(Number(offset) || 0));
-    const paths = (await sitemap()).map((e) => e.url.replace(SITE_URL, "") || "/").filter((p) => p.startsWith("/") && !p.startsWith("//"));
+    const paths = await sitemapPaths();
     const pages = await Promise.all(paths.slice(start, start + LINK_BATCH).map((p) => crawlOne(p, true)));
-    await hydrateCatalog(getCloudflareContext().env);
-    return { ok: true, total: paths.length, next: start + LINK_BATCH < paths.length ? start + LINK_BATCH : null, pages, products: start === 0 ? getProducts().map((p) => p.slug) : [] };
+    let products: string[] = [];
+    if (start === 0) { await hydrateCatalog(getCloudflareContext().env); products = getProducts().map((p) => p.slug); }
+    return { ok: true, total: paths.length, next: start + LINK_BATCH < paths.length ? start + LINK_BATCH : null, pages, products };
   } catch { return { ok: false, error: "The crawl could not run. Sign in again and retry." }; }
 }
 

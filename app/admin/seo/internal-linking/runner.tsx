@@ -20,20 +20,24 @@ export function LinkRunner() {
 
   async function run() {
     setRunning(true); setError(""); setPages([]); setDone(false);
-    let all: CrawledPage[] = []; let offset: number | null = 0; let prods: string[] = [];
+    let all: CrawledPage[] = []; let offset: number | null = 0; let prods: string[] = []; let skipped = 0;
     while (offset !== null) {
       setMsg(`Reading pages… ${all.length}${total ? ` of ${total}` : ""}`);
-      const r = await linkCrawlBatchAction(offset);
-      if (!r.ok) { setError(r.error); setRunning(false); return; }
+      let r: Awaited<ReturnType<typeof linkCrawlBatchAction>> | null = null;
+      for (let t = 0; t < 3 && !r?.ok; t++) { try { r = await linkCrawlBatchAction(offset); } catch { r = null; await new Promise((x) => setTimeout(x, 1500)); } }
+      if (!r || !r.ok) {
+        // A request that keeps failing must never freeze the run: skip that group of pages and say so.
+        skipped += 6; offset = offset + 6; if (total && offset >= total) break; continue;
+      }
       setTotal(r.total); all = [...all, ...r.pages]; if (r.products.length) { prods = r.products; setProducts(prods); } offset = r.next;
     }
+    if (skipped) setError(`${skipped} pages could not be read after 3 tries and were skipped, so the numbers below are incomplete. Run again to retry.`);
     // Targets outside the sitemap: check them so a link to a redirect or a missing page is reported, not guessed.
     const known = new Set(all.map((p) => p.path));
     const extra = [...new Set(all.flatMap((p) => p.links.map((l) => l.to)).filter((t) => !known.has(t)))].slice(0, MAX_EXTRA);
     for (let i = 0; i < extra.length; i += 12) {
       setMsg(`Checking link targets outside the sitemap… ${Math.min(i + 12, extra.length)} of ${extra.length}`);
-      const r = await linkTargetsAction(extra.slice(i, i + 12));
-      if (r.ok) all = [...all, ...r.pages];
+      try { const r = await linkTargetsAction(extra.slice(i, i + 12)); if (r.ok) all = [...all, ...r.pages]; } catch { /* a target that cannot be checked stays unchecked */ }
     }
     setPages(all); setRunning(false); setDone(true); setMsg("");
   }
