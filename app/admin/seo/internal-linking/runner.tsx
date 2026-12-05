@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { analyzeGraph } from "@/lib/seo/links/graph";
 import { analyzeClusters, orphanRecovery } from "@/lib/seo/links/clusters";
 import type { CrawledPage } from "@/lib/seo/links/types";
-import { linkCrawlBatchAction, linkTargetsAction } from "../actions";
+import { findCannibalization, keywordIssues, contentGaps, buildReport, type KeywordLite } from "@/lib/seo/links/phase6";
+import { linkCrawlBatchAction, linkTargetsAction, linkKeywordsAction } from "../actions";
 
 const MAX_EXTRA = 120;
 export function LinkRunner() {
@@ -16,7 +17,7 @@ export function LinkRunner() {
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
   const [done, setDone] = useState(false);
-  const [view, setView] = useState<"orphans" | "bad" | "depth" | "linked" | "topics">("orphans");
+  const [view, setView] = useState<"orphans" | "bad" | "depth" | "linked" | "topics" | "cannibal" | "gaps">("orphans");
 
   async function run() {
     setRunning(true); setError(""); setPages([]); setDone(false);
@@ -31,6 +32,8 @@ export function LinkRunner() {
       }
       setTotal(r.total); all = [...all, ...r.pages]; if (r.products.length) { prods = r.products; setProducts(prods); } offset = r.next;
     }
+    setSkippedN(skipped);
+    try { const k = await linkKeywordsAction(); if (k.ok) setKw(k.rows); } catch { /* keywords are optional */ }
     if (skipped) setError(`${skipped} pages could not be read after 3 tries and were skipped, so the numbers below are incomplete. Run again to retry.`);
     // Targets outside the sitemap: check them so a link to a redirect or a missing page is reported, not guessed.
     const known = new Set(all.map((p) => p.path));
@@ -44,7 +47,17 @@ export function LinkRunner() {
 
   const report = useMemo(() => (done ? analyzeGraph(pages, "/", new Set(products)) : null), [done, pages, products]);
   const topics = useMemo(() => (done ? analyzeClusters(pages) : null), [done, pages]);
+  const [kw, setKw] = useState<KeywordLite[]>([]);
+  const [skippedN, setSkippedN] = useState(0);
+  const overlaps = useMemo(() => findCannibalization(pages), [pages]);
+  const kwIss = useMemo(() => keywordIssues(kw, pages), [kw, pages]);
   const orphans = report?.nodes.filter((n) => n.orphan && n.inSitemap) ?? [];
+  const gaps = useMemo(() => (topics ? contentGaps(topics, kw) : []), [topics, kw]);
+  function downloadReport() {
+    if (!report || !topics) return;
+    const text = buildReport({ site: "beigeleads.com", at: new Date().toISOString(), pages, graph: report, topics, orphans: orphans.map((o) => o.path), overlaps, gaps, kwIssues: kwIss, skipped: skippedN });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" })); a.download = `internal-linking-report-${new Date().toISOString().slice(0, 10)}.md`; a.click();
+  }
   const byType = useMemo(() => { const m = new Map<string, { n: number; orphans: number; depth: number; d: number }>(); for (const n of report?.nodes ?? []) { const e = m.get(n.type) ?? { n: 0, orphans: 0, depth: 0, d: 0 }; e.n++; if (n.orphan) e.orphans++; if (n.depth !== null) { e.depth += n.depth; e.d++; } m.set(n.type, e); } return [...m.entries()].sort((a, b) => b[1].n - a[1].n); }, [report]);
 
   return (
@@ -79,7 +92,7 @@ export function LinkRunner() {
           </Panel>
 
           <div className="flex flex-wrap gap-2" role="tablist">
-            {([["orphans", `Orphans (${orphans.length})`], ["bad", `Broken & redirected (${report.bad.length})`], ["depth", "Crawl depth"], ["linked", "Most linked"], ["topics", "Topical clusters"]] as const).map(([k, l]) => (
+            {([["orphans", `Orphans (${orphans.length})`], ["bad", `Broken & redirected (${report.bad.length})`], ["depth", "Crawl depth"], ["linked", "Most linked"], ["topics", "Topical clusters"], ["cannibal", "Cannibalization"], ["gaps", "Content gaps"]] as const).map(([k, l]) => (
               <button key={k} role="tab" aria-selected={view === k} onClick={() => setView(k)} className={`rounded-full border px-4 py-1.5 text-sm ${view === k ? "border-forest-900 bg-forest-900 text-sand-50" : "border-sand-200 bg-white"}`}>{l}</button>
             ))}
           </div>
@@ -95,6 +108,24 @@ export function LinkRunner() {
           )}
           {view === "linked" && (
             <Panel title="Most linked-to pages"><ul className="divide-y divide-sand-200 text-sm">{report.topLinked.map((n) => <li key={n.path} className="flex justify-between px-5 py-2"><span className="font-mono text-xs">{n.path}</span><b>{n.inTotal} pages link here</b></li>)}</ul></Panel>
+          )}
+          {view === "cannibal" && (
+            <div className="space-y-3">
+              <p className="text-xs text-forest-700">Pages in the sitemap with the same or almost the same H1, and keywords assigned to one page by more than one idea. These are candidates only: decide by hand whether to differentiate, merge or redirect. Nothing is changed automatically.</p>
+              {overlaps.length === 0 ? <Empty title="No overlapping headings" text="No two indexable pages share the same or a near-identical H1." /> : (
+                <Panel title={`Pages with overlapping headings (${overlaps.length})`}><ul className="divide-y divide-sand-200 text-sm">{overlaps.map((o, i) => <li key={i} className="px-5 py-2"><Badge tone={o.kind === "same-heading" ? "bad" : "mute"}>{o.kind === "same-heading" ? "Same H1" : `Near ${Math.round(o.similarity * 100)}%`}</Badge> <span className="font-mono text-xs">{o.a}</span> vs <span className="font-mono text-xs">{o.b}</span><p className="text-xs text-forest-700">“{o.heading}”</p></li>)}</ul></Panel>
+              )}
+              <Panel title={`Keyword issues (${kwIss.length})`}>{kwIss.length === 0 ? <p className="px-5 py-3 text-sm">No keyword conflicts found{kw.length === 0 ? " (no keywords saved yet)" : ""}.</p> : <ul className="divide-y divide-sand-200 text-sm">{kwIss.map((k, i) => <li key={i} className="px-5 py-2"><Badge tone="mute">{k.kind === "shared-target" ? "Two keywords, one page" : k.kind === "missing-target" ? "No page chosen" : "Page not found"}</Badge> <b>{k.keyword}</b>{k.others?.length ? <> and {k.others.join(", ")}</> : null}{k.targetPath ? <> → <span className="font-mono text-xs">{k.targetPath}</span></> : null}</li>)}</ul>}</Panel>
+            </div>
+          )}
+          {view === "gaps" && topics && (
+            <div className="space-y-3">
+              <p className="text-xs text-forest-700">Recommendations from the crawl and your keyword list. Nothing is created or published; add a page only when you have real content for it.</p>
+              {gaps.length === 0 ? <Empty title="No gaps found" text="Every topic has a hub and enough pages." /> : (
+                <Panel title={`Content gaps (${gaps.length})`}><ul className="divide-y divide-sand-200 text-sm">{gaps.map((g, i) => <li key={i} className="px-5 py-2"><Badge tone="mute">{g.kind.replace(/-/g, " ")}</Badge> <b>{g.where}</b><p className="text-xs text-forest-700">{g.why}</p></li>)}</ul></Panel>
+              )}
+              <Button onClick={downloadReport}>Download measured report (.md)</Button>
+            </div>
           )}
           {view === "topics" && topics && (
             <div className="space-y-4">

@@ -72,6 +72,7 @@ describe("topic links", () => {
 });
 
 import { applyLinksToDoc, findOpportunities, hasAnchor } from "@/lib/seo/links/contextual";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 const P = (...t: any[]) => ({ type: "paragraph", content: t.map((x) => (typeof x === "string" ? { type: "text", text: x } : x)) });
 const doc = (...c: any[]) => ({ type: "doc", content: c });
 describe("contextual links", () => {
@@ -103,5 +104,25 @@ describe("orphan recovery", () => {
     const pages = [pg("/lists/healthcare-lists", []), pg("/lists/dentists-us", [], { h1: "Dentists" })];
     expect(orphanRecovery(["/lists/dentists-us"], pages)[0].from).toBe("/lists/healthcare-lists");
     expect(orphanRecovery(["/pricing"], pages)[0].from).toBe("/lists");
+  });
+});
+
+import { findCannibalization, keywordIssues, contentGaps, buildReport } from "@/lib/seo/links/phase6";
+const pg6 = (path: string, h1: string, extra: Partial<import("@/lib/seo/links/types").CrawledPage> = {}): import("@/lib/seo/links/types").CrawledPage => ({ path, status: 200, redirectTo: null, canonical: path, noindex: false, h1, inSitemap: true, links: [], ...extra });
+describe("phase 6", () => {
+  it("flags same and near headings, skips canonicalised and noindex pages", () => {
+    const o = findCannibalization([pg6("/a", "Dentist Email List USA"), pg6("/b", "Dentist email list, USA"), pg6("/c", "Plumbers email list"), pg6("/d", "Dentist Email List USA", { noindex: true }), pg6("/e", "Dentist Email List USA", { canonical: "/a" })]);
+    expect(o).toHaveLength(1); expect(o[0].kind).toBe("same-heading");
+  });
+  it("finds keyword conflicts", () => {
+    const k = keywordIssues([{ keyword: "x", targetPath: "/a", status: "idea" }, { keyword: "y", targetPath: "/a", status: "idea" }, { keyword: "z", targetPath: null, status: "idea" }, { keyword: "w", targetPath: "/gone", status: "idea" }], [pg6("/a", "A")]);
+    expect(k.map((i) => i.kind).sort()).toEqual(["missing-target", "shared-target", "target-not-found"]);
+  });
+  it("reports gaps and builds a report", () => {
+    const topics = { clusters: [{ id: "x", name: "X", hub: "/x", hubExists: false, members: 1, intraLinks: 0, crossOut: 0, crossIn: 0, membersNotLinkingToHub: [], membersHubDoesNotLinkTo: [], hubInbound: 0 }], unclassified: [], assignment: {} };
+    const g = contentGaps(topics, [{ keyword: "k", targetPath: null, status: "idea" }]);
+    expect(g.map((x) => x.kind)).toEqual(["hub-missing", "thin-cluster", "keyword-without-page"]);
+    const r = buildReport({ site: "s", at: "t", pages: [], graph: { bad: [], depthHistogram: { "1": 2 } } as never, topics, orphans: ["/o"], overlaps: [], gaps: g, kwIssues: [], skipped: 0 });
+    expect(r).toContain("Orphan pages: 1"); expect(r).toContain("/o");
   });
 });

@@ -1700,3 +1700,10 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 
 - Symptom: the crawl on `/admin/seo/internal-linking` froze at "Reading pages… 96". Causes: one failed server action rejected and stopped the loop with no recovery, and every batch rebuilt the whole sitemap and re-hydrated the catalog.
 - Fix: 6 pages per request (`LINK_BATCH`), sitemap paths cached in KV `links:paths:v1` (600 s), catalog hydrated only on the first batch, each batch retried 3 times, a group that still fails is skipped and reported ("N pages could not be read... numbers are incomplete. Run again."). Targets outside the sitemap are also wrapped in try/catch. No migration.
+
+## 189. Internal linking engine, Phase 6 of 6: cannibalization, gaps, report (5 Dec 2026) — extends sections 183-188
+
+- No migration, no new env var. `lib/seo/links/phase6.ts` (pure, tested): `findCannibalization` (indexable sitemap pages with the same or near-identical H1, Jaccard >= 0.85; canonicalised and noindex pages skipped), `keywordIssues` (two keywords on one page, keyword without a page, target missing from the crawl, from `seo_keywords`), `contentGaps` (hub missing, weak hub, thin cluster < 3 pages, keyword ideas without a page), `buildReport` (Markdown).
+- Admin `/admin/seo/internal-linking`: new tabs "Cannibalization" and "Content gaps", plus "Download measured report (.md)". The keyword list is loaded by `linkKeywordsAction` after the crawl (empty if migration 0029 is missing). Everything is a recommendation for a person: nothing is merged, redirected, created or published.
+- NOT built on purpose: Search Console numbers (needs the owner's OAuth approval; the Search Console page stays setup-only, so cannibalization is judged by headings and keywords, not by impressions) and AI-assisted suggestions (no AI provider is used for links; targets would have to be validated against real pages). Numbers in the report are only as complete as the crawl: a skipped-pages warning is written in the report.
+- Internal linking brief status: Phases 1-6 done. Admin screens behind Access and the live crawl on production are untested here.

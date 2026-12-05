@@ -152,3 +152,13 @@ export async function linkTargetsAction(targets: string[]): Promise<{ ok: true; 
     return { ok: true, pages: await Promise.all(list.map((p) => crawlOne(p, false))) };
   } catch { return { ok: false, error: "The check could not run." }; }
 }
+
+export async function linkKeywordsAction(): Promise<{ ok: true; rows: { keyword: string; targetPath: string | null; status: string }[] } | { ok: false; error: string }> {
+  try {
+    await requireAdmin();
+    const { listKeywords } = await import("@/lib/seo/keywords");
+    const { getDb } = await import("@/lib/db");
+    const r = await listKeywords(getDb(), {});
+    return { ok: true, rows: r.rows.map((k) => ({ keyword: k.keyword, targetPath: k.targetPath ?? null, status: k.status })) };
+  } catch { return { ok: false, error: "Keywords could not be read." }; }
+}
