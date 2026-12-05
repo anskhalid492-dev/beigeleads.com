@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { TopicLinks } from "@/components/shared/topic-links";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -49,7 +48,6 @@ export function ProductPageView({ slug }: { slug: string }) {
 
   return (
     <>
-      <Breadcrumbs wide items={[{ name: "Lists", href: "/lists" }, { name: c.name, href: `/lists/${c.slug}` }, { name: p.name, href: `/lists/${p.slug}` }]} />
       <ProductHero product={p} category={c} country={k} rows={rows} forSale={forSale} />
       <ProductOverview product={p} category={c} country={k} />
       <ProductStats product={p} country={k} cityCount={getCities(k.slug).length} />

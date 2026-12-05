@@ -1676,7 +1676,7 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 
 ## 185. Internal linking engine, Phase 3 of 6: structural links (5 Dec 2026) — extends sections 183-184
 
-- Product pages had NO breadcrumbs: they now show Lists > Category > Product (visible + BreadcrumbList JSON-LD through the shared `Breadcrumbs`). Category, country and other pages already had them.
+- CORRECTION (5 Dec 2026): product pages already had breadcrumbs inside `ProductHero`; the extra ones added in Phase 3 showed twice and were removed. Do not add `Breadcrumbs` in `product-page.tsx`.
 - `topicLinksFor(path, h1)` (`lib/seo/links/clusters.ts`) + server component `components/shared/topic-links.tsx` ("Keep exploring"): the page's own cluster hub plus two hand-picked neighbour clusters (`RELATED` map, one-line `BLURB` per hub, never a link to the page itself, no AI). Added to product pages, comparison pages and solution pages only; other page types are untouched on purpose. Hubs are real routes (`/lists/healthcare-lists`, `/lists/local-businesses-database`, `/lists/job-title-lists`, `/guides`, `/compare`, `/solutions`, `/lists/geographic-databases`, `/lists/business-email-lists`).
 - Not done: geography parent/child modules on state/city pages (the place pages already link to siblings and the national list), industry hierarchy modules, blog/glossary/guide modules (Phase 4 contextual links), sitemap index split (Phase 5). Render-checked locally on a product page (breadcrumb + module present); full build and the live crawl comparison (before/after) are still to run on production.
 - Tests in `tests/internal-links.test.ts`.
