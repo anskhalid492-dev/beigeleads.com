@@ -74,12 +74,12 @@ export function ProductHero({
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-sand-100 to-sand-50">
       <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[40rem] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(216,234,223,0.9), transparent)" }} />
-      <Breadcrumbs wide schema={false} items={[
+      <Breadcrumbs wide spaced schema={false} items={[
         { name: "Lists", href: "/lists" },
         ...(general ? [{ name: `${country.name} Business Email Lists`, href: `/lists/${country.slug}-business-email-lists` }] : [{ name: category.name, href: `/lists/${category.slug}` }]),
         { name: product.name, href: `/lists/${product.slug}` },
       ]} />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-6 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-20 lg:pt-8">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-20 lg:pt-8">
         <div>
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <DbBadge category={category.slug} hint={product.name} country={country.code} size="lg" />
