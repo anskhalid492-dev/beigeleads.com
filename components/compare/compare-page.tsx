@@ -10,7 +10,7 @@ import { compareHref } from "@/lib/compare";
 import type { Comparison } from "@/lib/compare-data";
 import { compareFaqs } from "@/lib/compare-view";
 import { FEATURE_GROUPS } from "@/lib/compare/features";
-import type { Avail, Detail, V } from "@/lib/compare/model";
+import type { Avail, Detail } from "@/lib/compare/model";
 import { calcPackages, priceLine, recommend } from "@/lib/compare/recommend";
 import { US_FEATURES, US_GLANCE, US_JOURNEY, US_LIMITS, US_POINTS } from "@/lib/compare/us";
 import { SITE_URL } from "@/lib/site";
