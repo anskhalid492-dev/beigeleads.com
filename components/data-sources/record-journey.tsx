@@ -89,9 +89,6 @@ export function RecordJourney() {
           <Field show={stage >= 4} icon={Boxes} label="Tags" value="dentist · small practice · city" />
         </div>
 
-        <p className="mt-3 border-t border-dashed border-sand-300 pt-3 text-xs text-forest-500">
-          Illustration with a made-up record. Real samples are masked too.
-        </p>
       </div>
 
       <ol className="mt-5 grid grid-cols-6 gap-1.5" aria-label="Record journey stages">

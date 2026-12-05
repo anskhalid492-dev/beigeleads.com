@@ -4,10 +4,15 @@ import { verifyAccessJwt, type AdminIdentity } from "./access";
 import { isEditorEmail, type BlogUser } from "./roles";
 import { SESSION_COOKIE, readSessionValue } from "./session";
 
+/** Access JWT: the header on protected paths; on paths outside the Access app (e.g. /api/admin/*) the signed CF_Authorization cookie, verified the same way. */
+async function accessToken(): Promise<string | null> {
+  return (await headers()).get("cf-access-jwt-assertion") ?? (await cookies()).get("CF_Authorization")?.value ?? null;
+}
+
 /** Layer 1: Cloudflare Access. Used by the login page itself. */
 export async function requireAccess(): Promise<AdminIdentity> {
   const { env } = getCloudflareContext();
-  const token = (await headers()).get("cf-access-jwt-assertion");
+  const token = await accessToken();
   const who = await verifyAccessJwt(token, { domain: env.ACCESS_TEAM_DOMAIN, aud: env.ACCESS_AUD });
   if (!who) throw new Error("forbidden");
   const allow = env.ADMIN_EMAILS?.split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
@@ -34,7 +39,7 @@ export async function requireAdmin(): Promise<AdminIdentity> {
  */
 export async function requireBlogUser(): Promise<BlogUser> {
   const { env } = getCloudflareContext();
-  const token = (await headers()).get("cf-access-jwt-assertion");
+  const token = await accessToken();
   const who = await verifyAccessJwt(token, { domain: env.ACCESS_TEAM_DOMAIN, aud: env.ACCESS_AUD });
   if (!who) throw new Error("forbidden");
   if (isEditorEmail(env.BLOG_EDITOR_EMAILS, who.email)) return { email: who.email, role: "editor" };
