@@ -15,3 +15,4 @@ export const competitors = [
 
 export const compareHref = (slug: string) => `/compare/beigeleads-vs-${slug}`;
 export const compareTitle = (name: string) => `BeigeLeads vs ${name}`;
+export { detailBySlug } from "./compare/index";

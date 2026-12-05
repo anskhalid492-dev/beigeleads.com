@@ -183,7 +183,7 @@ export const comparisons: Comparison[] = [
   {
     slug: "uplead",
     name: "UpLead",
-    tagline: "Credit plans with published prices and a short free trial.",
+    tagline: "A credit-based search platform with published prices, plus one-time CEO lists.",
     about: "UpLead publishes Essentials and Plus prices and a custom Professional plan. Its page says \"We verify email addresses with a data accuracy rate of 95%.\"",
     rows: [
       { label: "How you buy", them: "Subscription. Monthly plans have \"no contract or long-term commitment.\" Professional is annual only.", us: US.model },
