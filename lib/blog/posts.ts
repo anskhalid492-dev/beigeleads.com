@@ -1,4 +1,5 @@
-import type { Kind } from "./kind";
+import { KINDS, type Kind } from "./kind";
+import { withApprovedLinks } from "@/lib/seo/links/store";
 import { and, asc, desc, eq, inArray, like, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import { getDbFromEnv, schema } from "@/lib/db";
 import { cleanDoc, imagesOf, plainText, readingMinutes, slugifyText, type DocNode } from "./doc";
@@ -318,7 +319,8 @@ export async function getPublishedBySlug(env: Env, slug: string, kind: Kind = "b
     row.categoryId ? db.select().from(schema.blogCategories).where(eq(schema.blogCategories.id, row.categoryId)).limit(1) : Promise.resolve([]),
     db.select({ id: schema.blogTags.id, name: schema.blogTags.name, slug: schema.blogTags.slug }).from(schema.blogPostTags).innerJoin(schema.blogTags, eq(schema.blogTags.id, schema.blogPostTags.tagId)).where(eq(schema.blogPostTags.postId, row.id)),
   ]);
-  return { row, doc, category: cat[0] ?? null, tags };
+  const linked = await withApprovedLinks(env, `${KINDS[kind].pub}/${row.slug}`, doc); // approved internal links from the linking engine; the stored body is never changed
+  return { row, doc: linked, category: cat[0] ?? null, tags };
 }
 
 export async function relatedPublished(env: Env, row: Post, limit = 3): Promise<PublicCard[]> {

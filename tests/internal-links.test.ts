@@ -70,3 +70,29 @@ describe("topic links", () => {
   });
   it("gives utility pages sensible defaults", () => { expect(topicLinksFor("/pricing").related.length).toBe(2); });
 });
+
+import { applyLinksToDoc, findOpportunities, hasAnchor } from "@/lib/seo/links/contextual";
+const P = (...t: any[]) => ({ type: "paragraph", content: t.map((x) => (typeof x === "string" ? { type: "text", text: x } : x)) });
+const doc = (...c: any[]) => ({ type: "doc", content: c });
+describe("contextual links", () => {
+  const d = doc({ type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: "Healthcare email lists" }] }, P("Our healthcare email lists help clinics."), P("A suppression list matters too."));
+  const targets = [{ phrase: "healthcare email lists", href: "/lists/healthcare-lists", weight: 20, why: "Category hub" }, { phrase: "suppression list", href: "/glossary/suppression-list", weight: 14, why: "Glossary definition" }];
+  it("finds plain-paragraph mentions only, never headings", () => {
+    const o = findOpportunities({ path: "/blog/x", title: "Healthcare outreach", doc: d }, targets);
+    expect(o.map((x) => x.href).sort()).toEqual(["/glossary/suppression-list", "/lists/healthcare-lists"]);
+    expect(o.every((x) => x.reasons.length > 0 && x.score >= 25)).toBe(true);
+  });
+  it("skips targets already linked and the page itself", () => {
+    const linked = doc(P("Read ", { type: "text", text: "healthcare email lists", marks: [{ type: "link", attrs: { href: "/lists/healthcare-lists" } }] }, " and suppression list."));
+    expect(findOpportunities({ path: "/blog/x", title: "t", doc: linked }, targets).map((x) => x.href)).toEqual(["/glossary/suppression-list"]);
+    expect(findOpportunities({ path: "/glossary/suppression-list", title: "t", doc: d }, targets).map((x) => x.href)).not.toContain("/glossary/suppression-list");
+  });
+  it("applies links to a copy and leaves the original alone", () => {
+    const before = JSON.stringify(d);
+    const out = applyLinksToDoc(d, [{ anchor: "suppression list", href: "/glossary/suppression-list" }]);
+    expect(JSON.stringify(d)).toBe(before);
+    expect(JSON.stringify(out)).toContain('"href":"/glossary/suppression-list"');
+    expect(JSON.stringify(out)).toContain("A ");
+    expect(hasAnchor(d, "suppression list")).toBe(true); expect(hasAnchor(d, "Healthcare email lists")).toBe(true);
+  });
+});
