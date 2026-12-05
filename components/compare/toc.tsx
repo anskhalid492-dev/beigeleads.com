@@ -10,8 +10,8 @@ export function Toc({ items }: { items: { id: string; label: string }[] }) {
     return () => io.disconnect();
   }, [items]);
   return (
-    <nav aria-label="On this page" className="sticky top-16 z-30 -mx-4 border-y border-sand-200 bg-sand-50/95 px-4 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
-      <ul className="flex gap-1 overflow-x-auto py-2 text-sm font-semibold">
+    <nav aria-label="On this page" className="sticky top-16 z-30 -mx-4 border-y border-sand-200 bg-sand-50/95 px-4 backdrop-blur sm:mx-auto sm:w-fit sm:max-w-full sm:rounded-full sm:border">
+      <ul className="flex gap-1 overflow-x-auto px-1 py-2 text-sm font-semibold sm:justify-center">
         {items.map((i) => (
           <li key={i.id} className="shrink-0">
             <a href={`#${i.id}`} aria-current={active === i.id ? "true" : undefined} className={`block rounded-full px-3 py-1.5 ${active === i.id ? "bg-forest-900 text-sand-50" : "text-forest-900 hover:bg-sand-100"}`}>{i.label}</a>

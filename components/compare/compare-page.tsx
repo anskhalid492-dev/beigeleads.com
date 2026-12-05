@@ -49,37 +49,45 @@ function Tile({ name, d, size, dark }: { name: string; d: Detail | null; size: n
   );
 }
 
-function Versus({ them, d }: { them: string; d: Detail }) {
+function VsCard({ side, them, d }: { side: 0 | 1; them: string; d: Detail }) {
   const rows: [string, string, string][] = [
     ["Model", US_GLANCE.model, d.glance.model], ["Price", US_GLANCE.price, d.glance.price],
     ["Try first", US_GLANCE.trial, d.glance.trial], ["Best for", US_GLANCE.best, d.glance.best],
   ];
-  const grid = "grid grid-cols-2 md:grid-cols-[8rem_1fr_1fr]";
+  {
+    const us = side === 0;
+    const line = us ? "border-forest-700" : "border-sand-200";
+    return (
+      <article className={`flex h-full flex-col rounded-3xl p-6 sm:p-7 ${us ? "bg-forest-900 text-sand-100 shadow-lg" : "border border-sand-200 bg-white text-forest-700"}`}>
+        <header className="flex items-center gap-4">
+          <Tile name={us ? "BeigeLeads" : them} d={us ? null : d} size={56} />
+          <div className="min-w-0">
+            <h3 className={`text-xl font-extrabold ${us ? "text-sand-50" : "text-forest-900"}`}>{us ? "BeigeLeads" : them}</h3>
+            <p className="mt-0.5 text-sm">{us ? US_GLANCE.desc : d.glance.desc}</p>
+          </div>
+        </header>
+        <dl className={`mt-6 flex-1 divide-y ${us ? "divide-forest-700" : "divide-sand-200"} border-t ${line}`}>
+          {rows.map(([k, u, t]) => (
+            <div key={k} className="grid gap-1 py-3.5 sm:grid-cols-[6rem_1fr] sm:gap-4">
+              <dt className={`text-sm font-bold ${us ? "text-forest-300" : "text-forest-500"}`}>{k}</dt>
+              <dd className={`text-sm font-semibold ${us ? "text-sand-50" : "text-forest-900"}`}>{us ? u : t}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={`mt-5 rounded-2xl px-4 py-3 text-sm ${us ? "bg-forest-700 text-sand-50" : "bg-sand-100 text-forest-900"}`}>
+          <strong>Pick {us ? "BeigeLeads" : them}</strong> {first(us ? d.verdict.us : d.verdict.them, 220).toLowerCase()}
+        </p>
+      </article>
+    );
+  }
+}
+
+function Versus({ them, d }: { them: string; d: Detail }) {
   return (
-    <div className="mt-8 overflow-hidden rounded-3xl border border-sand-200 bg-white">
-      <div className={grid}>
-        <div className="hidden bg-sand-100 md:block" />
-        <header className="flex flex-col gap-3 bg-forest-900 p-5 text-sand-100 sm:flex-row sm:items-center sm:p-6">
-          <Tile name="BeigeLeads" d={null} size={52} />
-          <div><h3 className="text-lg font-extrabold text-sand-50 sm:text-xl">BeigeLeads</h3><p className="text-sm">{US_GLANCE.desc}</p></div>
-        </header>
-        <header className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:p-6">
-          <Tile name={them} d={d} size={52} />
-          <div><h3 className="text-lg font-extrabold text-forest-900 sm:text-xl">{them}</h3><p className="text-sm">{d.glance.desc}</p></div>
-        </header>
-      </div>
-      {rows.map(([k, u, t]) => (
-        <div key={k} className={`${grid} border-t border-sand-200`}>
-          <div className="col-span-2 bg-sand-100 px-5 pb-1 pt-3 text-xs font-bold text-forest-500 md:col-span-1 md:flex md:items-center md:py-4 md:text-sm">{k}</div>
-          <div className="border-t border-forest-700 bg-forest-900 px-5 py-4 text-sm font-semibold text-sand-50 md:border-t-0">{u}</div>
-          <div className="px-5 py-4 text-sm font-semibold text-forest-900">{t}</div>
-        </div>
-      ))}
-      <div className={`${grid} border-t border-sand-200`}>
-        <div className="col-span-2 bg-sand-100 px-5 pb-1 pt-3 text-xs font-bold text-forest-500 md:col-span-1 md:flex md:items-center md:py-4 md:text-sm">Pick it if</div>
-        <p className="border-t border-forest-700 bg-forest-100 px-5 py-4 text-sm md:border-t-0"><strong>BeigeLeads</strong> {first(d.verdict.us, 220).toLowerCase()}</p>
-        <p className="bg-sand-50 px-5 py-4 text-sm"><strong>{them}</strong> {first(d.verdict.them, 220).toLowerCase()}</p>
-      </div>
+    <div className="relative mt-8 grid items-stretch gap-4 md:grid-cols-2 md:gap-6">
+      <VsCard side={0} them={them} d={d} />
+      <div aria-hidden className="absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-sand-50 bg-purple-600 text-sm font-extrabold text-white shadow-md md:flex">vs</div>
+      <VsCard side={1} them={them} d={d} />
     </div>
   );
 }

@@ -1760,3 +1760,5 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 - Overview is one side-by-side `Versus` table (BeigeLeads dark column, competitor column, rows Model/Price/Try first/Best for, "Pick it if" row with untruncated text); stacks per row on phones. Grids use `auto-rows-fr` and `h-full` cards so every card in a section is equal.
 - OWNER-DECLARED: BeigeLeads data points now say Yes for contact name, job title, mobile, company LinkedIn, employee count, revenue, technology and social links (previously "where found"). Only claim what the files hold (refund policy). Still No: seniority, NAICS/SIC, intent, funding.
 - Compare FAQs reworded politely in BeigeLeads' favour using only backed facts (no accuracy or "better than" claims). Homepage/pricing FAQs were already polite and left as written.
+
+- Compare overview redo (5 Dec 2026, amends §197): the Overview is two equal cards (BeigeLeads dark, competitor white) with a centred purple "vs" badge on md+, label/value rows and a "Pick X ..." pill each; TOC pill bar is centred (`w-fit mx-auto`, scrolls on phones). Not checked by eye.
