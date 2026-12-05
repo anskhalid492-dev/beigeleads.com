@@ -1642,3 +1642,14 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 
 - `autoProductFaqs` (`lib/catalog.ts`) now has 13 search-style questions ("What is the X?", "How much does the X cost?", one-time vs subscription, free sample, verified emails, bounces, update frequency, countries, delivery, file format, cold email use, custom list), each answered directly in the first sentence from product data and published policies only. Price appears only for live, non-placeholder lists; the count only when real. FAQPage JSON-LD follows. Admin-saved custom FAQs (`source_json.faqs`) still override: press "Reset to automatic" in the product editor to get these.
 - `components/product/quality.tsx` redesigned: three dark proof tiles (SMTP checks, 90-day refresh, last updated), a 2x2 facts grid, a green "If emails bounce" card (5% / 95% policy) and the limits card. Facts unchanged. Not browser-checked.
+
+## 180. Pilo grounded on current product facts (5 Dec 2026) — extends sections 105-125
+
+- "Retraining" Pilo = grounding, not model training (§125). `getProductDetails` now returns the product's own `fieldCount` (64 for local-business lists), the 90-day refresh, the 5%/95% replacement policy and the product page's own FAQ answers (`productFaqs`, admin or automatic), so chat answers match the page. New prompt block PRODUCT FACTS in `buildSystem` (per-list facts only, null count = say so, never reuse another list's numbers; the rule never to state how many lists exist is unchanged). Counts, prices and dates still come live from the catalog (placeholder rules of §155/§158 apply).
+- Owner: press "Refresh" in /admin/beigepilot/sync after deploy (clears Pilo caches; catalog cache is about 60 s). Not tested against a live AI provider.
+
+## 181. Product page redesign pass 2 (5 Dec 2026) — amends sections 82, 179
+
+- Bottom of the product page: the two-part related section (6 cards + text rows "More lists you can open") is now ONE grid of up to 12 cards under "More business email lists you may need", plus a "Browse every list" button.
+- `autoProductFaqs` rewritten to avoid repeating the full product name: 13 questions with varied and long-tail phrasing ("Which contact details can I find for each X?", "Is it legal to send cold emails to X businesses?"), same facts and policies. Admin-saved FAQs still override: use "Reset to automatic" in the product editor.
+- `ProductStats` ("At a glance") and `ProductQuality` use the short headings "At a glance" and "Data quality and verification"; the product name sits in the line under the heading (keeps the keyword without the very long H2). Stats = one split panel (records + accuracy ring | ruled rows); quality facts = ruled list with no empty cells. Not browser-checked.

@@ -1,7 +1,7 @@
 // Read-only tools BeigePilot can call. Every fact the assistant states about products comes from here (the real catalog,
 // published Help Center content and the published legal pages), never from the model's memory. No tool writes anything,
 // opens an order, or returns download links, full contact records or admin data.
-import { formatUsd, getCategory, getCountry, getProduct, getProducts, getRelatedProducts, offeredPackages, sampleRowsOf, startingPriceCents, type Product } from "@/lib/catalog";
+import { formatUsd, getCategory, getCountry, getProduct, getProductFaqs, getProducts, getRelatedProducts, offeredPackages, sampleRowsOf, startingPriceCents, type Product } from "@/lib/catalog";
 import { hydrateCatalog } from "@/lib/catalog-db";
 import { discover } from "@/lib/discover";
 import { fieldSummary } from "@/lib/product-fields";
@@ -56,6 +56,13 @@ function summary(p: Product) {
     lastUpdatedRecorded: p.lastVerified ?? null,
     maskedSampleOnPage: sampleRowsOf(p.slug).length > 0, sampleRequestUrl: `/sample?product=${p.slug}`,
   };
+}
+
+/** The product page\'s own FAQ answers (admin-edited or automatic), so Pilo answers exactly as the page does. */
+function productFaqs(p: Product): { q: string; a: string }[] {
+  const c = getCategory(p.categorySlug); const k = getCountry(p.countrySlug);
+  if (!c || !k) return [];
+  try { return getProductFaqs(p, c, k).slice(0, 13).map(([q, a]) => ({ q, a })); } catch { return []; }
 }
 
 function card(p: Product): Card {
@@ -148,7 +155,7 @@ export async function runTool(ctx: ToolCtx, name: string, args: Record<string, u
       }
       case "getProductDetails": {
         const p = getProduct(str(args.slug, 100)); if (!p) return { error: "unknown product slug" };
-        return { ...summary(p), description: p.description, dataFields: fieldSummary(p.fields, 12), fieldCount: p.fields.length, fileFormats: p.fileFormats || "CSV, Excel or TXT", coverage: p.coverage || null, deliveryNote: "Delivered by email as a download link, mostly instantly and in some cases up to 12 hours." };
+        return { ...summary(p), description: p.description, dataFields: fieldSummary(p.fields, 12), fieldCount: p.fieldCount ?? p.fields.length, refreshCycle: "BeigeLeads refreshes its databases every 90 days.", replacementPolicy: "Bounced emails above 5% are replaced until the list is back at 95% verified (/legal/refund-replacement).", faqs: productFaqs(p), fileFormats: p.fileFormats || "CSV, Excel or TXT", coverage: p.coverage || null, deliveryNote: "Delivered by email as a download link, mostly instantly and in some cases up to 12 hours." };
       }
       case "getProductPackages": {
         const p = getProduct(str(args.slug, 100)); if (!p) return { error: "unknown product slug" };

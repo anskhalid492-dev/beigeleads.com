@@ -5,10 +5,9 @@ import { DbBadge } from "@/components/shared/db-icon";
 import { formatUsd, getCategory, getCountry, startingPriceCents, type Product } from "@/lib/catalog";
 import { fmtNum } from "./meta";
 
-const CARDS = 6;
+const CARDS = 12;
 export function RelatedProducts({ items }: { items: readonly Product[] }) {
   if (!items.length) return null;
-  const more = items.slice(CARDS);
   items = items.slice(0, CARDS);
   return (
     <section className="border-t border-sand-200 bg-sand-100 py-20 lg:py-24">
@@ -45,32 +44,11 @@ export function RelatedProducts({ items }: { items: readonly Product[] }) {
             );
           })}
         </ul>
-        {more.length > 0 && (
-          <nav aria-label="More lists" className="mt-20">
-            <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-forest-900 pb-4">
-              <h3 className="display text-3xl text-forest-900 sm:text-4xl">More lists you can open</h3>
-              <Link href="/lists" className="inline-flex items-center gap-1.5 rounded-full bg-forest-900 px-5 py-2.5 text-sm font-semibold text-sand-50 transition-colors hover:bg-purple-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">Browse every list <ArrowRight className="size-4" aria-hidden /></Link>
-            </div>
-            <ul className="grid md:grid-cols-2 md:gap-x-12">
-              {more.map((r) => {
-                const country = getCountry(r.countrySlug)?.name;
-                const recs = fmtNum(r.recordCount);
-                return (
-                  <li key={r.slug} className="border-b border-sand-300">
-                    <Link href={`/lists/${r.slug}`} className="group flex items-center gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 motion-reduce:transition-none">
-                      <DbBadge category={r.categorySlug} hint={r.name} country={getCountry(r.countrySlug)?.code} size="sm" />
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-2 text-[1.02rem] font-bold leading-snug text-forest-900 group-hover:underline group-hover:decoration-forest-500 group-hover:underline-offset-4">{r.name}</span>
-                        <span className="mt-1 block truncate text-sm text-forest-500">{[country, recs ? `${recs} records` : null].filter(Boolean).join(" · ") || getCategory(r.categorySlug)?.name}</span>
-                      </span>
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full border border-sand-300 text-forest-900 transition-all duration-200 group-hover:translate-x-1 group-hover:border-purple-600 group-hover:bg-purple-600 group-hover:text-white motion-reduce:transition-none" aria-hidden><ArrowRight className="size-4" /></span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        )}
+        <div className="mt-12 flex justify-center">
+          <Button asChild>
+            <Link href="/lists">Browse every list <ArrowRight className="size-4" aria-hidden /></Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

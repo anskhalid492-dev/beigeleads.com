@@ -21,8 +21,8 @@ export function ProductQuality({ product }: { product: Product }) {
   ];
   return (
     <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <h2 className="display max-w-3xl text-5xl text-forest-900 sm:text-6xl">{product.name} data quality and verification</h2>
-      <p className="mt-4 max-w-2xl text-lg">What we check, what you get, and where the limits are, stated plainly.</p>
+      <h2 className="display max-w-3xl text-5xl text-forest-900 sm:text-6xl">Data quality and verification</h2>
+      <p className="mt-4 max-w-2xl text-lg">How the {product.name} is checked, what you get, and where the limits are, stated plainly.</p>
 
       <ul className="mt-12 grid gap-4 md:grid-cols-3">
         {checks.map(({ icon: Icon, title, text }) => (
@@ -37,11 +37,11 @@ export function ProductQuality({ product }: { product: Product }) {
       </ul>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-        <dl className="grid gap-px overflow-hidden rounded-3xl border border-sand-300 bg-sand-300 sm:grid-cols-2">
+        <dl className="divide-y divide-sand-300 self-start rounded-3xl border border-sand-300 bg-sand-50">
           {facts.map(({ icon: Icon, k, v }) => (
-            <div key={k} className="bg-sand-50 p-6">
-              <dt className="flex items-center gap-2 font-bold text-forest-900"><Icon className="size-4 text-forest-500" aria-hidden /> {k}</dt>
-              <dd className="mt-2 text-[0.95rem] leading-relaxed">{v}</dd>
+            <div key={k} className="grid gap-1 p-6 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt className="flex items-center gap-2 font-bold text-forest-900"><Icon className="size-4 shrink-0 text-forest-500" aria-hidden /> {k}</dt>
+              <dd className="text-[0.95rem] leading-relaxed">{v}</dd>
             </div>
           ))}
         </dl>

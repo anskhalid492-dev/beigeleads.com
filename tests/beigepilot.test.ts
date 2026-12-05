@@ -236,3 +236,12 @@ describe("BeigePilot widget suggestions and personality", () => {
     expect(buildSystem({ ...(base as object), humor: "friendly", name: "Pilo<script>" } as never, "/")).not.toContain("<script>");
   });
 });
+
+describe("product grounding", () => {
+  it("tells Pilo to quote per-product facts and the 90-day refresh", () => {
+    const s = buildSystem({ instructions: "", name: "Pilo", humor: "friendly" } as never, "/");
+    expect(s).toContain("PRODUCT FACTS");
+    expect(s).toContain("every 90 days");
+    expect(s.indexOf("PRODUCT FACTS")).toBeLessThan(s.indexOf("GROUNDING RULES"));
+  });
+});
