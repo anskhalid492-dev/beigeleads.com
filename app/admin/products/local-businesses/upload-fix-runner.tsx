@@ -38,7 +38,7 @@ export function UploadFixRunner() {
     <div className="mt-8 max-w-4xl space-y-4 text-sm">
       <div className="rounded-2xl border border-sand-200 bg-white p-5 space-y-3">
         <h2 className="text-base font-semibold">Fix uploaded products (Excel upload)</h2>
-        <p>For products that still have the old wording (“… In The Email List in USA”): name becomes “10,000 USA {"{subject}"} Email Database 2027 Updated List”, the slug becomes “usa-{"{subject}"}-email-database” (old links redirect), each gets its own meta description and SEO title, and three packages: Starter 2,500 / $39, Professional 5,000 / $59 (recommended), Complete 10,000 / $99. Selected data fields are not changed. Existing delivery links stay on the packages with the same name.</p>
+        <p>For products with the old wording, or fixed earlier with the wrong country: name becomes “10,000 {"{country}"} {"{subject}"} Email Database 2027 Updated List” (the word USA only for United States products), the slug follows the country (old links redirect), Records is set to 10,000, each gets its own meta description and SEO title, and three packages: Starter 2,500 / $39, Professional 5,000 / $59 (recommended), Complete 10,000 / $99. Selected data fields are not changed. Existing delivery links stay on the packages with the same name.</p>
         <p className="text-xs text-forest-500">“10,000” in the name is an owner-declared figure: only keep it if each list can supply that many records.</p>
         <div className="flex flex-wrap gap-2">
           <button disabled={busy} onClick={preview} className="rounded-full border border-forest-700 px-4 py-2 font-semibold">Preview</button>
