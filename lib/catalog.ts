@@ -65,7 +65,7 @@ export type Product = {
   fieldCount?: number;
   coverage?: string;
   /** Real masked sample rows entered by the owner (section 97). */
-  samples?: readonly { business: string; address: string; city: string; phone: string; email: string; website: string }[];
+  samples?: readonly { business: string; address: string; city: string; phone: string; email: string; website: string; category?: string }[];
 };
 
 export type Package = {
@@ -228,13 +228,27 @@ const importedCategories = new Map<string, Category>();
 const importedCountries = new Map<string, Country>();
 let hiddenStatic: ReadonlySet<string> = new Set();
 let slugAliases: ReadonlyMap<string, string> = new Map(); // old slug -> current slug (renamed products)
+import { LOCAL_SAMPLE_ROWS } from "@/lib/local-sample";
 type SampleRowT = NonNullable<Product["samples"]>[number];
 let defaultSample: readonly SampleRowT[] = []; // the owner's one real masked sample, used by every product without its own (section 99)
 /** The rows to show for a product: its own real sample, else the site-wide real sample, else none. Never invented rows. */
 export function sampleRowsOf(slug: string): readonly SampleRowT[] {
   const p = getProduct(slug);
-  return p?.samples?.length ? p.samples : defaultSample;
+  if (p?.samples?.length) return p.samples;
+  // Every Local Businesses Database product shows the owner's masked HVAC file; the Category column carries the product's own subject.
+  if (p?.categorySlug === "local-businesses-database") { const label = titleSubject(p); return LOCAL_SAMPLE_ROWS.map((r) => ({ ...r, category: label })); }
+  return defaultSample;
 }
+const NAME_NOISE = /\b(emails?|e-mails?|phones?|numbers?|lists?|databases?|mailing|contacts?|leads?|data|directory|b2b|b2c|usa|us|united states|america|american|worldwide|global|updated|verified|new|latest|business(?:es)?)\b/gi;
+/** The audience named in a product's own title ("10,000 USA Landscapers Email Database 2027 Updated List" -> "landscapers"). Falls back to the category word only when nothing is left. */
+export function productSubject(p: Pick<Product, "name" | "countrySlug" | "region">, fallback = "local businesses"): string {
+  let s = p.name.replace(/\([^)]*\)/g, " ").replace(/\b\d[\d,.]*\s*[kKmM]?\+?/g, " ").replace(/\b20\d\d\b/g, " ");
+  if (p.region) s = s.replace(new RegExp(`\\b${p.region.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi"), " ");
+  const k = getCountry(p.countrySlug); if (k?.name) s = s.replace(new RegExp(`\\b${k.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi"), " ");
+  s = s.replace(NAME_NOISE, " ").replace(/\b(in|for|the|of)\b\s*$/i, " ").replace(/\s*[-–—|:,]+\s*/g, " ").replace(/\s{2,}/g, " ").trim().toLowerCase();
+  return s.length >= 3 ? s.slice(0, 60) : fallback;
+}
+const titleSubject = (p: Product) => productSubject(p, "Local businesses").split(" ").map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
 export const getDefaultSample = (): readonly SampleRowT[] => defaultSample;
 export function registerImported(x: { products: readonly Product[]; categories: readonly Category[]; countries: readonly Country[]; hidden?: readonly string[]; aliases?: Readonly<Record<string, string>>; defaultSample?: readonly SampleRowT[] }) {
   importedProducts = x.products;
@@ -301,36 +315,39 @@ export function getProductFaqs(p: Product, c: Category, k: Country): ProductFaq[
 
 /** The automatic FAQs: search-style questions (what people type into Google), each answered directly in the first sentence, from the product's own data and our published policies only. */
 export function autoProductFaqs(p: Product, c: Category, k: Country): ProductFaq[] {
-  const noun = c.singular.toLowerCase();
+  // The product's OWN audience keyword ("landscapers"), never the category word ("local businesses database").
+  const subj = productSubject(p, c.singular.toLowerCase());
   const verified = p.lastVerified ?? null;
   const real = !p.placeholderData && p.status === "live";
   const offered = offeredPackages(p).filter((x) => x.priceUsdCents > 0);
   const from = real && offered.length ? Math.min(...offered.map((x) => x.priceUsdCents)) : null;
   const countText = p.recordCount === null || p.placeholderData ? null : `${p.recordCount.toLocaleString("en-US")} records`;
   const place = p.coverage?.trim() || k.name;
-  const what = `${noun} email list`;
-  return [
-    [`What is included in this ${what} for ${place}?`,
-      `It is a ready-made database of ${noun} businesses in ${place}, sold as a file you download and keep. Each record is a business with contact details, so you can load it into your email tool or CRM and start outreach.${countText ? ` The list holds ${countText}.` : ""}`],
-    [`Which contact details can I find for each ${noun}?`, p.fields.length
+  const local = p.categorySlug === "local-businesses-database";
+  const faqs: ProductFaq[] = [
+    [`What is included in the ${subj} email list for ${place}?`,
+      `It is a ready-made ${subj} email database for ${place}, sold as a file you download and keep. Each record is a business with contact details, so you can load it into your email tool or CRM and start outreach.${countText ? ` The list holds ${countText}.` : ""}`],
+    [`What contact details come with each ${subj} record?`, p.fields.length
       ? `Each record can include ${fieldSummary(p.fields).toLowerCase()}. Not every business publishes every detail, so some cells can be empty. The fields section above shows what the file can contain.`
       : "The exact columns depend on the list. Request the free sample to see the fields and a set of masked rows before you buy."],
-    [`How much does a ${noun} contact database cost?`, from !== null
+    [`How much does a ${subj} contact list cost?`, from !== null
       ? `Packages for this list start at $${(from / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })} as a one-time payment. Pick the size that fits your campaign in the pricing section. There is no subscription and no per-export fee.`
       : "You pay once per package, with no subscription and no per-export fee. Package sizes and prices show in the pricing section once the list is on sale."],
     ["Do I pay once, or is there a monthly fee?", "You pay once, download the file and keep it. There are no credits, seats or renewals, and no account is needed. Payment is in crypto, and checkout shows the coins that are open."],
-    [`Can I see a sample before buying ${noun} emails?`, "Yes. Request a free sample by email, or look at the masked sample rows on this page. Sample files only contain masked data, so you can check the layout and fields before you pay."],
-    ["How do you check that the emails are real?", "Our team checks email addresses with SMTP checks, and BeigeLeads refreshes its databases every 90 days. No check is perfect, because some mail servers accept every address, so a small share can still bounce. The Refund & Returns policy explains what we do about that."],
-    ["What if a lot of emails bounce when I send?", "If more than 5% of the emails bounce, we replace the bounced emails until the list is back to 95%. If a replacement is not possible, you get a proportional refund in crypto. The Refund & Returns policy has the claim window and the steps."],
+    [`Can I see a sample of the ${subj} mailing list before I buy?`, "Yes. Request a free sample by email, or look at the masked sample rows on this page. Sample files only contain masked data, so you can check the layout and fields before you pay."],
+    [`How are the ${subj} email addresses checked?`, "Our team checks email addresses with SMTP checks, and BeigeLeads refreshes its databases every 90 days. No check is perfect, because some mail servers accept every address, so a small share can still bounce. The Refund & Returns policy explains what we do about that."],
+    [`What if many ${subj} emails bounce when I send?`, "If more than 5% of the emails bounce, we replace the bounced emails until the list is back to 95%. If a replacement is not possible, you get a proportional refund in crypto. The Refund & Returns policy has the claim window and the steps."],
     ["How fresh is this data?", verified
       ? `All BeigeLeads databases are refreshed every 90 days. This list was last updated on ${verified}.`
       : "All BeigeLeads databases are refreshed every 90 days. The last updated date for this list shows on the page once it is set."],
-    [`Does this list cover only ${place}, or other places too?`, `This list covers ${place}. For another country, state or city, browse the other lists or ask for a custom ${noun} database.`],
+    [`Does this ${subj} database cover only ${place}?`, `This list covers ${place}. For another country, state or city, browse the other lists or ask for a custom ${subj} database.`],
     ["How long until I get the file after payment?", "Once your payment is confirmed, we email you the download link. Delivery is mostly instant and takes up to 12 hours at most in some cases. You can download the file as many times as you like."],
     ["Which file type will I receive, and does it open in my CRM?", `${p.fileFormats?.trim() || "CSV, Excel or TXT"}. These open in Excel, Google Sheets and most email tools and CRMs.`],
-    [`Is it legal to send cold emails to ${noun} businesses?`, "It depends on your country and the contact's country, and you are responsible for how you use the data. Read the lawful use policy and the GDPR, CAN-SPAM and CASL pages before you send. We are not a law firm and this is not legal advice."],
-    [`Can you build a ${noun} list for one city or a narrower niche?`, "Yes. Use the custom list page to describe the places, fields and size you need. We review each request and tell you what is possible."],
+    [`Is it legal to send cold emails to ${subj}?`, "It depends on your country and the contact's country, and you are responsible for how you use the data. Read the lawful use policy and the GDPR, CAN-SPAM and CASL pages before you send. We are not a law firm and this is not legal advice."],
+    [`Can you build a ${subj} email list for one city or a narrower niche?`, "Yes. Use the custom list page to describe the places, fields and size you need. We review each request and tell you what is possible."],
   ];
+  if (local) faqs.push(["Do you offer more local businesses email databases?", "Yes. Beyond this list, BeigeLeads has many more local business email databases, grouped by trade and by place, such as home services, health and wellness, restaurants and local shops. Browse more local businesses email databases and pick the audience that matches your outreach. If your trade is not listed, the custom list page lets you request it."]);
+  return faqs;
 }
 
 export const getCategories = () => categories.filter((c) => c.kind !== "general");

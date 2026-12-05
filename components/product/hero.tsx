@@ -33,7 +33,7 @@ function DbWindow({ product, rows }: { product: Product; rows: readonly ProductS
         <table className="w-full min-w-[26rem] text-left text-[0.8rem]">
           <thead>
             <tr className="text-forest-300">
-              {["Business", "Email", "Phone"].map((h) => (
+              {["Business", ...(rows.some((r) => r.category) ? ["Category"] : []), "Email", "Phone"].map((h) => (
                 <th key={h} scope="col" className="px-4 py-2.5 font-semibold">
                   {h}
                 </th>
@@ -44,6 +44,7 @@ function DbWindow({ product, rows }: { product: Product; rows: readonly ProductS
             {rows.slice(0, 6).map((r, i) => (
               <tr key={r.business} className="row-in border-t border-white/10 text-sand-100" style={{ animationDelay: `${i * 140}ms` }}>
                 <td className="whitespace-nowrap px-4 py-2.5 font-medium text-sand-50">{r.business}</td>
+                {rows.some((x) => x.category) && <td className="whitespace-nowrap px-4 py-2.5">{r.category}</td>}
                 <td className="whitespace-nowrap px-4 py-2.5 font-mono">{r.email}</td>
                 <td className="whitespace-nowrap px-4 py-2.5 font-mono">{r.phone}</td>
               </tr>

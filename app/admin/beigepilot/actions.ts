@@ -188,11 +188,15 @@ export async function deleteAllConversationsAction(form: FormData): Promise<void
   revalidatePath("/admin/beigepilot/conversations");
 }
 
-/** Clears every cache Pilo reads Help, Glossary and Knowledge from, so the next question uses the newest published content. */
-export async function refreshPiloAction(): Promise<void> {
-  const who = await actor(); if (!who) return;
-  const env = getCloudflareContext().env;
-  await refreshPilo(env);
-  await audit(env, who, "contentSync", "refresh");
-  revalidatePath("/admin/beigepilot/sync");
+/** Clears every cache Pilo reads Help, Glossary, Knowledge, the product catalog and the widget config from, so the next question uses the newest content. */
+export async function refreshPiloAction(): Promise<{ ok: boolean; text: string }> {
+  try {
+    const who = await actor(); if (!who) return { ok: false, text: "Your admin session has ended. Sign in again." };
+    const env = getCloudflareContext().env;
+    await refreshPilo(env);
+    for (const k of ["catalog:imp:v2", "beigepilot:config:v5"]) { try { await env.CACHE.delete(k); } catch { /* ignore */ } }
+    await audit(env, who, "contentSync", "refresh");
+    revalidatePath("/admin/beigepilot/sync");
+    return { ok: true, text: "Done. Pilo will read the newest content, including product data, on the next question." };
+  } catch { return { ok: false, text: "The refresh failed. Try again in a moment." }; }
 }

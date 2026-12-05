@@ -28,6 +28,7 @@ export const FAQ_LINK_RULES: readonly Rule[] = [
   { re: /\bteam purchase requests?\b/i, href: "/team-purchase-requests" },
   { re: /\bcustom list (?:page|builder|request)\b/i, href: "/custom-list" },
   { re: /\b(?:free (?:masked )?sample|sample page|request a sample)\b/i, href: "/sample" },
+  { re: /\bmore local business(?:es)? email databases\b/i, href: "/lists/local-businesses-database" },
   { re: /\bbundles?\b/i, href: "/bundles" },
   { re: /\bhow it works\b/i, href: "/how-it-works" },
   { re: /\bpricing page\b/i, href: "/pricing" },

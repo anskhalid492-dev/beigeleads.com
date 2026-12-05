@@ -7,6 +7,7 @@ import { fmtNum } from "./meta";
 
 const columns: { field: string; label: string; key: keyof ProductSampleRow }[] = [
   { field: "Business name", label: "Business name", key: "business" },
+  { field: "Category", label: "Category", key: "category" },
   { field: "Address", label: "Address", key: "address" },
   { field: "City", label: "City", key: "city" },
   { field: "Phone", label: "Phone", key: "phone" },

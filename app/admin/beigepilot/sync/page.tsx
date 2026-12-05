@@ -1,10 +1,9 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Badge, Empty, PageHeader, Panel, StatCard, fmtDate } from "@/components/admin/ui";
-import { Button } from "@/components/ui/button";
 import { guardAdmin } from "@/lib/admin/guard";
 import { syncStatus } from "@/lib/beigepilot/sync";
 import { BpNav } from "../nav";
-import { refreshPiloAction } from "../actions";
+import { RefreshButton } from "./refresh-button";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +23,8 @@ export default async function SyncPage() {
       </div>
       <Panel title="Refresh now">
         <div className="space-y-3 p-5 text-sm">
-          <p>Clears the caches Pilo uses for Help, Glossary and your own Knowledge entries. Use it after a big edit if you do not want to wait a minute. A fingerprint changes whenever published text changes.</p>
-          <form action={refreshPiloAction}><Button type="submit">Refresh Pilo&apos;s content</Button></form>
+          <p>Clears the caches Pilo uses for Help, Glossary, your own Knowledge entries and product data. Use it after a big edit if you do not want to wait a minute. A fingerprint changes whenever published text changes.</p>
+          <RefreshButton />
         </div>
       </Panel>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
