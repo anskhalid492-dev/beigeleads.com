@@ -82,3 +82,5 @@ export const US_LIMITS: Pair[] = [
 ];
 
 export const US_LICENSING = "You buy a file and keep it. Use it for your own lawful business outreach. No spam, fraud, harassment or resale of the file, as set out in our lawful use policy and terms. Opt-out requests are applied to every future file we deliver.";
+
+export const US_GLANCE = { desc: "Store of ready-made business lists", model: "One-time purchase, you keep the file", price: "Per list, shown on each list page", trial: "Free masked sample", best: "A finished list for a campaign" };

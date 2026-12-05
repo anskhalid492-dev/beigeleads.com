@@ -33,6 +33,8 @@ export type Detail = {
   /** Hero headline question. */
   headline: string;
   overview: string[];
+  /** Short facts for the profile cards (a few words each). */
+  glance: { desc: string; model: string; price: string; trial: string; best: string };
   plans: Plan[];
   pricingNotes: { label: string; value: string }[];
   /** Calculator defaults. */

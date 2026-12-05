@@ -12,6 +12,7 @@ export const uplead: Detail = {
     "One thing changes the usual \"subscription versus one-time\" story: UpLead also sells pre-built CEO lists as a one-time purchase, delivered as CSV after Stripe checkout. So UpLead is not subscription-only. Its list packages are priced far above a typical local-business list, and they cover chief executives, not local business categories.",
     "BeigeLeads is a store of ready-made business lists. You open a list, read a masked sample, buy once in crypto and get a file. It is not a search platform. The honest question is which model matches how you prospect.",
   ],
+  glance: { desc: "Search platform: spend credits to reveal contacts", model: "Monthly or annual plans, plus one-time CEO lists", price: "From $99 a month ($74 billed annually)", trial: "7 days, 5 credits", best: "Continuous prospecting with filters and CRM links" },
   plans: [
     { name: "Free trial", monthly: "$0 for 7 days", credits: "5 credits", seats: "1 user", includes: "Verified emails, mobile phones, Chrome extension" },
     { name: "Essentials", monthly: "$99 per month", annual: "$74 per month, billed annually", credits: "170 a month, or 2,040 on annual", seats: "1 user", includes: "Verified emails, mobile phones, CRM integration. Extra credits $0.60." },

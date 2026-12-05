@@ -1728,3 +1728,9 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 - Tests: `tests/compare-engine.test.ts`. Browser-checked UpLead at 1280 and 375 px (no horizontal scroll); other pages only structure-checked (one H1, all 10 section ids, tables).
 
 - 5 Dec 2026 (owner): every product's "Last updated" is now 1 January 2027 (`PRODUCT_VERIFIED` in `lib/product-fields.ts`; a later date set in the admin still wins, earlier dates are replaced). Product hero has more space under the header (`Breadcrumbs spaced`, `pt-14 sm:pt-16`, hero `pt-10`). Owner-declared date, as in section 102.
+
+## 192. Comparison page redesign: cards, less text (5 Dec 2026) — amends section 191
+
+- Owner request (5 Dec 2026): the comparison page had too much text. `components/compare/compare-page.tsx` was rewritten as a card layout: light split hero with a versus card (logos + three short facts), Overview = two profile cards (`Detail.glance`, `US_GLANCE`) plus a one-line "Pick X if" pair, pricing as plan cards (terms collapsed), icon-only data-point matrix, feature groups as `<details>` accordions (first open), step-card journeys, short pros/cons, compact use-case cards with one real product link each. Text is shortened with `first()`.
+- REMOVED (owner): the Final verdict block, the "Sources and research date" list and the "More comparisons" / glossary / guides line. Source links stay in the code (`d.sources`) and on `/admin/seo/comparisons`; the research date shows only as "Compared <date>" in the hero. Verdict texts are still used for the "Pick X if" lines. Article JSON-LD and FAQs unchanged. `glance` was added to `Detail` (UpLead hand-written, others derived in `partial.ts`).
+- Checked: tsc, eslint, 5 compare tests, dev render (200, one H1, removed blocks absent). NOT checked by eye at 1280/375 px.

@@ -44,6 +44,13 @@ export function derive(c: Comparison, i: PartialInput): Detail {
     logo: LOGOS[c.slug],
     headline: `BeigeLeads vs ${name}: which is worth your money?`,
     overview: [c.about, i.note ?? "", "BeigeLeads is a store of ready-made business lists. You read a masked sample, buy once in crypto and receive a file. It is not a search platform, so the real question is whether you need a list or ongoing access."].filter(Boolean),
+    glance: {
+      desc: group ? "Plan, seat or credit based prospecting tools" : i.kind === "store" ? "Store of ready-made contact lists" : "Prospecting platform",
+      model: i.features.subscription?.note ?? i.features.oneTime?.note ?? i.plans[0]?.name ?? "See pricing page",
+      price: i.plans[0]?.monthly ?? "See pricing page",
+      trial: i.features.freeTier?.note ?? i.features.sampleFirst?.note ?? "Not verified yet",
+      best: c.chooseThem[0] ?? "",
+    },
     plans: i.plans,
     pricingNotes: c.rows.filter((r) => /price|cost|credit|contract|cancel|how you buy|rollover|seats|plan/i.test(r.label) && !/not stated/i.test(r.them)).map((r) => ({ label: r.label, value: r.them })),
     calc: i.calc,
