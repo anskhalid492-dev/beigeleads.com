@@ -5,6 +5,9 @@ import { uplead } from "./uplead";
 import { apollo } from "./apollo";
 import { lusha } from "./lusha";
 import { zoominfo } from "./zoominfo";
+import { cognism } from "./cognism";
+import { seamlessAi } from "./seamless-ai";
+import { rocketreach } from "./rocketreach";
 
 const v = (s: "yes" | "no" | "partial" | "nd", note?: string) => ({ s, note });
 
@@ -73,6 +76,9 @@ partials.uplead = uplead;
 partials.apollo = apollo;
 partials.lusha = lusha;
 partials.zoominfo = zoominfo;
+partials.cognism = cognism;
+partials["seamless-ai"] = seamlessAi;
+partials.rocketreach = rocketreach;
 
 export const detailBySlug = partials;
 export { FEATURE_GROUPS, ALL_FEATURE_KEYS } from "./features";
