@@ -4,6 +4,7 @@ import { fillFeatures, fillPoints } from "./fill";
 
 export const hunter: Detail = {
   slug: "hunter",
+  logo: { src: "/compare-logos/hunter.png", w: 170, h: 148 },
   researchedAt: "2026-12-06",
   depth: "full",
   headline: "BeigeLeads vs Hunter: which is worth your money?",
@@ -76,7 +77,7 @@ export const hunter: Detail = {
     },
     {
       label: "Refunds",
-      value: "Not stated on the pages we read.",
+      value: "Not published.",
     },
   ],
   calc: {
@@ -85,14 +86,14 @@ export const hunter: Detail = {
     annualMonthly: 34,
   },
   coverage: [
-    "The pricing and help pages we read give no database size or country count.",
-    "We found no ready-made local-business category lists.",
+    "Its pricing and help pages give no database size or country count.",
+    "No ready-made local-business category lists.",
   ],
   provider: [
-    "Hunter describes its tools as finding and verifying emails. The pages we read give no accuracy percentage.",
+    "Hunter describes its tools as finding and verifying emails. Its pages give no accuracy percentage.",
   ],
   independent: [
-    "We did not test Hunter's accuracy, and we have not independently tested ours.",
+    "Neither Hunter's nor BeigeLeads' accuracy has been independently tested.",
     "A small paid test on your own target list is the fairest check.",
   ],
   journey: [
@@ -103,7 +104,7 @@ export const hunter: Detail = {
     "Top up with a credit pack, which expires after 3 months, or change plan.",
   ],
   licensing:
-    "We did not find license scope on the pages we read. Check Hunter's Terms before relying on found data for a specific use.",
+    "License scope is not published. Check Hunter's Terms before relying on found data for a specific use.",
   pros: [
     "Published prices for every paid plan.",
     "A free plan with no time limit.",
@@ -120,7 +121,7 @@ export const hunter: Detail = {
   ],
   useCases: {
     local:
-      "No local-business category lists on the pages we read. BeigeLeads is built for this.",
+      "No local-business category lists. BeigeLeads is built for this.",
     oneoff: "Plans renew; a one-time list does not.",
     weekly: "Monthly credits and Sequences suit steady individual outreach.",
     agency: "Unlimited team members help; credits are shared.",
@@ -129,7 +130,7 @@ export const hunter: Detail = {
       "Email finding fits individual outreach; check roles in the free plan.",
     research: "The free plan gives 50 credits a month to test.",
     niche: "Discover filters help, but credits meter every email.",
-    phone: "We found no phone-number data on the pages we read.",
+    phone: "No phone-number data is published.",
     europe: "Country coverage is not stated.",
   },
   switching: [

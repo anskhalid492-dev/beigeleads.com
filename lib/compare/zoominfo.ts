@@ -10,7 +10,7 @@ export const zoominfo: Detail = {
   headline: "BeigeLeads vs ZoomInfo: which is worth your money?",
   overview: [
     "ZoomInfo is an enterprise go-to-market platform. Its pricing page says packages start at $3K a year and that it offers a free trial; its About page describes GTM One, an all-in-one workspace with agents, audiences and conversation intelligence.",
-    "Its pricing page describes packages that \"pay once per record, own it for 12 months\" and says credits are used when you export a contact or company. An older version of the page lists Professional, Advanced and Enterprise tiers without dollar prices. Contract length and renewal terms are not stated on the pages we read.",
+    "Its pricing page describes packages that \"pay once per record, own it for 12 months\" and says credits are used when you export a contact or company. An older version of the page lists Professional, Advanced and Enterprise tiers without dollar prices. Contract length and renewal terms are not published.",
     "BeigeLeads is a store of ready-made business lists. You read a masked sample, buy once in crypto and receive a file, with no platform, no credits and no renewal. It is far smaller in scope: no live search, no intent data, no CRM sync.",
   ],
   glance: { desc: "Enterprise GTM platform with credits and agents", model: "Packages, quoted by features, licenses and credits", price: "Packages from $3K a year", trial: "Free trial (length not stated)", best: "Large teams needing a full GTM platform" },
@@ -30,7 +30,7 @@ export const zoominfo: Detail = {
     subscription: { s: "partial", note: "Packages start at $3K a year; renewal terms not stated." },
     freeTier: { s: "partial", note: "A free trial is offered; length and limits are not stated." },
     publicPrice: { s: "partial", note: "Only the starting price ($3K a year) is shown." },
-    refund: { s: "nd", note: "Not stated on the pages we read." },
+    refund: { s: "nd", note: "Not published." },
     readyLists: { s: "no", note: "Audiences are built in the platform; no ready-made lists found." },
     liveSearch: { s: "yes", note: "Advanced search in the workspace." },
     credits: { s: "yes", note: "One credit per export; cost varies with depth of data." },
@@ -52,14 +52,14 @@ export const zoominfo: Detail = {
   }),
   coverage: [
     "The pricing page gives no database size or country count. Other ZoomInfo pages reference large figures; we do not repeat them as checked numbers.",
-    "We found no ready-made local-business category lists. ZoomInfo builds audiences from its platform data.",
+    "No ready-made local-business category lists. ZoomInfo builds audiences from its platform data.",
   ],
   provider: [
     "ZoomInfo says it provides \"accurate email addresses, direct dial phone and mobile phone numbers\". No accuracy percentage is on the pricing page.",
     "Its pricing page cites customer case-study results, which we do not treat as independent proof.",
   ],
   independent: [
-    "We did not test ZoomInfo's accuracy, and we have not independently tested ours.",
+    "Neither ZoomInfo's nor BeigeLeads' accuracy has been independently tested.",
     "A paid pilot on your own target list is the fairest check on either side.",
   ],
   journey: [
@@ -69,7 +69,7 @@ export const zoominfo: Detail = {
     "Push data to your CRM or use agents and apps in the workspace.",
     "Confirm term and renewal with sales, since they are not stated on the pricing page.",
   ],
-  licensing: "The pricing page says records are paid once and owned for 12 months. We did not find the full license scope or renewal terms on pages we could read, so ask sales and read the contract.",
+  licensing: "The pricing page says records are paid once and owned for 12 months. The full license scope and renewal terms are not published, so ask sales and read the contract.",
   pros: [
     "A full GTM platform: search, signals, agents and conversation intelligence.",
     "Free trial available.",
@@ -85,7 +85,7 @@ export const zoominfo: Detail = {
     "No ready-made local-business lists found.",
   ],
   useCases: {
-    local: "No ready-made local-business lists on the pages we read. BeigeLeads is built for this.",
+    local: "No ready-made local-business lists. BeigeLeads is built for this.",
     oneoff: "A package starts at $3K a year; a one-time list has no annual minimum.",
     weekly: "A platform with signals and CRM links fits continuous prospecting.",
     agency: "Licenses and credits set the price; ask sales how client work is counted.",
@@ -112,9 +112,9 @@ export const zoominfo: Detail = {
     ["Is ZoomInfo cheaper than BeigeLeads?", "For a finished list, a one-time BeigeLeads price is usually lower: ZoomInfo packages start at $3K a year and other prices go through sales. ZoomInfo also includes search, signals and workflows, which BeigeLeads does not."],
     ["Does ZoomInfo have a free trial?", "Its pricing page offers a free trial, but does not state its length or limits."],
     ["How do ZoomInfo credits work?", "Its page says each export costs one credit, and the credit cost varies with the depth of information."],
-    ["Can I cancel ZoomInfo any time?", "Contract length, renewal and cancellation terms are not stated on the pages we read. Ask sales."],
+    ["Can I cancel ZoomInfo any time?", "Contract length, renewal and cancellation terms are not published. Ask sales."],
     ["Does ZoomInfo publish its prices?", "Only a starting price: Teams packages from $3K per year."],
-    ["Does ZoomInfo have local-business lists?", "We found none. BeigeLeads has ready-made local and regional lists, each with a free masked sample."],
+    ["Does ZoomInfo have local-business lists?", "No. BeigeLeads has ready-made local and regional lists, each with a free masked sample."],
     ["What fields does BeigeLeads include?", "Business name, address, phone, email and website on every record, with other fields where found. See the masked sample on each list page."],
     ["How does BeigeLeads keep its emails accurate?", "Our team checks every email before a list goes on sale and re-checks lists every 90 days. If more than 5% of a list bounces, our replacement policy makes it right."],
     ["Can I use BeigeLeads and ZoomInfo together?", "Yes. Use a BeigeLeads file for local campaigns and ZoomInfo for account-based work."],

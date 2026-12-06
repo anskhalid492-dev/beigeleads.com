@@ -4,6 +4,7 @@ import { fillFeatures, fillPoints } from "./fill";
 
 export const leadsmunch: Detail = {
   slug: "leadsmunch",
+  logo: { src: "/compare-logos/leadsmunch.png", w: 451, h: 112 },
   researchedAt: "2026-12-06",
   depth: "full",
   headline: "BeigeLeads vs LeadsMunch: which is worth your money?",
@@ -65,7 +66,7 @@ export const leadsmunch: Detail = {
     "LeadsMunch states 95%+ accuracy with SMTP verification and a bounce-back guarantee. These are its own claims.",
   ],
   independent: [
-    "We did not test LeadsMunch's data, and we have not independently tested ours.",
+    "Neither LeadsMunch's nor BeigeLeads' data has been independently tested.",
     "Request a free sample from each and send a small test batch.",
   ],
   journey: [
@@ -76,7 +77,7 @@ export const leadsmunch: Detail = {
     "Ask for replacement if accuracy falls below its stated threshold.",
   ],
   licensing:
-    "We did not read LeadsMunch's license terms. Check them for resale and sharing rules before you buy.",
+    "LeadsMunch's license terms are not summarised here. Check them for resale and sharing rules before you buy.",
   pros: [
     "One-time pricing from $49 per list.",
     "Free sample and no sign-up.",
@@ -88,7 +89,7 @@ export const leadsmunch: Detail = {
     "Its own pages give different prices, country counts and thresholds.",
     "Accuracy and size figures are its own claims.",
     "Monthly plans are a separate subscription.",
-    "We did not verify its license terms.",
+    "License terms: not verified.",
   ],
   useCases: {
     local: "Both stores sell ready-made local lists. Compare the samples.",

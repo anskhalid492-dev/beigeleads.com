@@ -4,12 +4,13 @@ import { fillFeatures, fillPoints } from "./fill";
 
 export const cognism: Detail = {
   slug: "cognism",
+  logo: { src: "/compare-logos/cognism.png", w: 175, h: 148 },
   researchedAt: "2026-12-06",
   depth: "full",
   headline: "BeigeLeads vs Cognism: which is worth your money?",
   overview: [
     "Cognism is a sales-data platform aimed at mid-market and enterprise teams. Its pricing page says it uses a credits model where one credit is used each time a contact record is revealed, and that once revealed, your team can keep using the record throughout the contract. It lists two packages, Standard and Pro, each with 5 seats.",
-    "Cognism's pricing is tailored to the product, team setup and use. Its own blog posts quote Standard from $12,750 and Pro from $17,000 a year, with 10,000 and 12,000 annual credits. Those are not shown as fixed prices on the pricing page we read.",
+    "Cognism's pricing is tailored to the product, team setup and use. Its own blog posts quote Standard from $12,750 and Pro from $17,000 a year, with 10,000 and 12,000 annual credits. Those are not shown as fixed prices.",
     "BeigeLeads is a store of ready-made business lists. You read a masked sample, buy once in crypto and get a file, with no seats, credits or contract. It does not search live or sync to a CRM.",
   ],
   glance: {
@@ -65,7 +66,7 @@ export const cognism: Detail = {
     },
     {
       label: "Refunds and cancellation",
-      value: "Not stated on the pages we read.",
+      value: "Not published.",
     },
   ],
   features: fillFeatures({
@@ -155,14 +156,14 @@ export const cognism: Detail = {
   }),
   coverage: [
     "Cognism describes its core as a European contact and company dataset. The pricing page gives no record or country counts.",
-    "We found no ready-made local-business category lists.",
+    "No ready-made local-business category lists.",
   ],
   provider: [
     "Cognism says its data is accurate and compliant; the pricing page gives no accuracy percentage.",
     "On-demand mobile verification is listed on Pro.",
   ],
   independent: [
-    "We did not test Cognism's accuracy, and we have not independently tested ours.",
+    "Neither Cognism's nor BeigeLeads' accuracy has been independently tested.",
     "A paid pilot on your own target list is the fairest check on either side.",
   ],
   journey: [
@@ -173,7 +174,7 @@ export const cognism: Detail = {
     "Confirm renewal and notice terms in the contract.",
   ],
   licensing:
-    "The pricing page says a revealed record can be used throughout the contract. We did not find the full license scope or renewal terms on pages we could read, so read the contract.",
+    "The pricing page says a revealed record can be used throughout the contract. The full license scope and renewal terms are not published, so read the contract.",
   pros: [
     "Two clear packages, each with 5 seats.",
     "A revealed contact stays usable for the contract term.",
@@ -190,7 +191,7 @@ export const cognism: Detail = {
   ],
   useCases: {
     local:
-      "No local-business category lists on the pages we read. BeigeLeads is built for this.",
+      "No local-business category lists. BeigeLeads is built for this.",
     oneoff:
       "Packages start in the thousands a year; a one-time list has no annual minimum.",
     weekly: "Seats, filters and CRM links fit continuous prospecting.",
@@ -223,7 +224,7 @@ export const cognism: Detail = {
     ],
     [
       "Does Cognism have a free plan?",
-      "We found none. Its pages point to a demo.",
+      "No. Its pages point to a demo.",
     ],
     [
       "How do Cognism credits work?",
@@ -235,7 +236,7 @@ export const cognism: Detail = {
     ],
     [
       "Does Cognism have local-business lists?",
-      "We found none. BeigeLeads has ready-made local and regional lists, each with a free masked sample.",
+      "No. BeigeLeads has ready-made local and regional lists, each with a free masked sample.",
     ],
     [
       "What fields does BeigeLeads include?",

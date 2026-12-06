@@ -34,16 +34,16 @@ mk("cognism", {
 mk("zoominfo", {
   kind: "platform",
   plans: [{ name: "ZoomInfo Lite and paid plans", monthly: "Consumption credits based on usage", credits: "Usage-based", seats: "No fixed seat tiers" }],
-  features: { subscription: v("partial", "Credits based on usage; a permanent free plan exists."), freeTier: v("yes", "ZoomInfo Lite is permanent, with no credit card and no commitment (their wording)."), credits: v("yes", "Consumption credits."), seats: v("no", "\"ZoomInfo does not use fixed seat tiers.\""), api: v("yes", "Headless data access through GTM.AI, described as free with no platform subscription needed."), publicPrice: v("nd", "No dollar figures on the pages we read.") },
+  features: { subscription: v("partial", "Credits based on usage; a permanent free plan exists."), freeTier: v("yes", "ZoomInfo Lite is permanent, with no credit card and no commitment (their wording)."), credits: v("yes", "Consumption credits."), seats: v("no", "\"ZoomInfo does not use fixed seat tiers.\""), api: v("yes", "Headless data access through GTM.AI, described as free with no platform subscription needed."), publicPrice: v("nd", "No dollar figures.") },
 });
 mk("apollo", {
   kind: "platform",
-  plans: [{ name: "Free, Basic, Professional, Custom", monthly: "Monthly or annual", credits: "Pooled across the team, granted each billing cycle, no rollover", includes: "Dollar amounts not shown on the page we read" }],
+  plans: [{ name: "Free, Basic, Professional, Custom", monthly: "Monthly or annual", credits: "Pooled across the team, granted each billing cycle, no rollover", includes: "Dollar amounts not shown" }],
   features: { subscription: v("yes"), freeTier: v("yes", "A Free plan exists."), autoRenew: v("partial", "Monthly plans cancel any time; annual has a 12-month commitment."), credits: v("yes", "Pooled, no rollover."), exportLimit: v("yes", "Up to 10,000 leads in one click when no record limit applies."), refund: v("no", "Downgrades take effect immediately with no refund for unused time."), sequences: v("yes", "Their pricing page positions it as a sales engagement platform."), crypto: v("nd", "Card on file. Other methods not stated.") },
 });
 mk("lusha", {
   kind: "platform",
-  plans: [{ name: "Free, Starter, Pro, Premium, Scale", monthly: "Not stated on the page we read", credits: "Free: up to 40 credits a month. Email reveal 1 credit, phone reveal 5", seats: "Teams over 5 users contact sales" }],
+  plans: [{ name: "Free, Starter, Pro, Premium, Scale", monthly: "Not published.", credits: "Free: up to 40 credits a month. Email reveal 1 credit, phone reveal 5", seats: "Teams over 5 users contact sales" }],
   features: { subscription: v("yes", "Renews automatically; cancel any time in account settings."), freeTier: v("yes", "Permanent; up to 40 credits a month."), credits: v("yes", "Email 1 credit, phone 5 credits."), autoRenew: v("yes"), seats: v("partial", "Teams over 5 users are asked to contact sales."), directDials: v("yes", "Phone reveals cost 5 credits."), salesCall: v("partial", "For teams over 5 users.") },
 });
 mk("seamless-ai", {

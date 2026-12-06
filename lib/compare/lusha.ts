@@ -15,13 +15,12 @@ export const lusha: Detail = {
   ],
   glance: { desc: "Credit-based platform with extension, API and MCP", model: "Free plan, then monthly or annual plans", price: "Paid from $37.45 a month (annual)", trial: "Free plan, 40 credits a month", best: "Individual lookups and CRM enrichment" },
   plans: [
-    { name: "Free", monthly: "$0", credits: "40 credits a month", seats: "1 seat", includes: "Workspace, Chrome extension, CRM integrations, no credit card" },
     { name: "Starter", monthly: "$49.90 per month", annual: "$37.45 per month ($449.10 a year)", credits: "400 a month", includes: "Strict API rate limits" },
     { name: "Pro", monthly: "$69.90 per month", annual: "$52.45 per month ($629.10 a year)", credits: "600 a month", includes: "Full API access, webhooks, unused credits roll over up to twice the monthly limit (monthly billing)" },
     { name: "Premium", monthly: "$399.90 per month", annual: "$299.95 per month ($3,599.10 a year)", credits: "3,400 a month", includes: "CRM auto-sync (3 workflows), rollover up to twice the monthly limit (monthly billing)" },
-    { name: "Scale", monthly: "Custom", annual: "Custom", credits: "Custom", includes: "SSO, dedicated customer success, priority support, per-user credit limits" },
   ],
   pricingNotes: [
+    { label: "Free and Scale", value: "Lusha also has a Free plan (40 credits a month, 1 seat) and a custom-priced Scale plan with SSO and priority support." },
     { label: "Credit costs", value: "\"A verified email reveal is 1 credit and a phone reveal is 5 credits.\" Paid plans can add credits at a higher price; no per-credit rate is given." },
     { label: "Renewal and cancellation", value: "Plans renew automatically. You can cancel in Account Settings; credits last until the end of the billing period. No notice period is stated on the pricing page." },
     { label: "Rollover", value: "On monthly plans, unused credits roll over up to twice the monthly limit (Pro and Premium). Annual plans get all credits up front and they reset at the end of the cycle." },
@@ -61,14 +60,14 @@ export const lusha: Detail = {
   }),
   coverage: [
     "The pricing page gives no database size or country count. Lusha's blog posts quote 515M+ contacts; we treat that as its own marketing figure, not a checked number.",
-    "We found no local-business category lists. Lusha is organised around contacts, companies and signals.",
+    "No local-business category lists. Lusha is organised around contacts, companies and signals.",
   ],
   provider: [
     "Lusha's blog states 98% email accuracy and 86% phone accuracy. These are its own figures, and the pricing page itself shows only a customer quote.",
     "A search shows which fields exist before you spend credits, per Lusha's blog.",
   ],
   independent: [
-    "We did not test Lusha's accuracy, and we have not independently tested ours.",
+    "Neither Lusha's nor BeigeLeads' accuracy has been independently tested.",
     "Quality claims on both sides are the sellers' own. A small paid test on your own target list is the fairest check.",
   ],
   journey: [
@@ -78,7 +77,7 @@ export const lusha: Detail = {
     "Export, sync to your CRM or call the API.",
     "Plans renew automatically. Cancel in account settings before the term ends.",
   ],
-  licensing: "We did not find the license scope or terms of use on the pages we read. Check Lusha's Terms before you rely on exported data for a specific use.",
+  licensing: "License scope and terms of use are not published on its pricing pages. Check Lusha's Terms before you rely on exported data for a specific use.",
   pros: [
     "A permanent free plan to test on your own contacts.",
     "Published prices for three self-serve plans, monthly or annual.",
@@ -94,7 +93,7 @@ export const lusha: Detail = {
     "No ready-made lists or local-business categories found.",
   ],
   useCases: {
-    local: "No local-business category lists on the pages we read. BeigeLeads is built for this.",
+    local: "No local-business category lists. BeigeLeads is built for this.",
     oneoff: "Credits suit small lookups. A one-time list avoids monthly renewal.",
     weekly: "A subscription with extension and CRM sync fits steady weekly lookups.",
     agency: "Seats above 5 need sales. Credit use scales with each client.",
@@ -123,7 +122,7 @@ export const lusha: Detail = {
     ["How do Lusha credits work?", "A verified email reveal is 1 credit and a phone reveal is 5. Monthly plans let unused credits roll over up to twice the monthly limit on Pro and Premium; annual plans reset at the end of the cycle."],
     ["Can I cancel Lusha any time?", "Per its pricing page you can cancel in Account Settings; credits last to the end of the billing period and cancellation takes effect at the end of the plan cycle."],
     ["Does Lusha offer refunds?", "Refunds are not mentioned on the pricing page. Check its terms."],
-    ["Does Lusha have local-business lists?", "We found none. BeigeLeads has ready-made local and regional lists, each with a free masked sample."],
+    ["Does Lusha have local-business lists?", "No. BeigeLeads has ready-made local and regional lists, each with a free masked sample."],
     ["What fields does BeigeLeads include?", "Business name, address, phone, email and website on every record, with other fields where found. See the masked sample on each list page."],
     ["How does BeigeLeads keep its emails accurate?", "Our team checks every email before a list goes on sale and re-checks lists every 90 days. If more than 5% of a list bounces, our replacement policy makes it right."],
     ["Can I use BeigeLeads and Lusha together?", "Yes. Build a base list from a file and use Lusha for single lookups."],

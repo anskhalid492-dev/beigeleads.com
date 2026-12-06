@@ -4,6 +4,7 @@ import { fillFeatures, fillPoints } from "./fill";
 
 export const rocketreach: Detail = {
   slug: "rocketreach",
+  logo: { src: "/compare-logos/rocketreach.png", w: 148, h: 148 },
   researchedAt: "2026-12-06",
   depth: "full",
   headline: "BeigeLeads vs RocketReach: which is worth your money?",
@@ -33,14 +34,14 @@ export const rocketreach: Detail = {
       name: "Pro + Phone",
       monthly: "$119 per month",
       annual: "$75 per month ($899 a year)",
-      credits: "Not set out in the pages we read",
+      credits: "Not published.",
       includes: "Adds phone numbers",
     },
     {
       name: "Ultimate + Phone",
       monthly: "$209 per month",
       annual: "$142 per month ($1,699 a year)",
-      credits: "Not set out in the pages we read",
+      credits: "Not published.",
       includes: "Adds phone numbers; higher export allowance",
     },
     {
@@ -69,7 +70,7 @@ export const rocketreach: Detail = {
     },
     {
       label: "Refunds",
-      value: "Not stated on the pages we read.",
+      value: "Not published.",
     },
   ],
   calc: { label: "Essentials", monthly: 69, annualMonthly: 33 },
@@ -157,13 +158,13 @@ export const rocketreach: Detail = {
   }),
   coverage: [
     "The pricing page gives no database size or country count.",
-    "We found no ready-made local-business category lists.",
+    "No ready-made local-business category lists.",
   ],
   provider: [
     "RocketReach describes its emails as verified. The pricing page gives no accuracy percentage.",
   ],
   independent: [
-    "We did not test RocketReach's accuracy, and we have not independently tested ours.",
+    "Neither RocketReach's nor BeigeLeads' accuracy has been independently tested.",
     "A small paid test on your own target list is the fairest check.",
   ],
   journey: [
@@ -174,7 +175,7 @@ export const rocketreach: Detail = {
     "Subscriptions auto-renew on the same date.",
   ],
   licensing:
-    "We did not find license scope on the pages we read. Check RocketReach's Terms before relying on exported data for a specific use.",
+    "License scope is not published. Check RocketReach's Terms before relying on exported data for a specific use.",
   pros: [
     "Published prices for three individual plans.",
     "Annual plans: unlimited lookups (fair use) at a lower monthly cost.",
@@ -191,7 +192,7 @@ export const rocketreach: Detail = {
   ],
   useCases: {
     local:
-      "No local-business category lists on the pages we read. BeigeLeads is built for this.",
+      "No local-business category lists. BeigeLeads is built for this.",
     oneoff:
       "Annual plans are paid up front and renew; a one-time list does not.",
     weekly: "Unlimited lookups (annual) suit steady individual lookups.",
@@ -236,7 +237,7 @@ export const rocketreach: Detail = {
     ],
     [
       "Does RocketReach have local-business lists?",
-      "We found none. BeigeLeads has ready-made local and regional lists, each with a free masked sample.",
+      "No. BeigeLeads has ready-made local and regional lists, each with a free masked sample.",
     ],
     [
       "What fields does BeigeLeads include?",

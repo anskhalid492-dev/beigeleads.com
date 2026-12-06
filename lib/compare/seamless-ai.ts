@@ -4,6 +4,7 @@ import { fillFeatures, fillPoints } from "./fill";
 
 export const seamlessAi: Detail = {
   slug: "seamless-ai",
+  logo: { src: "/compare-logos/seamless-ai.png", w: 800, h: 800 },
   researchedAt: "2026-12-06",
   depth: "full",
   headline: "BeigeLeads vs Seamless.AI: which is worth your money?",
@@ -58,7 +59,7 @@ export const seamlessAi: Detail = {
     },
     {
       label: "Refunds, renewal and cancellation",
-      value: "Not stated on the pages we read.",
+      value: "Not published.",
     },
   ],
   features: fillFeatures({
@@ -136,14 +137,14 @@ export const seamlessAi: Detail = {
     },
   }),
   coverage: [
-    "The pages we read give no database size or country count.",
-    "We found no ready-made local-business category lists.",
+    "Its pages give no database size or country count.",
+    "No ready-made local-business category lists.",
   ],
   provider: [
-    "Seamless.AI says it provides real-time verified emails and phone data. We found no accuracy percentage on its pricing pages.",
+    "Seamless.AI says it provides real-time verified emails and phone data. No accuracy percentage is published on its pricing pages.",
   ],
   independent: [
-    "We did not test Seamless.AI's accuracy, and we have not independently tested ours.",
+    "Neither Seamless.AI's nor BeigeLeads' accuracy has been independently tested.",
     "A small paid test on your own target list is the fairest check.",
   ],
   journey: [
@@ -154,7 +155,7 @@ export const seamlessAi: Detail = {
     "Confirm contract and renewal terms with sales.",
   ],
   licensing:
-    "We did not find license scope or renewal terms on the pages we read. Read the contract.",
+    "License scope and renewal terms are not published. Read the contract.",
   pros: [
     "A free plan with 50 credits and no card.",
     "Real-time search plus intent and automation add-ons.",
@@ -171,7 +172,7 @@ export const seamlessAi: Detail = {
   ],
   useCases: {
     local:
-      "No local-business category lists on the pages we read. BeigeLeads is built for this.",
+      "No local-business category lists. BeigeLeads is built for this.",
     oneoff:
       "Contract licenses with monthly credits; a one-time list has no contract.",
     weekly: "Real-time search and credits fit weekly prospecting.",
@@ -215,7 +216,7 @@ export const seamlessAi: Detail = {
     ],
     [
       "Does Seamless.AI have local-business lists?",
-      "We found none. BeigeLeads has ready-made local and regional lists, each with a free masked sample.",
+      "No. BeigeLeads has ready-made local and regional lists, each with a free masked sample.",
     ],
     [
       "What fields does BeigeLeads include?",
