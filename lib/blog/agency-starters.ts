@@ -72,6 +72,8 @@ Keep the group small enough that one email fits everyone on it. If you need two 
 
 Open the [list catalog](/lists) and filter by industry and country. You can also type a plain sentence into the search box on the home page or ask Pilo, the site assistant, and it searches the real catalog. If you are unsure whether a list fits, the [list fit check](/list-fit-check) reads a sentence such as "dentists in Ohio" and shows what matches.
 
+![The list fit check page, where one sentence such as independent dentists in Texas with a website is checked against the real catalog](/blog-images/agency-list-fit-check.webp)
+
 ![A category page listing available dentist databases with fields, record counts and one-time starting prices](/blog-images/agency-category-page-database-rows.webp)
 
 ![BeigeLeads home page with the search box for describing the leads you want](/blog-images/agency-home-hero.webp)
@@ -96,7 +98,11 @@ Open the product page and look for these things, in this order:
 6. **Sample.** A masked sample shows the shape of the data before you pay.
 7. **Terms of use.** The [lawful use policy](/legal/lawful-use) and the [refund and replacement policy](/legal/refund-replacement).
 
-Request the free sample if you are unsure. See [how to preview data before buying](/help/getting-started/preview-data-before-purchase).
+![The BeigeLeads Refund and Returns policy page, opening with the replacement promise when more than 5% of emails bounce](/blog-images/agency-refund-policy.webp)
+
+Request the free sample if you are unsure.
+
+ See [how to preview data before buying](/help/getting-started/preview-data-before-purchase).
 
 ![Free sample page with a form to request a masked sample of the list you pick](/blog-images/agency-free-sample-form.webp)
 
@@ -238,6 +244,8 @@ For a pre-sized bundle across several lists, check the [bundles page](/bundles).
 Use this template to track every business you contact. It has 14 columns and one example row, clearly marked as an example.
 
 [Download the free prospecting template (Excel)](/downloads/agency-prospecting-template.xlsx)
+
+![The free prospecting template header row and one row marked example only, showing columns from business name to next step](/blog-images/agency-prospecting-template-example-row.webp)
 
 The columns: Business name, Website, Industry, City, State or region, Contact name, Contact role, Email, Phone, Observation, Offer, Status, Last contacted, Next step. No account or email address is needed to download it.
 

@@ -44,7 +44,7 @@ describe("marketing agencies article", () => {
 describe("agency article screenshots", () => {
   it("places 7 images with alt text and the files exist", () => {
     const imgs = imagesOf(mdToDoc(AGENCY_STARTERS[0].markdown));
-    expect(imgs.length).toBe(7);
+    expect(imgs.length).toBe(10);
     for (const i of imgs) { expect(i.alt.length).toBeGreaterThan(20); expect(existsSync(`public${i.src}`)).toBe(true); }
   });
 });
