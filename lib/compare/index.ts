@@ -8,6 +8,8 @@ import { zoominfo } from "./zoominfo";
 import { cognism } from "./cognism";
 import { seamlessAi } from "./seamless-ai";
 import { rocketreach } from "./rocketreach";
+import { hunter } from "./hunter";
+import { leadsmunch } from "./leadsmunch";
 
 const v = (s: "yes" | "no" | "partial" | "nd", note?: string) => ({ s, note });
 
@@ -79,6 +81,8 @@ partials.zoominfo = zoominfo;
 partials.cognism = cognism;
 partials["seamless-ai"] = seamlessAi;
 partials.rocketreach = rocketreach;
+partials.hunter = hunter;
+partials.leadsmunch = leadsmunch;
 
 export const detailBySlug = partials;
 export { FEATURE_GROUPS, ALL_FEATURE_KEYS } from "./features";
