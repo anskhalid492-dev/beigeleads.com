@@ -22,6 +22,42 @@ export type PartialInput = {
 
 const USE_KEYS = ["local", "oneoff", "weekly", "agency", "abm", "recruit", "research", "niche", "phone", "europe"] as const;
 
+// Sections below are filled ONLY from feature notes already sourced in lib/compare-data.ts (their own pages). Nothing is invented.
+const noteOf = (f: Record<string, V>, keys: string[], ok: Array<V["s"]> = ["yes", "partial"]) =>
+  keys.map((k) => f[k]).filter((v): v is V => !!v && !!v.note && ok.includes(v.s)).map((v) => v.note as string);
+const uniq = (a: string[]) => [...new Set(a)];
+
+function coverageOf(f: Record<string, V>) {
+  return uniq(noteOf(f, ["dbSize", "countries", "directDials", "intent", "api", "crmSync", "exportLimit"]));
+}
+function providerOf(f: Record<string, V>) {
+  return uniq(noteOf(f, ["accuracyClaim", "refresh", "badEmailPolicy", "dbSize"]));
+}
+function consOf(f: Record<string, V>, plans: Plan[]) {
+  const out = noteOf(f, ["publicPrice", "refund", "autoRenew", "seats", "salesCall", "credits"], ["no", "partial"]);
+  if (f.subscription?.s === "yes" && plans[0]) out.push(`Access is sold as a plan: ${plans[0].name}.`);
+  return uniq(out);
+}
+function journeyOf(kind: Kind, f: Record<string, V>, name: string): string[] {
+  if (kind === "store") {
+    return [
+      "Browse the ready-made lists.",
+      f.sampleFirst?.s === "yes" ? "Read a free sample." : "Check what is shown before you buy.",
+      f.oneTime?.s === "yes" ? "Buy the list once." : "Choose a list or plan.",
+      f.crypto?.s === "yes" ? "Pay, with crypto accepted." : "Pay at checkout.",
+      "Receive the file.",
+    ];
+  }
+  if (kind === "group" || !(f.subscription?.s === "yes" || f.subscription?.s === "partial")) return [];
+  return [
+    f.freeTier?.s === "yes" ? "Start on the free plan." : f.salesCall?.s === "yes" ? "Book a demo and get a tailored price." : `Pick a plan on ${name}'s pricing page.`,
+    "Choose a plan and billing period.",
+    f.credits?.s === "yes" ? "Spend credits to reveal or export contacts." : "Search and export within plan limits.",
+    "The plan renews on its billing cycle.",
+    "Cancel or change plan in account settings, under its terms.",
+  ];
+}
+
 function casesFor(kind: Kind, name: string): Record<string, string> {
   if (kind === "store") {
     const s = `${name} also sells lists you buy once, so most of these jobs work either way. Compare catalogs and samples.`;
@@ -56,13 +92,13 @@ export function derive(c: Comparison, i: PartialInput): Detail {
     calc: i.calc,
     features: i.features,
     dataPoints: DATA_POINT_NAMES.map((n) => ({ name: n, them: { s: "nd" as const } })),
-    coverage: [],
-    provider: [],
+    coverage: coverageOf(i.features),
+    provider: providerOf(i.features),
     independent: ["We have not tested accuracy for any provider on this page, including BeigeLeads."],
-    journey: [],
+    journey: journeyOf(i.kind, i.features, name),
     licensing: `We have not yet read ${name}'s full license terms. Check them for how exported data may be used.`,
     pros: c.chooseThem,
-    cons: [],
+    cons: consOf(i.features, i.plans),
     useCases: casesFor(i.kind, group ? "These tools" : name),
     switching: [
       `Export anything you still need from ${group ? "your current tool" : name} before your plan period ends.`,
