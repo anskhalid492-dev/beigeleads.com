@@ -30,6 +30,8 @@ export function mdToDoc(md: string): DocNode {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) { i++; continue; }
+    const img = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(line.trim());
+    if (img) { content.push({ type: "image", attrs: { src: img[2], alt: img[1], title: "" } }); i++; continue; }
     const h = /^(#{2,4})\s+(.*)$/.exec(line);
     if (h) { content.push({ type: "heading", attrs: { level: h[1].length }, content: inline(h[2]) }); i++; continue; }
     const call = /^:::(info|tip|warning)\s*$/.exec(line);
@@ -62,7 +64,7 @@ export function mdToDoc(md: string): DocNode {
       continue;
     }
     const buf: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|:::|\||[-*]\s|\d+\.\s)/.test(lines[i])) buf.push(lines[i++].trim());
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|:::|\||!\[[^\]]*\]\([^)\s]+\)$|[-*]\s|\d+\.\s)/.test(lines[i])) buf.push(lines[i++].trim());
     content.push(para(buf.join(" ")));
   }
   return { type: "doc", content };

@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { cleanDoc, headingsOf, linksOf, plainText } from "@/lib/blog/doc";
+import { cleanDoc, headingsOf, imagesOf, linksOf, plainText } from "@/lib/blog/doc";
 import { mdToDoc } from "@/lib/blog/markdown";
 import { AGENCY_STARTERS } from "@/lib/blog/agency-starters";
 import { STARTERS } from "@/lib/blog/starters";
@@ -37,5 +37,14 @@ describe("marketing agencies article", () => {
   it("ships its image and template", () => {
     expect(existsSync("public/blog-images/marketing-agencies-find-prospects.webp")).toBe(true);
     expect(existsSync("public/downloads/agency-prospecting-template.xlsx")).toBe(true);
+  });
+});
+
+
+describe("agency article screenshots", () => {
+  it("places 7 images with alt text and the files exist", () => {
+    const imgs = imagesOf(mdToDoc(AGENCY_STARTERS[0].markdown));
+    expect(imgs.length).toBe(7);
+    for (const i of imgs) { expect(i.alt.length).toBeGreaterThan(20); expect(existsSync(`public${i.src}`)).toBe(true); }
   });
 });

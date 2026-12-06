@@ -72,7 +72,17 @@ Keep the group small enough that one email fits everyone on it. If you need two 
 
 Open the [list catalog](/lists) and filter by industry and country. You can also type a plain sentence into the search box on the home page or ask Pilo, the site assistant, and it searches the real catalog. If you are unsure whether a list fits, the [list fit check](/list-fit-check) reads a sentence such as "dentists in Ohio" and shows what matches.
 
+![A category page listing available dentist databases with fields, record counts and one-time starting prices](/blog-images/agency-category-page-database-rows.webp)
+
+![BeigeLeads home page with the search box for describing the leads you want](/blog-images/agency-home-hero.webp)
+
+![Home page search results for the word dentist, listing matching ready-made databases with View list and Free sample buttons](/blog-images/agency-home-search-results.webp)
+
+![Pilo, the BeigeLeads assistant, answering a request for a Switzerland dentist list with a product card and package choices](/blog-images/agency-pilo-assistant-product-card.webp)
+
 If no list matches, use the [custom list builder](/custom-list). A custom list is a request, not an instant order, and it is quoted separately.
+
+![Custom list builder, step 1 of 4, asking which industries and job titles to include](/blog-images/agency-custom-list-builder.webp)
 
 ### Step 4: Review the database before you buy
 
@@ -88,6 +98,8 @@ Open the product page and look for these things, in this order:
 
 Request the free sample if you are unsure. See [how to preview data before buying](/help/getting-started/preview-data-before-purchase).
 
+![Free sample page with a form to request a masked sample of the list you pick](/blog-images/agency-free-sample-form.webp)
+
 ### Step 5: Choose a package
 
 Packages differ by size, not by quality. Choose the smallest package that covers your first test. To compare packages, divide the price by the number of records. For example, a package that costs $100 for 10,000 records is $0.01 per record. That figure is a made-up example to show the maths, not a BeigeLeads price. Check the real price on the product page.
@@ -102,6 +114,8 @@ You receive the file by email link as CSV, Excel or TXT. Open it in Excel or Goo
 - Remove duplicates by website or email.
 - Remove role addresses such as info@ or sales@ if you want to write to a named person. See [role-based email addresses](/glossary/role-based-email-address).
 - Add your own columns: status, last contact date, notes. Our free template below has these ready.
+
+![A delivered list opened in Excel, with names, emails, addresses and phone numbers hidden so only the column structure and job titles, cities and states show](/blog-images/agency-delivery-file-columns-masked.webp)
 
 If you want an extra check before sending, a separate [email list verification service](/email-list-verification) is available. Database files already come with BeigeLeads checks; see [how verification works](/verification).
 

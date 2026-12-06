@@ -24,7 +24,7 @@ export async function createFromStarter(env: CloudflareEnv, actor: string, slug:
 
   // Optional approved brand image: copied from the site's own static assets into the media library.
   let featuredImage: string | null = null;
-  if (s.brandImage && env.ASSETS && /^\/(brand|case-studies)\/[\w./-]+$/.test(s.brandImage) && !s.brandImage.includes("..")) {
+  if (s.brandImage && env.ASSETS && /^\/(brand|case-studies|blog-images)\/[\w./-]+$/.test(s.brandImage) && !s.brandImage.includes("..")) {
     const res = await env.ASSETS.fetch(new Request(`https://assets.local${s.brandImage}`));
     if (res.ok) {
       const up = await saveUpload(env, actor, { name: s.brandImage.split("/").pop() ?? "brand", bytes: new Uint8Array(await res.arrayBuffer()) });
@@ -32,11 +32,23 @@ export async function createFromStarter(env: CloudflareEnv, actor: string, slug:
     }
   }
 
+  // Body images that point at the site's own static files are copied into the media library too.
+  const doc = starterDoc(s);
+  const walk = async (n: { type?: string; attrs?: Record<string, unknown>; content?: unknown[] }): Promise<void> => {
+    const src = n.type === "image" ? String(n.attrs?.src ?? "") : "";
+    if (src && /^\/blog-images\/[\w.-]+$/.test(src) && env.ASSETS) {
+      const r = await env.ASSETS.fetch(new Request(`https://assets.local${src}`));
+      if (r.ok) n.attrs = { ...n.attrs, src: (await saveUpload(env, actor, { name: src.split("/").pop() ?? "image", bytes: new Uint8Array(await r.arrayBuffer()) })).url };
+    }
+    for (const c of n.content ?? []) await walk(c as never);
+  };
+  await walk(doc as never);
+
   const id = await createPost(env, actor, s.title, kind);
   await savePost(env, actor, id, {
     title: s.title, slug: s.slug, excerpt: s.excerpt, categoryId: cat?.id ?? null, author: "", authorId, featuredImage, featuredAlt: s.featuredAlt,
     seoTitle: s.seoTitle, metaDescription: s.metaDescription, canonicalUrl: "", noindex: false, ogTitle: "", ogDescription: "", ogImage: null, focusKeyword: s.focusKeyword,
-    related: [], tagIds, scheduledAt: null, doc: starterDoc(s),
+    related: [], tagIds, scheduledAt: null, doc,
   }, 1, "manual");
   return id;
 }
