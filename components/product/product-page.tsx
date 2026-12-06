@@ -9,13 +9,14 @@ import { productMetaDescription, productTitle } from "@/lib/product-seo";
 import { ProductHero } from "@/components/product/hero";
 import { ProductStats } from "@/components/product/stats";
 import { ProductSample } from "@/components/product/sample";
+import { WideSample } from "@/components/product/wide-sample";
 import { ProductFields } from "@/components/product/fields";
 import { ProductPricing } from "@/components/product/pricing";
 import { ProductAudience } from "@/components/product/audience";
 import { ProductHowItWorks } from "@/components/product/how-it-works";
 import { ProductQuality } from "@/components/product/quality";
 import { RelatedProducts } from "@/components/product/related";
-import { sampleRowsOf, getCategory, getCities, getCountry, getProduct, getProductFaqs, getRelatedProducts } from "@/lib/catalog";
+import { wideSampleOf, sampleRowsOf, getCategory, getCities, getCountry, getProduct, getProductFaqs, getRelatedProducts } from "@/lib/catalog";
 
 // One reusable template (served at /lists/<product-slug>) for every list. Nothing here is specific to one product: name, stats, fields,
 // sample, packages, use cases, FAQs and related lists all come from the catalog.
@@ -44,6 +45,7 @@ export function ProductPageView({ slug }: { slug: string }) {
   if (!c || !k) notFound();
 
   const rows = sampleRowsOf(p.slug); // real, masked rows entered by the owner; none = no table
+  const wide = wideSampleOf(p.slug);
   const forSale = p.status === "live";
 
   return (
@@ -51,7 +53,7 @@ export function ProductPageView({ slug }: { slug: string }) {
       <ProductHero product={p} category={c} country={k} rows={rows} forSale={forSale} />
       <ProductOverview product={p} category={c} country={k} />
       <ProductStats product={p} country={k} cityCount={getCities(k.slug).length} />
-      {rows.length > 0 && <ProductSample product={p} rows={rows} />}
+      {wide ? <WideSample product={p} columns={wide.columns} rows={wide.rows} /> : rows.length > 0 && <ProductSample product={p} rows={rows} />}
       <ProductFields product={p} />
       <ProductPricing product={p} forSale={forSale} />
       <ProductAudience product={p} category={c} />
