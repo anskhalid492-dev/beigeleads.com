@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, ChevronDown, HelpCircle, Minus, X } from "lucide-react";
+import { ArrowRight, Check, HelpCircle, Minus, X } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { SolutionFaq } from "@/components/solutions/sections";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -9,10 +9,9 @@ import { Toc } from "@/components/compare/toc";
 import { compareHref } from "@/lib/compare";
 import type { Comparison } from "@/lib/compare-data";
 import { compareFaqs } from "@/lib/compare-view";
-import { FEATURE_GROUPS } from "@/lib/compare/features";
-import type { Avail, Detail } from "@/lib/compare/model";
+import type { Avail, Detail, Plan } from "@/lib/compare/model";
 import { calcPackages, priceLine, recommend } from "@/lib/compare/recommend";
-import { US_FEATURES, US_GLANCE, US_JOURNEY, US_LIMITS, US_POINTS } from "@/lib/compare/us";
+import { US_GLANCE, US_JOURNEY, US_LIMITS, US_POINTS } from "@/lib/compare/us";
 import { SITE_URL } from "@/lib/site";
 import { formatUsd, offeredPackages } from "@/lib/catalog";
 
@@ -23,7 +22,7 @@ const card = "rounded-3xl border border-sand-200 bg-white p-6 shadow-sm";
 const sec = "mx-auto max-w-6xl scroll-mt-32 px-4 py-14";
 const TOC = [
   { id: "overview", label: "Overview" }, { id: "pricing", label: "Pricing" }, { id: "coverage", label: "Data" }, { id: "quality", label: "Quality" },
-  { id: "features", label: "Features" }, { id: "purchasing", label: "Buying" }, { id: "limitations", label: "Pros and cons" }, { id: "usecases", label: "Use cases" }, { id: "faqs", label: "FAQs" },
+  { id: "purchasing", label: "Buying" }, { id: "limitations", label: "Pros and cons" }, { id: "usecases", label: "Use cases" }, { id: "faqs", label: "FAQs" },
 ];
 
 /** First sentence, trimmed, for compact cards. */
@@ -35,6 +34,20 @@ function Icon({ s }: { s: Avail }) {
   if (s === "partial") return <span className={`${c} bg-amber-100 text-amber-800`} role="img" aria-label="Partly"><Minus className="size-3.5" /></span>;
   if (s === "no") return <span className={`${c} bg-sand-200 text-forest-900`} role="img" aria-label="No"><X className="size-3.5" /></span>;
   return <span className={`${c} bg-sand-100 text-forest-500`} role="img" aria-label="Not verified"><HelpCircle className="size-3.5" /></span>;
+}
+function PlanCard({ p }: { p: Plan }) {
+  return (
+    <li className="flex h-full flex-col rounded-3xl border border-sand-200 bg-white p-5 shadow-sm">
+      <h3 className="w-fit rounded-full bg-forest-100 px-3 py-1 text-xs font-bold text-forest-700">{p.name}</h3>
+      <p className="mt-4 text-3xl font-extrabold leading-none text-forest-900">{p.monthly}</p>
+      {p.annual && <p className="mt-2 text-sm text-forest-500">{p.annual}</p>}
+      <p className="mt-4 rounded-xl bg-sand-100 px-3 py-2 text-sm font-semibold text-forest-900">{p.credits}</p>
+      <div className="mt-auto space-y-1 border-t border-sand-200 pt-3 text-sm">
+        {p.seats && <p>{p.seats}</p>}
+        {p.includes && <p className="text-forest-500">{first(p.includes, 100)}</p>}
+      </div>
+    </li>
+  );
 }
 function Tile({ name, d, size, dark }: { name: string; d: Detail | null; size: number; dark?: boolean }) {
   if (!d) {
@@ -132,30 +145,28 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
           <div className={sec}>
             <h2 id="pricing-h" className={h2}>Pricing</h2>
             <p className={sub}>What {them} charges, and what BeigeLeads charges.</p>
-            <ul className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {d.plans.map((p) => (
-                <li key={p.name} className={`${card} flex flex-col`}>
-                  <h3 className="text-sm font-bold text-forest-500">{p.name}</h3>
-                  <p className="mt-2 text-2xl font-extrabold text-forest-900">{p.monthly}</p>
-                  {p.annual && <p className="text-sm">{p.annual}</p>}
-                  <p className="mt-3 rounded-xl bg-sand-100 px-3 py-2 text-sm font-semibold text-forest-900">{p.credits}</p>
-                  {p.seats && <p className="mt-2 text-sm">{p.seats}</p>}
-                  {p.includes && <p className="mt-2 text-sm text-forest-500">{first(p.includes, 100)}</p>}
-                </li>
-              ))}
-            </ul>
-            {d.pricingNotes.length > 0 && (
-              <details className="group mt-4 rounded-2xl border border-sand-200 bg-white p-4">
-                <summary className="flex cursor-pointer items-center justify-between font-semibold text-forest-900">Terms in detail<ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden /></summary>
-                <dl className="mt-3 grid gap-3 sm:grid-cols-2">{d.pricingNotes.map((n) => <div key={n.label}><dt className="font-bold text-forest-900">{n.label}</dt><dd className="text-sm">{n.value}</dd></div>)}</dl>
-              </details>
-            )}
-            <div className={`mt-8 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center ${dark}`}>
-              <div><h3 className="text-xl font-extrabold text-sand-50">BeigeLeads: pay per list, once</h3><p className="mt-1 text-sm">Packages and prices are on each list page. No seats, credits or renewals. Payment in crypto.</p></div>
-              <Button asChild variant="secondary"><Link href="/pricing">See pricing</Link></Button>
+            <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[1fr_20rem]">
+              <div className="flex flex-col gap-4">
+                <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {d.plans.map((p) => <PlanCard key={p.name} p={p} />)}
+                </ul>
+                {d.pricingNotes.length > 0 && (
+                  <dl className="grid gap-x-6 gap-y-3 rounded-3xl border border-sand-200 bg-white p-5 sm:grid-cols-2">
+                    {d.pricingNotes.map((n) => <div key={n.label}><dt className="text-sm font-bold text-forest-900">{n.label}</dt><dd className="text-sm">{n.value}</dd></div>)}
+                  </dl>
+                )}
+              </div>
+              <div className={`${dark} flex flex-col`}>
+                <p className="w-fit rounded-full bg-sand-50/10 px-3 py-1 text-xs font-semibold text-sand-50">BeigeLeads</p>
+                <h3 className="mt-4 text-3xl font-extrabold leading-tight text-sand-50">Pay per list, once.</h3>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {["Packages and prices on each list page", "No seats, credits or renewals", "Payment in crypto"].map((x) => <li key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest-300" aria-hidden />{x}</li>)}
+                </ul>
+                <Button asChild variant="secondary" className="mt-auto w-fit"><Link href="/pricing">See pricing</Link></Button>
+              </div>
             </div>
             {d.calc ? (
-              <div className="mt-8"><h3 className="mb-3 text-center text-2xl font-bold text-forest-900">Cost calculator</h3><Calculator name={them} label={d.calc.label} monthly={d.calc.monthly} annualMonthly={d.calc.annualMonthly} packages={pkgs} /></div>
+              <div className="mt-10"><h3 className="mb-4 text-center text-2xl font-bold text-forest-900">Cost calculator</h3><Calculator name={them} label={d.calc.label} monthly={d.calc.monthly} annualMonthly={d.calc.annualMonthly} packages={pkgs} /></div>
             ) : (
               <p className="mt-8 rounded-2xl bg-white p-4 text-sm">No published monthly price, so no calculator. Compare with a package on the <Link href="/pricing" className="underline">pricing page</Link>.</p>
             )}
@@ -202,63 +213,35 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
           </div>
         </section>
 
-        {/* Features */}
-        <section id="features" className={sec} aria-labelledby="features-h">
-          <h2 id="features-h" className={h2}>Feature comparison</h2>
-          <p className={sub}>36 features in 11 groups, side by side.</p>
-          <div className="mt-8 grid auto-rows-fr gap-4 lg:grid-cols-2">
-            {FEATURE_GROUPS.map((g) => (
-              <article key={g.id} className={`${card} !p-5`}>
-                <h3 className="text-lg font-bold text-forest-900">{g.title} <span className="text-sm font-normal text-forest-500">{g.items.length} features</span></h3>
-                <ul className="mt-4 space-y-3">
-                  {g.items.map((f) => {
-                    const u = US_FEATURES[f.key];
-                    const t = d.features[f.key];
-                    const chip = (who: string, v: typeof u, us?: boolean) => (
-                      <div className={`flex items-start gap-2 rounded-xl px-3 py-2 ${us ? "bg-forest-900 text-sand-100" : "bg-sand-50"}`}>
-                        <Icon s={v?.s ?? "nd"} />
-                        <p className="text-xs leading-snug"><span className={`block font-bold ${us ? "text-sand-50" : "text-forest-900"}`}>{who}</span>{first(v?.note ?? (v?.s === "yes" ? "Yes" : v?.s === "no" ? "No" : v?.s === "partial" ? "Partly" : "Not verified"), 80)}</p>
-                      </div>
-                    );
-                    return (
-                      <li key={f.key} className="rounded-2xl border border-sand-200 p-3">
-                        <h4 className="text-sm font-bold text-forest-900">{f.name}</h4>
-                        <div className="mt-2 grid gap-2 sm:grid-cols-2">{chip("BeigeLeads", u, true)}{chip(them, t)}</div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
         {/* Buying */}
         <section id="purchasing" className="border-y border-sand-200 bg-sand-100" aria-labelledby="purchasing-h">
           <div className={sec}>
             <h2 id="purchasing-h" className={h2}>How buying works</h2>
             <p className={sub}>From first click to a file you can use.</p>
-            <div className="mt-8 grid auto-rows-fr gap-6 lg:grid-cols-2">
-              {([["BeigeLeads", US_JOURNEY, true], [them, d.journey, false]] as const).map(([n, steps, us]) => (
-                <div key={n}>
-                  <h3 className="mb-3 text-xl font-bold text-forest-900">{n}</h3>
-                  {steps.length ? (
-                    <ol className="space-y-2">{steps.map((s, i) => (
-                      <li key={s} className={`flex gap-3 rounded-2xl p-3 text-sm ${us ? "bg-forest-900 text-sand-100" : "bg-white"}`}><span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold ${us ? "bg-sand-50 text-forest-900" : "bg-forest-900 text-sand-50"}`}>{i + 1}</span>{first(s, 100)}</li>
-                    ))}</ol>
-                  ) : <p className="rounded-2xl bg-white p-4 text-sm">Not mapped yet. See its pricing page.</p>}
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-2">
-              <article className={`${card} text-sm leading-relaxed`}>
-                <h3 className="text-lg font-bold text-forest-900">Ownership and licensing</h3>
-                <p className="mt-3"><strong>BeigeLeads.</strong> You keep the file for your own lawful outreach. See <Link href="/legal/lawful-use" className="underline">lawful use</Link> and <Link href="/legal/terms" className="underline">terms</Link>.</p>
-                <p className="mt-2"><strong>{them}.</strong> {d.licensing}</p>
+            {d.journey.length ? (
+              <>
+                <div className="mt-8 hidden grid-cols-[1fr_2.5rem_1fr] gap-x-3 text-center text-lg font-bold text-forest-900 md:grid"><span>BeigeLeads</span><span /><span>{them}</span></div>
+                <ol className="relative mt-3 space-y-3">
+                  <span className="absolute bottom-6 left-1/2 top-6 hidden w-px -translate-x-1/2 bg-sand-300 md:block" aria-hidden />
+                  {US_JOURNEY.map((s, i) => (
+                    <li key={s} className="relative grid items-stretch gap-2 md:grid-cols-[1fr_2.5rem_1fr] md:gap-x-3">
+                      <p className="flex items-center rounded-2xl bg-forest-900 px-4 py-3 text-sm text-sand-100"><span className="mr-2 font-bold text-sand-50 md:hidden">BeigeLeads:</span>{first(s, 110)}</p>
+                      <span className="z-10 hidden size-10 place-items-center self-center rounded-full border-2 border-sand-100 bg-purple-600 text-sm font-bold text-white md:grid">{i + 1}</span>
+                      <p className="flex items-center rounded-2xl border border-sand-200 bg-white px-4 py-3 text-sm"><span className="mr-2 font-bold text-forest-900 md:hidden">{them}:</span>{d.journey[i] ? first(d.journey[i], 110) : "—"}</p>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : <p className="mx-auto mt-8 max-w-xl rounded-2xl bg-white p-4 text-center text-sm">Not mapped yet. See its pricing page.</p>}
+            <div className="mt-8 grid items-stretch gap-4 md:grid-cols-2">
+              <article className={`${card} flex flex-col gap-3 text-sm leading-relaxed`}>
+                <h3 className="text-xl font-bold text-forest-900">Ownership and licensing</h3>
+                <div className="rounded-2xl bg-forest-900 p-4 text-sand-100"><p className="font-bold text-sand-50">BeigeLeads</p><p className="mt-1">You keep the file for your own lawful outreach. See <Link href="/legal/lawful-use" className="underline">lawful use</Link> and <Link href="/legal/terms" className="underline">terms</Link>.</p></div>
+                <div className="flex-1 rounded-2xl bg-sand-50 p-4"><p className="font-bold text-forest-900">{them}</p><p className="mt-1">{d.licensing}</p></div>
               </article>
               <article className={`${card} text-sm`}>
-                <h3 className="text-lg font-bold text-forest-900">Switching from {them}</h3>
-                <ol className="mt-3 list-decimal space-y-1 pl-5">{d.switching.map((s) => <li key={s}>{s}</li>)}</ol>
+                <h3 className="text-xl font-bold text-forest-900">Switching from {them}</h3>
+                <ol className="mt-4 space-y-3">{d.switching.map((s, i) => <li key={s} className="flex gap-3"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-purple-100 text-xs font-bold text-forest-900">{i + 1}</span><span>{s}</span></li>)}</ol>
               </article>
             </div>
           </div>
