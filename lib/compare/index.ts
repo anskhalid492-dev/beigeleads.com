@@ -2,6 +2,9 @@ import { comparisonBySlug } from "@/lib/compare-data";
 import type { Detail } from "./model";
 import { derive } from "./partial";
 import { uplead } from "./uplead";
+import { apollo } from "./apollo";
+import { lusha } from "./lusha";
+import { zoominfo } from "./zoominfo";
 
 const v = (s: "yes" | "no" | "partial" | "nd", note?: string) => ({ s, note });
 
@@ -67,6 +70,9 @@ mk("subscription-tools", {
 });
 
 partials.uplead = uplead;
+partials.apollo = apollo;
+partials.lusha = lusha;
+partials.zoominfo = zoominfo;
 
 export const detailBySlug = partials;
 export { FEATURE_GROUPS, ALL_FEATURE_KEYS } from "./features";
