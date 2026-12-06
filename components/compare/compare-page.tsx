@@ -173,10 +173,10 @@ function Tile({
     />
   ) : (
     <span
-      className={`grid place-items-center rounded-2xl px-2 text-center text-sm font-extrabold ${dark ? "bg-forest-700 text-sand-50" : "bg-sand-100 text-forest-900"}`}
+      className={`grid shrink-0 place-items-center overflow-hidden rounded-2xl text-2xl font-extrabold ${dark ? "bg-forest-700 text-sand-50" : "bg-sand-100 text-forest-900"}`}
       style={{ width: size, height: size }}
     >
-      {name.split(" ")[0]}
+      {name.trim().charAt(0).toUpperCase()}
     </span>
   );
 }
@@ -263,11 +263,16 @@ function VsCard({ side, them, d }: { side: 0 | 1; them: string; d: Detail }) {
           className={`mt-5 rounded-2xl px-4 py-3 text-sm ${us ? "bg-forest-700 text-sand-50" : "bg-sand-100 text-forest-900"}`}
         >
           <strong>Pick {us ? "BeigeLeads" : them}</strong>{" "}
-          {first(us ? d.verdict.us : d.verdict.them, 220).toLowerCase()}
+          {pickText(first(us ? d.verdict.us : d.verdict.them, 220))}
         </p>
       </article>
     );
   }
+}
+
+function pickText(t: string) {
+  const l = t.toLowerCase();
+  return /^you(r)?\b/.test(l) ? `if ${l}` : l;
 }
 
 function Versus({ them, d }: { them: string; d: Detail }) {
