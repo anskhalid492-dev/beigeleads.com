@@ -36,16 +36,21 @@ function Icon({ s }: { s: Avail }) {
   return <span className={`${c} bg-sand-100 text-forest-500`} role="img" aria-label="Not verified"><HelpCircle className="size-3.5" /></span>;
 }
 function PlanCard({ p }: { p: Plan }) {
+  const raw = p.monthly.replace(/^"|"$/g, "");
+  const m = raw.match(/^(\$[\d,.]+)\s*(.*)$/);
   return (
-    <li className="flex h-full flex-col rounded-3xl border border-sand-200 bg-white p-5 shadow-sm">
-      <h3 className="w-fit rounded-full bg-forest-100 px-3 py-1 text-xs font-bold text-forest-700">{p.name}</h3>
-      <p className="mt-4 text-3xl font-extrabold leading-none text-forest-900">{p.monthly}</p>
-      {p.annual && <p className="mt-2 text-sm text-forest-500">{p.annual}</p>}
+    <li className="flex h-full flex-col rounded-3xl border border-sand-200 bg-white p-6">
+      <h3 className="text-sm font-bold text-forest-500">{p.name}</h3>
+      <p className="mt-3 flex items-baseline gap-1.5 text-forest-900">
+        <span className="text-4xl font-extrabold leading-none">{m ? m[1] : raw}</span>
+        {m && m[2] && <span className="text-sm font-medium text-forest-500">{m[2]}</span>}
+      </p>
+      <p className="mt-1.5 min-h-5 text-sm text-forest-500">{p.annual ?? ""}</p>
       <p className="mt-4 rounded-xl bg-sand-100 px-3 py-2 text-sm font-semibold text-forest-900">{p.credits}</p>
-      <div className="mt-auto space-y-1 border-t border-sand-200 pt-3 text-sm">
-        {p.seats && <p>{p.seats}</p>}
-        {p.includes && <p className="text-forest-500">{first(p.includes, 100)}</p>}
-      </div>
+      <ul className="mt-4 space-y-2 border-t border-sand-200 pt-4 text-sm">
+        {p.seats && <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest-500" aria-hidden />{p.seats}</li>}
+        {p.includes && <li className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest-500" aria-hidden />{first(p.includes, 90)}</li>}
+      </ul>
     </li>
   );
 }
@@ -145,25 +150,20 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
           <div className={sec}>
             <h2 id="pricing-h" className={h2}>Pricing</h2>
             <p className={sub}>What {them} charges, and what BeigeLeads charges.</p>
-            <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[1fr_20rem]">
-              <div className="flex flex-col gap-4">
-                <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                  {d.plans.map((p) => <PlanCard key={p.name} p={p} />)}
-                </ul>
-                {d.pricingNotes.length > 0 && (
-                  <dl className="grid gap-x-6 gap-y-3 rounded-3xl border border-sand-200 bg-white p-5 sm:grid-cols-2">
-                    {d.pricingNotes.map((n) => <div key={n.label}><dt className="text-sm font-bold text-forest-900">{n.label}</dt><dd className="text-sm">{n.value}</dd></div>)}
-                  </dl>
-                )}
-              </div>
-              <div className={`${dark} flex flex-col`}>
-                <p className="w-fit rounded-full bg-sand-50/10 px-3 py-1 text-xs font-semibold text-sand-50">BeigeLeads</p>
-                <h3 className="mt-4 text-3xl font-extrabold leading-tight text-sand-50">Pay per list, once.</h3>
-                <ul className="mt-4 space-y-2 text-sm">
-                  {["Packages and prices on each list page", "No seats, credits or renewals", "Payment in crypto"].map((x) => <li key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest-300" aria-hidden />{x}</li>)}
-                </ul>
-                <Button asChild variant="secondary" className="mt-auto w-fit"><Link href="/pricing">See pricing</Link></Button>
-              </div>
+            <ul className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {d.plans.map((p) => <PlanCard key={p.name} p={p} />)}
+            </ul>
+            {d.pricingNotes.length > 0 && (
+              <dl className="mt-4 grid gap-x-8 gap-y-5 rounded-3xl border border-sand-200 bg-white p-6 text-sm md:grid-cols-2">
+                {d.pricingNotes.map((n) => <div key={n.label}><dt className="font-bold text-forest-900">{n.label}</dt><dd className="mt-1">{n.value}</dd></div>)}
+              </dl>
+            )}
+            <div className={`${dark} mt-4 grid items-center gap-5 md:grid-cols-[auto_1fr_auto] md:gap-8`}>
+              <h3 className="text-2xl font-extrabold text-sand-50">BeigeLeads: pay per list, once.</h3>
+              <ul className="grid gap-2 text-sm sm:grid-cols-3">
+                {["Packages and prices on each list page", "No seats, credits or renewals", "Payment in crypto"].map((x) => <li key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-forest-300" aria-hidden />{x}</li>)}
+              </ul>
+              <Button asChild variant="secondary"><Link href="/pricing">See pricing</Link></Button>
             </div>
             {d.calc ? (
               <div className="mt-10"><h3 className="mb-4 text-center text-2xl font-bold text-forest-900">Cost calculator</h3><Calculator name={them} label={d.calc.label} monthly={d.calc.monthly} annualMonthly={d.calc.annualMonthly} packages={pkgs} /></div>
