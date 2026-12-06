@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, HelpCircle, Minus, X } from "lucide-react";
+import { ArrowRight, Briefcase, CalendarClock, Check, Globe2, HelpCircle, Megaphone, Minus, Store, UserSearch, X, type LucideIcon } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { SolutionFaq } from "@/components/solutions/sections";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -110,15 +110,20 @@ function Versus({ them, d }: { them: string; d: Detail }) {
   );
 }
 
+const USE: { k: string; title: string; job: string; Icon: LucideIcon; us: string; check: string; match: string[] }[] = [
+  { k: "local", title: "Local businesses", job: "Reach dentists, restaurants, shops and other local firms.", Icon: Store, us: "Ready-made local-business lists with a free masked sample. Open a list, read the rows, buy once.", check: "Does the list cover your trade and region?", match: ["dentist", "restaurant", "local"] },
+  { k: "oneoff", title: "One campaign, one list", job: "You need contacts for a single push, not a standing tool.", Icon: Megaphone, us: "Pick a list, pay once in crypto and receive a CSV, Excel or TXT file. There is no plan to cancel.", check: "Smallest package that covers your send.", match: ["local", "business"] },
+  { k: "weekly", title: "Weekly prospecting", job: "Daily or weekly searching, saving and syncing to a CRM.", Icon: CalendarClock, us: "Not built for this. There is no live search or CRM sync, so pair a list with a tool for daily prospecting.", check: "Do you need live search more than a file?", match: [] },
+  { k: "agency", title: "Agency, many clients", job: "Several clients, each with their own audience.", Icon: Briefcase, us: "No seats or credits. Buy a list per client campaign and keep each file. Read the terms on what you may do with it.", check: "Seats, client limits and resale rules.", match: ["local", "business"] },
+  { k: "recruit", title: "Recruiting", job: "Find companies that hire, or people in specific roles.", Icon: UserSearch, us: "Check each masked sample for the role fields you need before you buy. Custom lists are quoted separately.", check: "Job-title and seniority fields in the sample.", match: [] },
+  { k: "europe", title: "Outreach in Europe", job: "Companies in Germany, the UK and other European countries.", Icon: Globe2, us: "Country lists have their own page and sample. See which countries are on sale today on the lists page.", check: "Country coverage and local email rules.", match: ["germany"] },
+];
+
 export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
   const group = c.slug === "subscription-tools";
   const them = group ? "Subscription tools" : c.name;
   const faqs = d.depth === "full" ? d.faqs : [...compareFaqs(c), [`Can I use BeigeLeads and ${them} together?`, "Yes. A file you buy once and a tool you rent do different jobs. Many teams build a base list from a file and use a tool for individual lookups."] as [string, string]];
   const pkgs = calcPackages();
-  const USE = [
-    ["local", "Local businesses", ["dentist", "restaurant", "local"]], ["oneoff", "One campaign, one list", ["local", "business"]], ["weekly", "Weekly prospecting", []],
-    ["agency", "Agency, many clients", ["local", "business"]], ["recruit", "Recruiting", []], ["europe", "Outreach in Europe", ["germany"]],
-  ] as const;
   const iso = d.researchedAt;
   return (
     <>
@@ -268,19 +273,32 @@ export async function ComparePage({ c, d }: { c: Comparison; d: Detail }) {
           <div className={sec}>
             <h2 id="use-h" className={h2}>Use cases</h2>
             <p className={sub}>Which one fits the job you have.</p>
-            <ul className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {USE.map(([k, title, match]) => {
-                const recs = recommend([...match], 1);
-                const p = recs[0];
+            <ul className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {USE.map((u) => {
+                const recs = recommend(u.match, 2);
                 return (
-                  <li key={k} className={`${card} flex flex-col`}>
-                    <h3 className="text-lg font-bold text-forest-900">{title}</h3>
-                    <p className="mt-2 flex-1 text-sm"><span className="font-semibold text-forest-900">{them}:</span> {first(d.useCases[k], 140)}</p>
-                    {p ? (
-                      <Link href={`/lists/${p.slug}`} className="mt-4 flex items-center justify-between rounded-xl bg-forest-900 px-3 py-2 text-sm font-semibold text-sand-50">{p.name} <span className="flex items-center gap-1">{priceLine(p) || formatUsd(offeredPackages(p)[0]?.priceUsdCents ?? 0)}<ArrowRight className="size-4" aria-hidden /></span></Link>
-                    ) : (
-                      <Link href="/custom-list" className="mt-4 flex items-center justify-between rounded-xl border border-sand-300 px-3 py-2 text-sm font-semibold text-forest-900">Request a custom list <ArrowRight className="size-4" aria-hidden /></Link>
-                    )}
+                  <li key={u.k} className={`${card} flex h-full flex-col`}>
+                    <div className="flex items-start gap-3">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-forest-900 text-sand-50"><u.Icon className="size-5" aria-hidden /></span>
+                      <div><h3 className="text-lg font-bold leading-tight text-forest-900">{u.title}</h3><p className="mt-1 text-sm text-forest-500">{u.job}</p></div>
+                    </div>
+                    <div className="mt-5 space-y-2.5">
+                      <div className="rounded-2xl bg-forest-100 p-3.5 text-sm"><p className="font-bold text-forest-900">BeigeLeads</p><p className="mt-1">{u.us}</p></div>
+                      <div className="rounded-2xl bg-sand-100 p-3.5 text-sm"><p className="font-bold text-forest-900">{them}</p><p className="mt-1">{d.useCases[u.k]}</p></div>
+                    </div>
+                    <p className="mt-4 flex gap-2 text-sm"><HelpCircle className="mt-0.5 size-4 shrink-0 text-forest-500" aria-hidden /><span><span className="font-semibold text-forest-900">Check first:</span> {u.check}</span></p>
+                    <div className="mt-auto space-y-2 pt-5">
+                      {recs.map((p) => (
+                        <Link key={p.slug} href={`/lists/${p.slug}`} className="flex items-center gap-3 rounded-xl bg-forest-900 px-3.5 py-2.5 text-sm font-semibold text-sand-50 transition-colors hover:bg-forest-700">
+                          <span className="min-w-0 flex-1 truncate">{p.name}</span>
+                          <span className="shrink-0 text-forest-300">{priceLine(p) || formatUsd(offeredPackages(p)[0]?.priceUsdCents ?? 0)}</span>
+                          <ArrowRight className="size-4 shrink-0" aria-hidden />
+                        </Link>
+                      ))}
+                      {recs.length === 0 && (
+                        <Link href="/custom-list" className="flex items-center justify-between rounded-xl border border-sand-300 px-3.5 py-2.5 text-sm font-semibold text-forest-900 hover:bg-sand-50">Request a custom list <ArrowRight className="size-4" aria-hidden /></Link>
+                      )}
+                    </div>
                   </li>
                 );
               })}
