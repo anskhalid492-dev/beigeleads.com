@@ -235,17 +235,26 @@ let defaultSample: readonly SampleRowT[] = []; // the owner's one real masked sa
 /** The rows to show for a product: its own real sample, else the site-wide real sample, else none. Never invented rows. */
 const WIDE_CATS = new Set(["business-email-lists", "job-titles"]);
 /** Full-width masked sample (all 26 data points) for Business Email Lists and Job Titles products. A job-title product shows its own title in the Title column. */
+/** Rows of the wide sample that belong to the product's own country (worldwide products keep all rows). No real rows for that country = none, so no other country is ever shown. */
+function wideRowsFor(p: Product): readonly (readonly string[])[] {
+  const name = getCountry(p.countrySlug)?.name;
+  if (!name || p.countrySlug === "worldwide") return WIDE_ROWS;
+  const ci = WIDE_COLUMNS.indexOf("Country");
+  return WIDE_ROWS.filter((r) => r[ci].toLowerCase() === name.toLowerCase());
+}
 export function wideSampleOf(slug: string): { columns: readonly string[]; rows: readonly (readonly string[])[] } | null {
   const p = getProduct(slug);
   if (!p || p.samples?.length || !WIDE_CATS.has(p.categorySlug)) return null;
+  const base = wideRowsFor(p);
+  if (!base.length) return null;
   const ti = WIDE_COLUMNS.indexOf("Title");
   const label = p.categorySlug === "job-titles" ? productSubject(p, "").split(" ").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ") : "";
-  return { columns: WIDE_COLUMNS, rows: label ? WIDE_ROWS.map((r) => r.map((c, i) => (i === ti ? label : c))) : WIDE_ROWS };
+  return { columns: WIDE_COLUMNS, rows: label ? base.map((r) => r.map((c, i) => (i === ti ? label : c))) : base };
 }
 export function sampleRowsOf(slug: string): readonly SampleRowT[] {
   const p = getProduct(slug);
   if (p?.samples?.length) return p.samples;
-  if (p && WIDE_CATS.has(p.categorySlug)) { const ix = (n: string) => WIDE_COLUMNS.indexOf(n as never); return WIDE_ROWS.map((r) => ({ business: r[ix("Company")], address: r[ix("Company Address")], city: r[ix("City")], phone: r[ix("Company Phone")], email: r[ix("Email")], website: r[ix("Website")].replace(/^https?:\/\//, "").replace(/^www\./, ""), category: r[ix("Industry")] })); }
+  if (p && WIDE_CATS.has(p.categorySlug)) { const ix = (n: string) => WIDE_COLUMNS.indexOf(n as never); return wideRowsFor(p).map((r) => ({ business: r[ix("Company")], address: r[ix("Company Address")], city: r[ix("City")], phone: r[ix("Company Phone")], email: r[ix("Email")], website: r[ix("Website")].replace(/^https?:\/\//, "").replace(/^www\./, ""), category: r[ix("Industry")] })); }
   // Every Local Businesses Database product shows the owner's masked HVAC file; the Category column carries the product's own subject.
   if (p?.categorySlug === "local-businesses-database") { const label = titleSubject(p); return LOCAL_SAMPLE_ROWS.map((r) => ({ ...r, category: label })); }
   return defaultSample;
