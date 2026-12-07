@@ -60,9 +60,9 @@ export function HeroShell({
       <div aria-hidden className="glow-breathe pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[60rem] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, rgba(143,208,169,0.28), transparent)" }} />
       <div className="relative">
         <div className="[&_a]:text-sand-200 [&_li>span]:text-forest-300 [&_span[aria-current]]:text-sand-50">
-          <Breadcrumbs wide items={crumbs} />
+          <Breadcrumbs wide spaced items={crumbs} />
         </div>
-        <div className="mx-auto max-w-4xl px-5 pb-8 pt-10 text-center sm:px-8 lg:pt-14">
+        <div className="mx-auto max-w-4xl px-5 pb-12 pt-12 text-center sm:px-8 lg:pt-16">
           <span className="rise mx-auto grid size-16 place-items-center rounded-2xl bg-forest-100 text-forest-900 shadow-[0_0_0_10px_rgba(143,208,169,0.12)]">{icon}</span>
           <h1 className="display mt-8 text-5xl text-sand-50 sm:text-6xl lg:text-7xl lg:leading-[0.95]">
             <RiseWords text={h1} />

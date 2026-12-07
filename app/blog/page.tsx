@@ -70,10 +70,10 @@ export default async function BlogIndex(props: PageProps<"/blog">) {
             {q && <p className="mt-6 text-sm" role="status">{data.total} result{data.total === 1 ? "" : "s"} for “{q}”.</p>}
             {featured && (
               <article className="mt-8 grid overflow-hidden rounded-[2rem] border border-sand-200 bg-white shadow-sm lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-                <Link href={`/blog/${featured.slug}`} tabIndex={-1} aria-hidden className="block">
+                <Link href={`/blog/${featured.slug}`} tabIndex={-1} aria-hidden className="block bg-sand-50 lg:flex lg:items-center">
                   {featured.featuredImage ? (
-                    <img src={featured.featuredImage} alt="" style={{ objectPosition: `${featured.focalX}% ${featured.focalY}%` }} className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto" />
-                  ) : <div className="aspect-[16/10] h-full bg-gradient-to-br from-forest-100 to-sand-200 lg:aspect-auto" />}
+                    <img src={featured.featuredImage} alt="" width={1600} height={900} style={{ objectPosition: `${featured.focalX}% ${featured.focalY}%` }} className="aspect-[16/9] w-full object-cover" />
+                  ) : <div className="aspect-[16/9] w-full bg-gradient-to-br from-forest-100 to-sand-200" />}
                 </Link>
                 <div className="flex flex-col justify-center gap-4 p-6 sm:p-10">
                   <p className="text-sm font-bold text-forest-500">Featured{featured.categoryName ? ` · ${featured.categoryName}` : ""}</p>

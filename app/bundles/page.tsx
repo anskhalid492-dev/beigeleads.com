@@ -46,15 +46,30 @@ export default async function BundlesPage({ searchParams }: { searchParams: Prom
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-sand-100 to-sand-50">
         <Breadcrumbs wide items={[{ name: "Bundles", href: "/bundles" }]} />
-        <div className={`${wrap} pb-16 pt-6 lg:pb-24`}>
-          <div className="hero-in max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-forest-500">Database Bundles</p>
-            <h1 className="display mt-4 text-6xl text-forest-900 sm:text-7xl xl:text-[6.25rem]">More Data. Better Value.</h1>
-            <p className="mt-6 max-w-2xl text-xl leading-relaxed">Explore carefully selected database bundles designed to help you reach more prospects across industries and markets&mdash;all in one convenient purchase.</p>
+        <div className={`${wrap} grid items-center gap-10 pb-16 pt-2 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-24`}>
+          <div className="hero-in">
+            <p className="text-sm font-semibold text-forest-500">Database bundles</p>
+            <h1 className="display mt-4 text-5xl text-forest-900 sm:text-7xl xl:text-[5.5rem]">More data. Better value.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">Explore carefully selected database bundles designed to help you reach more prospects across industries and markets, all in one convenient purchase.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#bundles" className={primary}>Explore Bundles</a>
-              {builder.enabled && <a href="#builder" className={secondary}>Build Your Own Bundle</a>}
+              <a href="#bundles" className={primary}>Explore bundles</a>
+              {builder.enabled && <a href="#builder" className={secondary}>Build your own bundle</a>}
             </div>
+          </div>
+          <div className="hero-in rounded-3xl border border-sand-200 bg-white p-6 shadow-sm sm:p-8" aria-label="How a bundle works">
+            <p className="text-sm font-semibold text-forest-500">How a bundle works</p>
+            <ol className="mt-5 space-y-5">
+              {[
+                ["Every database is listed", "You see each list in the bundle and what it costs on its own."],
+                ["One bundle price", "The bundle price is always below the total of the separate lists."],
+                ["One payment, one delivery", "Pay once. Each list link arrives by email, as with any order."],
+              ].map(([t, d], i) => (
+                <li key={t} className="flex gap-4">
+                  <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest-900 text-sm font-bold text-sand-50">{i + 1}</span>
+                  <div><p className="font-bold text-forest-900">{t}</p><p className="mt-1 text-sm leading-relaxed">{d}</p></div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>

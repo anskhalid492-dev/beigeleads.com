@@ -79,19 +79,19 @@ export function ProductHero({
         ...(general ? [{ name: `${country.name} Business Email Lists`, href: `/lists/${country.slug}-business-email-lists` }] : [{ name: category.name, href: `/lists/${category.slug}` }]),
         { name: product.name, href: `/lists/${product.slug}` },
       ]} />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-20 lg:pt-8">
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:px-8 lg:pb-24 lg:pt-14">
         <div>
-          <div className="mb-5 flex flex-wrap items-center gap-3">
+          <div className="mb-7 flex flex-wrap items-center gap-3">
             <DbBadge category={category.slug} hint={product.name} country={country.code} size="lg" />
             <span className="inline-flex items-center gap-2 rounded-full border border-sand-300 bg-sand-50 px-4 py-1.5 text-sm font-semibold text-forest-900">{product.region && country.code === "US" && usState(product.region) ? <StateFlag name={product.region} /> : <Flag code={country.code} />} {coverage}</span>
             <span className="inline-flex items-center rounded-full bg-purple-100 px-3 py-1.5 text-sm font-semibold text-forest-900">One-time purchase</span>
           </div>
-          <h1 className="display text-5xl text-forest-900 sm:text-6xl xl:text-[4.4rem]">{product.name}
-            <span className="mt-2 block text-xl text-forest-500 sm:text-3xl">{sub}</span>
+          <h1 className="display text-5xl text-forest-900 sm:text-5xl xl:text-[3.6rem] xl:leading-[1.05]">{product.name}
+            <span className="mt-4 block text-xl text-forest-500 sm:text-3xl">{sub}</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed sm:text-xl">{product.description}</p>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed sm:text-xl">{product.description}</p>
 
-          <dl className="mt-7 grid max-w-2xl grid-cols-3 divide-x divide-sand-300 rounded-2xl border border-sand-300 bg-sand-50/80">
+          <dl className="mt-9 grid max-w-2xl grid-cols-3 divide-x divide-sand-300 rounded-2xl border border-sand-300 bg-sand-50/80">
             {stats.map((x) => (
               <div key={x.label} className="px-4 py-4 sm:px-6">
                 <dd className={`display leading-tight text-forest-900 ${"one" in x && x.one ? "whitespace-nowrap text-[0.85rem] sm:text-2xl" : "text-2xl sm:text-3xl"}`}>{x.value}</dd>
@@ -99,7 +99,7 @@ export function ProductHero({
               </div>
             ))}
           </dl>
-          <dl className="mt-4 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+          <dl className="mt-6 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-[1fr_1.5fr_1fr_1.2fr]">
             {facts.map((f) => (
               <div key={f.label} className="flex gap-2.5">
                 <f.icon className="mt-0.5 size-4 shrink-0 text-forest-500" aria-hidden />
@@ -108,7 +108,7 @@ export function ProductHero({
             ))}
           </dl>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-3">
             <Button asChild size="lg"><a href="#pricing">Get This List</a></Button>
             <Button asChild size="lg" variant="secondary"><Link href={`/sample?product=${product.slug}`}>Request a Sample</Link></Button>
           </div>

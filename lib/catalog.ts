@@ -256,7 +256,8 @@ export function sampleRowsOf(slug: string): readonly SampleRowT[] {
   if (p?.samples?.length) return p.samples;
   if (p && WIDE_CATS.has(p.categorySlug)) { const ix = (n: string) => WIDE_COLUMNS.indexOf(n as never); return wideRowsFor(p).map((r) => ({ business: r[ix("Company")], address: r[ix("Company Address")], city: r[ix("City")], phone: r[ix("Company Phone")], email: r[ix("Email")], website: r[ix("Website")].replace(/^https?:\/\//, "").replace(/^www\./, ""), category: r[ix("Industry")] })); }
   // Every Local Businesses Database product shows the owner's masked HVAC file; the Category column carries the product's own subject.
-  if (p?.categorySlug === "local-businesses-database") { const label = titleSubject(p); return LOCAL_SAMPLE_ROWS.map((r) => ({ ...r, category: label })); }
+  // Only HVAC lists show the HVAC file: other trades (dentists, landscapers...) must not show HVAC companies (owner, 7 Dec 2026). They fall through to the default sample, or the "request a free sample" panel.
+  if (p?.categorySlug === "local-businesses-database" && /\b(hvac|heating|cooling|air[ -]?condition\w*|furnace)\b/i.test(`${p.name} ${p.title ?? ""} ${p.slug}`)) { const label = titleSubject(p); return LOCAL_SAMPLE_ROWS.map((r) => ({ ...r, category: label })); }
   return defaultSample;
 }
 const NAME_NOISE = /\b(emails?|e-mails?|phones?|numbers?|lists?|databases?|mailing|contacts?|leads?|data|directory|b2b|b2c|usa|us|united states|america|american|worldwide|global|updated|verified|new|latest|business(?:es)?)\b/gi;
@@ -310,8 +311,11 @@ export const offeredPackages = (p: Product): readonly Package[] =>
 export const formatUsd = (cents: number) =>
   `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
-export const startingPriceCents = (p: Product) =>
-  p.packages.length ? Math.min(...p.packages.map((x) => x.priceUsdCents)) : null;
+/** Lowest price among the packages actually offered (a package larger than the real record count is never shown, so it must not set the "from" price). */
+export const startingPriceCents = (p: Product) => {
+  const list = offeredPackages(p).filter((x) => x.priceUsdCents > 0);
+  return list.length ? Math.min(...list.map((x) => x.priceUsdCents)) : null;
+};
 
 /** Other products to link to and recommend, most related first: same industry (other markets), then same market and channel, then same state. */
 export const getRelatedProducts = (p: Product, limit = 3) => {

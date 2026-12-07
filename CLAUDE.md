@@ -1796,3 +1796,33 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 
 - Screenshots in the agencies article (6 Dec 2026, amends the section above): 7 owner screenshots (home hero, home search, Pilo card, category page, masked delivery file, /sample, /custom-list) are in `public/blog-images/agency-*.webp` (max 1600 px). The delivery-file shot was pixelated by me (names, web addresses, emails, addresses, phone numbers hidden; only structure shows). `mdToDoc` now supports a block image line `![alt](src)`; `createFromStarter` copies body images under `/blog-images/` into the media library and rewrites their address (cleanDoc only keeps `/media/` or https), and the brand-image path regex now includes `/blog-images/`. The home hero shot has a blue text selection and should be retaken. No captions (CMS has none). Still missing from the 22-shot list: product page hero/at a glance/sample table/fields/data quality/FAQ, packages, cart, volume ladder, list fit check, state page, template, planning sheet, refund page.
 - Same day, three more images added (made locally, no production access): `agency-list-fit-check`, `agency-refund-policy` (dev server shots, dev badge hidden) and `agency-prospecting-template-example-row` (the real template file rendered as a table image). Now 10 images. Still missing: product page sections, packages, cart, volume ladder, state page, planning sheet (need live products).
+- Featured slot on /blog (6 Dec 2026): the image keeps its 16:9 ratio (no longer stretched to the text column height and cropped); it is centred beside the text on large screens.
+
+- Product hero spacing (6 Dec 2026, owner): `components/product/hero.tsx` has more padding, a smaller H1 (xl 3.6rem), wider gaps and a wider "Industry" column in the facts row (it wrapped to three lines). Not browser-checked.
+- Solutions hero spacing (6 Dec 2026, owner): HeroShell breadcrumbs use `spaced` (clear gap under the floating header) and the hero body has more padding. Not browser-checked.
+
+## 197. "What Is BeigeLeads?" branded article (6 Dec 2026) — extends sections 48, 68, 196
+
+- Owner brief (6 Dec 2026). Starter `lib/blog/whatis-starters.ts` (slug `what-is-beigeleads`, category BeigeLeads), registered in `lib/blog/starters.ts`; added as a DRAFT from `/admin/blog/starters`; the owner publishes. About 4,300 words, 15 real screenshots (`public/blog-images/whatis-*.webp`, 800 px wide, captured 6 Dec 2026 from the live site and from Apollo's and UpLead's own pages), 20 FAQs, 60+ internal links, a disclosure that BeigeLeads publishes it. Featured image from `scripts/whatis-blog/build.py` (1600x900 WebP, about 30 KB, no data in it).
+- Honesty: no customer counts, ratings or reviews; no accuracy claim beyond the stated 5%/95% policy and "BeigeLeads' own figure"; competitor facts come from `lib/compare/*` (their own pages). The cost table uses the Germany packages as read live on 6 Dec 2026 ($49/100,000, $119/1M, $299/5M) and says prices change: RE-CHECK before publishing, since CLAUDE.md section 84 lists different reference prices.
+- Not done: 20+ screenshots (15 captured; no checkout, delivery email or Excel/CSV file shots), 15 incoming links (use the approval queue at `/admin/seo/internal-linking/opportunities` after publishing), schema validation run (the article uses the standard Article + FAQPage JSON-LD only), Rich Results check. Known live-site issues seen while capturing: HVAC sample rows under unrelated local-business lists; package sizes that do not match record counts on some local pages.
+- Test: `tests/whatis-starter.test.ts`.
+
+## 198. Two pricing articles (Dec 2026) — extends sections 48, 196, 197
+
+- Starters in `lib/blog/price-starters.ts` (DRAFTS from `/admin/blog/starters`; the owner publishes): `what-100-dollars-gets-you-in-b2b-data` (keyword "Affordable B2B email lists") and `one-time-purchase-vs-subscription-b2b-data-providers` (keyword "One-time purchase B2B data provider"). Both disclose that BeigeLeads publishes them and competes; prices are published plan prices from `lib/compare/*` (read 5-6 Dec 2026) plus plain arithmetic; no accuracy claims, no estimates of undisclosed prices; "crypto payments" wording avoided (section 144).
+- Images: `scripts/price-articles/build.py` -> 2 featured images and 2 charts in `public/blog-images/`; the rest are the 15 `whatis-*` screenshots reused. Test: `tests/price-starters.test.ts`.
+- RE-CHECK before publishing: BeigeLeads Germany packages ($49 / $119 / $299 read 6 Dec 2026) differ from section 84 ($99 / $199 / $299); all vendor prices.
+- NOT done: interactive calculator (the CMS has no such node; articles give the formula and link to the compare-page calculators), new screenshots (browser tools were offline; fewer than the 15-20 asked), incoming links (use the approval queue after publishing), Rich Results validation.
+
+- Local-business samples and "from" price (7 Dec 2026, amends §182): the owner's HVAC sample rows now show ONLY on HVAC/heating/cooling lists (`sampleRowsOf`); every other local-business list uses its own real sample, else the default sample, else the "request a free sample" panel. `startingPriceCents` now uses only the packages actually offered (a package larger than the real record count no longer sets the "from" price). Not verified on production data: which exact pages showed mismatched package sizes; check that each list's Records value is at least its smallest package (the upload-fix tool sets 10,000, the older standard tool packages of 5,000 to 15,000).
+
+
+## 199. Breadcrumb spacing default and bundles hero (7 Dec 2026)
+
+- `Breadcrumbs` now clears the floating header by default (`spaced` defaults to true: `pt-14 sm:pt-16`); every page that renders breadcrumbs gets the gap. Pass `spaced={false}` only where a parent already adds top padding. Not browser-checked page by page: look for pages where the gap now looks too large.
+- `/bundles` hero redesigned: two columns (headline, copy, CTAs | "How a bundle works" card with three steps from section 119 rules; no counts or prices). Not browser-checked.
+
+## 200. Header-to-hero spacing (7 Dec 2026) — extends section 199
+
+- Dark heroes under the floating header (`/verification`, `/pricing`, all `/solutions/<slug>` via `HeroShell`) get their clearance from `Breadcrumbs`, which now defaults to `spaced` (`pt-14 sm:pt-16`). `/data-sources` keeps its own hero padding (`pt-32 lg:pt-44`). Not browser-checked: look for any page where the gap now looks too big or still missing.

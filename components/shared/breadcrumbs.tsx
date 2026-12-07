@@ -4,7 +4,7 @@ import { JsonLd } from "./json-ld";
 
 export type Crumb = { name: string; href: string };
 
-export function Breadcrumbs({ items, wide = false, schema = true, spaced = false }: { items: Crumb[]; wide?: boolean | "xl"; schema?: boolean; spaced?: boolean }) {
+export function Breadcrumbs({ items, wide = false, schema = true, spaced = true }: { items: Crumb[]; wide?: boolean | "xl"; schema?: boolean; spaced?: boolean }) {
   const all: Crumb[] = [{ name: "Home", href: "/" }, ...items];
   return (
     <>
