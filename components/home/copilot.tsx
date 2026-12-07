@@ -13,7 +13,7 @@ import { customListHref } from "@/lib/search";
 // It never invents availability, counts or prices; placeholder product data is not shown as fact.
 
 const EXAMPLES = ["dentists in California", "restaurants in New York", "5k ski shops in Denver", "10,000 real estate agents in Texas"];
-const CHIPS = ["Dentists in the United States", "Restaurants in Chicago", "Ski shops in Denver"];
+const CHIPS = ["Germany b2b database", "Switzerland b2b database", "Healthcare database"];
 
 function ProductCard({ p, note }: { p: Lite; note?: string }) {
   return (
