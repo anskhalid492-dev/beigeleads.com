@@ -5,7 +5,6 @@ import { FormPage } from "@/components/shared/form-page";
 import { fitMeta } from "@/lib/seo/fit";
 const metadataRaw: Metadata = {
   title: "Request a category",
-  robots: { index: false, follow: true },
 };
 
 export default function RequestCategoryPage() {

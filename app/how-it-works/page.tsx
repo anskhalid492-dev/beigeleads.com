@@ -20,7 +20,6 @@ const metadataRaw: Metadata = {
   title: "How BeigeLeads works: buy business contact lists once | BeigeLeads",
   description: DESC,
   alternates: { canonical: "/how-it-works" },
-  robots: { index: false, follow: true }, // site-wide noindex until launch (TODO-BEFORE-LAUNCH.md)
 };
 
 export default async function HowItWorksPage() {

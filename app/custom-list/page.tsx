@@ -13,7 +13,6 @@ const metadataRaw: Metadata = {
   title: "Custom B2B contact list builder",
   description: "Build a custom B2B contact list: choose industries, locations and data fields, then request a quotation. We review feasibility and reply by email.",
   alternates: { canonical: "/custom-list" },
-  robots: { index: false, follow: true }, // site-wide noindex until launch approval
 };
 
 const STEPS: readonly [string, string][] = [

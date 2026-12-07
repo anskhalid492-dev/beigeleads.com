@@ -13,7 +13,6 @@ const metadataRaw: Metadata = {
   title: "Contact BeigeLeads | Questions, orders and custom data",
   description: DESC,
   alternates: { canonical: "/contact" },
-  robots: { index: false, follow: true }, // site-wide noindex until launch (TODO-BEFORE-LAUNCH.md)
 };
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {

@@ -14,9 +14,6 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://beigeleads.com"),
-  // TEMPORARY: keep placeholder content out of search engines until real data ships.
-  // Remove this line (and app/robots.ts disallow) at launch. See TODO-BEFORE-LAUNCH.md.
-  robots: { index: false, follow: false },
   // Google Search Console site verification (public verification token, not a secret).
   verification: { google: "WB4rvdibkuxgznBzFODRtmE5c8cjf8IVokZtYAqRkZw" },
   title: { default: "BeigeLeads: pay once, own the list", template: "%s | BeigeLeads" },

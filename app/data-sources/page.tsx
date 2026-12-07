@@ -16,7 +16,6 @@ const metadataRaw: Metadata = {
   description:
     "Where our business contact data comes from, how we find missing details, how emails are checked, and how often every record is re-verified.",
   alternates: { canonical: "/data-sources" },
-  robots: { index: false, follow: true }, // remove with the site-wide noindex at launch
 };
 
 const steps = [

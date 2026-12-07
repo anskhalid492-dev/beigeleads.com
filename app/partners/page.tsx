@@ -18,7 +18,6 @@ const metadataRaw: Metadata = {
   alternates: { canonical: "/partners" },
   openGraph: { title: TITLE, description: DESC, url: "/partners", type: "website" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
-  robots: { index: false, follow: true }, // site-wide noindex until launch (TODO-BEFORE-LAUNCH.md)
 };
 
 export default function PartnersPage() {

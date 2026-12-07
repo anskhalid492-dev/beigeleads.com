@@ -16,7 +16,6 @@ const metadataRaw: Metadata = {
   title: "Free sample of business contact lists | BeigeLeads",
   description: DESC,
   alternates: { canonical: "/sample" },
-  robots: { index: false, follow: true }, // site-wide noindex until launch (TODO-BEFORE-LAUNCH.md)
 };
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
