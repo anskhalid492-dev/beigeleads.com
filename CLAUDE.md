@@ -1831,3 +1831,6 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 
 - Homepage title/description now state "8B+" (OWNER-DECLARED figure, same as /our-data; confirm before launch). Root layout carries the owner's Google verification token; `/admin/seo/search-console` can save a replacement (system_settings `seo.gsc`, KV `seo:gsc:v1`, no migration): `custom-worker.ts` injects/replaces the `google-site-verification` meta on `/` only (`applyVerificationTag`), "Check the live homepage" fetches the real page. Audited.
 - Three blog featured images (what-is-beigeleads, what-100-dollars, one-time-vs-subscription) now show the horizontal logo top-left (scripts updated). Headshot files `public/about/headshot-forest.webp` and `public/founder/headshot-forest-192.jpg` exist but are not used anywhere yet.
+
+## 202. robots.txt opened (7 Dec 2026) — amends section 11/54 notes on robots
+- Search Console reported "Couldn't fetch" for /sitemap.xml because robots.txt was `Disallow: /`. Owner approved opening crawling: `app/robots.ts` now allows `/`, blocks /admin, /api/, /checkout, /download, /cart, /review/, /purchase-request/ and lists the sitemap. The site-wide noindex is UNCHANGED (still needed until launch). If the fetch still fails, check that /sitemap.xml answers fast on production (it is dynamic and reads D1).
