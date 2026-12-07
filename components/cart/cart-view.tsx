@@ -83,7 +83,12 @@ export function CartView() {
 
   const current = result?.key === key ? result : null;
   const state: "loading" | "ready" | "error" = empty ? "ready" : !current ? "loading" : current.error ? "error" : "ready";
-  const data = empty ? null : (current?.data ?? last);
+  // Old prices are kept on screen only while they still describe THIS cart. Once a list was removed or changed, they would show
+  // a removed list and its price, so they are dropped (skeleton or error screen) until the server answers for the current cart.
+  const lastMatches = !!last && last.pricing.lines.length === cart.length && cart.every((c) => last.pricing.lines.some((l) => l.slug === c.slug && l.packageName === c.pkg))
+    && last.pricing.bundles.length === bundleCart.length && bundleCart.every((b) => last.pricing.bundles.some((x) => x.slug === b))
+    && !!last.pricing.service === !!verif && !!last.pricing.dfy === !!dfyCart;
+  const data = empty ? null : (current?.data ?? (lastMatches ? last : null));
 
   if (!mounted || (state === "loading" && !data && !empty)) return <Skeleton />;
   if (empty) return <EmptyCart notice={notice} />;
