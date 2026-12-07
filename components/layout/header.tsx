@@ -122,7 +122,7 @@ export function Header({ lists }: { lists: ListsMenuData }) {
   );
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3">
+    <header className="sticky top-0 z-40 px-3 pb-4 pt-3">
       <div ref={wrap} className="relative mx-auto max-w-6xl">
         <div
           className={`flex items-center justify-between gap-3 rounded-full border border-sand-200 bg-sand-50/90 px-3 shadow-[0_8px_30px_rgba(15,42,29,0.08)] backdrop-blur transition-all duration-300 sm:px-4 ${scrolled ? "h-14" : "h-[4.25rem]"}`}

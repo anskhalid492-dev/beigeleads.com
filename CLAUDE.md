@@ -1825,4 +1825,4 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 
 ## 200. Header-to-hero spacing (7 Dec 2026) — extends section 199
 
-- Dark heroes under the floating header (`/verification`, `/pricing`, all `/solutions/<slug>` via `HeroShell`) get their clearance from `Breadcrumbs`, which now defaults to `spaced` (`pt-14 sm:pt-16`). `/data-sources` keeps its own hero padding (`pt-32 lg:pt-44`). Not browser-checked: look for any page where the gap now looks too big or still missing.
+- The sticky header now has `pb-4` (`components/layout/header.tsx`), so a strip of page background always separates the floating pill from any full-bleed hero (the earlier note that breadcrumb padding solved this was wrong: padding inside a hero never creates a gap above its background). `/data-sources` breadcrumbs moved back INTO the top of the hero (light-on-dark wrapper). Not browser-checked: look for pages where the gap looks too big, and the Lists/Solutions hover panels (they hang from the header bottom, now 16 px lower).

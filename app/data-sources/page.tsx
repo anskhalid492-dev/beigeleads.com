@@ -48,7 +48,8 @@ export default function DataSourcesPage() {
           className="pointer-events-none absolute inset-0"
           style={{ background: "radial-gradient(60% 60% at 85% 20%, rgba(143,208,169,0.18), transparent 70%)" }}
         />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-32 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pb-28 lg:pt-44">
+        <div className="relative [&_a]:text-sand-200 [&_li>span]:text-forest-300 [&_span[aria-current]]:text-sand-50"><Breadcrumbs items={[{ name: "Data sources", href: "/data-sources" }]} /></div>
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-4 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pb-28 lg:pt-8">
           <div>
             <h1 className="display text-6xl text-sand-50 sm:text-7xl lg:text-8xl">Every record has a paper trail.</h1>
             <p className="mt-6 max-w-xl text-lg text-sand-200">
@@ -69,8 +70,6 @@ export default function DataSourcesPage() {
           </div>
         </div>
       </section>
-
-      <Breadcrumbs items={[{ name: "Data sources", href: "/data-sources" }]} />
 
       {/* 2. Sources */}
       <section className="mx-auto max-w-6xl px-4 py-20">
