@@ -6,8 +6,8 @@ import { Copilot } from "@/components/home/copilot";
 import { BrowseSection } from "@/components/home/browse";
 import { CompareMatrix } from "@/components/home/compare-matrix";
 import { hydrateCatalog } from "@/lib/catalog-db";
-import { ledgerSheets } from "@/lib/home-ledger";
-import { SampleLedger } from "@/components/home/sample-ledger";
+import { CeoLedger } from "@/components/home/ceo-ledger";
+import { CEO_COLUMNS } from "@/lib/ceo-sample";
 import { DbBadge } from "@/components/shared/db-icon";
 import { fmtNum } from "@/components/product/meta";
 import { PublicReviews } from "@/components/reviews/public-reviews";
@@ -83,7 +83,6 @@ export const dynamic = "force-dynamic"; // reads the full catalog and the real s
 
 export default async function Home() {
   await hydrateCatalog();
-  const ledger = ledgerSheets();
   const categories = getCategories();
   const products = getProducts();
   // Eight lists, live ones first, spread over different industries and countries.
@@ -216,14 +215,14 @@ export default async function Home() {
 
       {/* 6. Interactive data preview */}
       <section aria-labelledby="preview" className="mx-auto max-w-6xl px-4 py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr] [&>*]:min-w-0">
-          <div>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
             <h2 id="preview" className={h2}>Look inside before you buy</h2>
-            <p className="mt-4 text-lg">Switch between lists and see how a file is laid out. Contact details are masked in samples.</p>
-            <Button asChild size="lg" className="mt-6"><Link href="/sample">Request a free sample</Link></Button>
+            <p className="mt-4 text-lg">Scroll the table to see all {CEO_COLUMNS.length} data points of a record. Contact details are masked in samples.</p>
           </div>
-          {ledger.length > 0 ? <SampleLedger sheets={ledger} /> : <div className="rounded-2xl border border-sand-200 bg-white p-8"><p className="display text-3xl text-forest-900">See real rows, masked.</p><p className="mt-3">Request a free sample and we send you real rows from the list, with emails and phone numbers masked.</p></div>}
+          <Button asChild size="lg"><Link href="/sample">Request a free sample</Link></Button>
         </div>
+        <div className="mt-10 min-w-0"><CeoLedger /></div>
       </section>
 
       {/* 7. Browse by industry and place */}
