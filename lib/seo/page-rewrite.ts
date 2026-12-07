@@ -31,3 +31,20 @@ export function applyPageSeo(html: string, o: PageOverride, origin: string): str
   if (insert.length) out = out.replace(/<\/head>/i, `${insert.join("")}</head>`);
   return out;
 }
+
+/** Google Search Console token: accepts the full <meta> tag Google shows, or just the content value. Returns the token or null. */
+export function parseVerificationInput(raw: string): string | null {
+  const s = raw.trim();
+  if (!s) return null;
+  const m = /<meta\b[^>]*\bname=("|')google-site-verification\1[^>]*\bcontent=("|')([^"']*)\2/i.exec(s) ?? /<meta\b[^>]*\bcontent=("|')([^"']*)\1[^>]*\bname=("|')google-site-verification\3/i.exec(s);
+  const token = (m ? (m[3] ?? m[2]) : s).trim();
+  return /^[A-Za-z0-9_-]{20,120}$/.test(token) ? token : null;
+}
+
+/** Sets (replaces or inserts) the google-site-verification meta tag. */
+export function applyVerificationTag(html: string, token: string): string {
+  if (!/<\/head>/i.test(html) || !/^[A-Za-z0-9_-]{20,120}$/.test(token)) return html;
+  const tag = `<meta name="google-site-verification" content="${token}"/>`;
+  const re = /<meta\b[^>]*\bname=("|')google-site-verification\1[^>]*>/gi;
+  return re.test(html) ? html.replace(re, tag) : html.replace(/<\/head>/i, `${tag}</head>`);
+}

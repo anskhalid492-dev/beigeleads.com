@@ -8,6 +8,7 @@ F9,F7,F5,F1="#0F2A1D","#1B4332","#2D6A4F","#D8EADF"
 S50,S100,S200,S300="#FBF8F1","#F4EEDF","#E8DEC6","#D8C9A3"; P6="#7C3AED"
 font=base64.b64encode((ROOT/"node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2").read_bytes()).decode()
 sym=base64.b64encode((ROOT/"public/brand/png/beigeleads-symbol-light.png").read_bytes()).decode()
+logo=(ROOT/"public/brand/svg/beigeleads-horizontal-light.svg").read_text()
 cx,cy=1130,450
 sats=[(870,170,"Dentists","chip"),(1330,150,"Real estate","chip"),(1450,430,"Germany","chip"),(1330,740,"Australia","chip"),(900,740,"United States","chip"),(830,450,"j***@","mask")]
 lines="".join(f'<line x1="{cx}" y1="{cy}" x2="{x}" y2="{y}" stroke="{S300}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>' for x,y,_,_ in sats)
@@ -26,6 +27,7 @@ svg{{position:absolute;left:0;top:0}}
 .sheet{{position:absolute;left:1060px;top:520px;width:150px}}
 </style></head><body><div class="glow"></div>
 <svg width="1600" height="900">{lines}</svg>
+<div style="position:absolute;left:80px;top:64px;width:260px">{logo}</div>
 <h1>What Is<br><em>BeigeLeads?</em></h1>
 {sat}
 <div class="core"><img src="data:image/png;base64,{sym}"></div>

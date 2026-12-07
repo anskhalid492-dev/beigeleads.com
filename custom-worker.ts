@@ -11,7 +11,7 @@ import { purgeEmailLogs } from "./lib/system-emails/webhook";
 import { purgeUnanswered } from "./lib/beigepilot/leads";
 import { purgeHistory } from "./lib/beigepilot/history";
 import { getSettings as getBpSettings } from "./lib/beigepilot/store";
-import { applyPageSeo, type PageOverrideMap } from "./lib/seo/page-rewrite";
+import { applyVerificationTag, applyPageSeo, type PageOverrideMap } from "./lib/seo/page-rewrite";
 import { findRedirect, isProtected, type RedirectMap } from "./lib/seo/redirect-rules";
 import { expireStaleAttempts, runPaymentWatcher } from "./lib/payments/watcher";
 
@@ -58,6 +58,7 @@ async function cachedBlog(request: Request, env: CloudflareEnv, ctx: ExecutionCo
   return out;
 }
 
+let gscTag: { at: number; token: string | null } | null = null;
 let pageSeo: { at: number; map: PageOverrideMap | null } | null = null;
 /**
  * Admin page-SEO overrides (title, description, social tags, canonical). Pages stay static: the stored override is
@@ -75,9 +76,17 @@ async function withPageSeo(request: Request, env: CloudflareEnv, res: Response):
       try { map = await env.CACHE.get<PageOverrideMap>("seo:pages:v1", "json"); } catch { map = null; }
       pageSeo = { at: now, map };
     }
+    if (!gscTag || now - gscTag.at > 30_000) {
+      let token: string | null = null;
+      try { token = await env.CACHE.get("seo:gsc:v1"); } catch { token = null; }
+      gscTag = { at: now, token };
+    }
     const o = pageSeo.map?.[url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname];
-    if (!o) return res;
-    const html = applyPageSeo(await res.clone().text(), o, url.origin);
+    const wantTag = url.pathname === "/" && !!gscTag.token;
+    if (!o && !wantTag) return res;
+    let html = await res.clone().text();
+    if (o) html = applyPageSeo(html, o, url.origin);
+    if (wantTag && gscTag.token) html = applyVerificationTag(html, gscTag.token);
     const headers = new Headers(res.headers);
     headers.delete("content-length"); headers.delete("etag");
     return new Response(html, { status: res.status, headers });

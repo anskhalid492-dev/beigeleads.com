@@ -11,6 +11,8 @@ b64=lambda p:base64.b64encode(p.read_bytes()).decode()
 font=b64(ROOT/"node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2")
 sym=b64(ROOT/"public/brand/png/beigeleads-symbol-light.png")
 apollo=b64(ROOT/"public/compare-logos/apollo.webp"); uplead=b64(ROOT/"public/compare-logos/uplead.png"); lusha=b64(ROOT/"public/compare-logos/lusha.png")
+logo=(ROOT/"public/brand/svg/beigeleads-horizontal-light.svg").read_text()
+LG=f'<div style="position:absolute;left:80px;top:64px;width:260px">{logo}</div>'
 CSS=f'''@font-face{{font-family:B;src:url(data:font/woff2;base64,{font});font-weight:200 800}}
 *{{box-sizing:border-box;margin:0}} body{{width:1600px;height:900px;background:{S50};font-family:B;position:relative;overflow:hidden;color:{F9}}}
 h1{{position:absolute;left:90px;font-weight:800;line-height:.98;letter-spacing:-3px;color:{F9}}} h1 em{{font-style:normal;color:{P6}}}
@@ -29,12 +31,12 @@ def shot(html,name):
 
 # 1. featured: What $100 gets you (three real logos)
 lg="".join(f'<div class="logo" style="left:{x}px;top:{y}px;width:230px;height:230px"><img src="data:image/{t};base64,{d}"></div>' for x,y,t,d in ((900,150,"png",sym),(1170,150,"webp",apollo),(1035,420,"png",uplead)))
-shot(f'<html><head><style>{CSS} h1{{top:250px;font-size:118px}} .logo:first-child img{{max-width:100%;max-height:100%;border-radius:36px}}</style></head><body><h1>What <em>$100</em><br>Gets You in<br>B2B Data</h1>{lg}'
+shot(f'<html><head><style>{CSS} h1{{top:250px;font-size:118px}} .logo:first-child img{{max-width:100%;max-height:100%;border-radius:36px}}</style></head><body>{LG}<h1>What <em>$100</em><br>Gets You in<br>B2B Data</h1>{lg}'
      f'<div style="position:absolute;left:900px;top:700px;font-size:34px;font-weight:700;color:{F7}">BeigeLeads · Apollo · UpLead</div></body></html>',"what-100-dollars-b2b-data")
 
 # 2. featured: one-time vs subscription (flat line vs rising steps, no numbers)
 pts_sub=" ".join(f"{900+i*60},{700-i*40}" for i in range(0,11))
-shot(f'<html><head><style>{CSS} h1{{top:230px;font-size:104px}}</style></head><body><h1>One-Time<br>vs <em>Subscription</em><br>B2B Data</h1>'
+shot(f'<html><head><style>{CSS} h1{{top:230px;font-size:104px}}</style></head><body>{LG}<h1>One-Time<br>vs <em>Subscription</em><br>B2B Data</h1>'
      f'<svg width="1600" height="900" style="position:absolute;left:0;top:0"><line x1="880" y1="720" x2="1540" y2="720" stroke="{S300}" stroke-width="3"/>'
      f'<polyline points="{pts_sub}" fill="none" stroke="{P6}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
      f'<line x1="900" y1="640" x2="1320" y2="640" stroke="{F9}" stroke-width="10" stroke-linecap="round"/></svg>'

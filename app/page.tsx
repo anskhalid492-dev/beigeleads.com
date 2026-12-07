@@ -21,8 +21,8 @@ import { fitMeta } from "@/lib/seo/fit";
 // Placeholder product numbers are labelled as such wherever they appear.
 
 const metadataRaw: Metadata = {
-  title: { absolute: "BeigeLeads: buy business contact lists once, no subscription" },
-  description: "Search ready-made business contact lists by industry and location, preview a masked sample, pay once in crypto and get your file by email. Or request a custom list.",
+  title: { absolute: "BeigeLeads: 8B+ Business Contacts, Pay Once, No Plan" },
+  description: "Search 8B+ business contact records by industry and location. Preview a free masked sample, pay once, get your file by email. No subscription.",
   alternates: { canonical: "/" },
 };
 

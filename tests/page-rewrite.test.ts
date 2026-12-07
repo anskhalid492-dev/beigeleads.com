@@ -28,3 +28,19 @@ describe("applyPageSeo", () => {
     expect(applyPageSeo("<p>no head</p>", { ...empty, t: "T" }, "x")).toBe("<p>no head</p>");
   });
 });
+
+import { applyVerificationTag, parseVerificationInput } from "@/lib/seo/page-rewrite";
+describe("search console tag", () => {
+  const tok = "WB4rvdibkuxgznBzFODRtmE5c8cjf8IVokZtYAqRkZw";
+  it("parses a full tag or a bare token and rejects junk", () => {
+    expect(parseVerificationInput(`<meta name="google-site-verification" content="${tok}" />`)).toBe(tok);
+    expect(parseVerificationInput(tok)).toBe(tok);
+    expect(parseVerificationInput('<script>alert(1)</script>')).toBeNull();
+    expect(parseVerificationInput("short")).toBeNull();
+  });
+  it("replaces an existing tag or inserts one", () => {
+    const a = applyVerificationTag('<head><meta name="google-site-verification" content="OLDOLDOLDOLDOLDOLDOLDOLDOLD"/></head>', tok);
+    expect(a).toContain(tok); expect(a).not.toContain("OLDOLD");
+    expect(applyVerificationTag("<head></head>", tok)).toBe(`<head><meta name="google-site-verification" content="${tok}"/></head>`);
+  });
+});

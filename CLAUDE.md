@@ -1826,3 +1826,8 @@ Done when: site runs locally with `wrangler`-compatible dev, deploys a preview t
 ## 200. Header-to-hero spacing (7 Dec 2026) — extends section 199
 
 - The sticky header now has `pb-4` (`components/layout/header.tsx`), so a strip of page background always separates the floating pill from any full-bleed hero (the earlier note that breadcrumb padding solved this was wrong: padding inside a hero never creates a gap above its background). `/data-sources` breadcrumbs moved back INTO the top of the hero (light-on-dark wrapper). Not browser-checked: look for pages where the gap looks too big, and the Lists/Solutions hover panels (they hang from the header bottom, now 16 px lower).
+
+## 201. Search Console tag, homepage meta, blog image logos (7 Dec 2026)
+
+- Homepage title/description now state "8B+" (OWNER-DECLARED figure, same as /our-data; confirm before launch). Root layout carries the owner's Google verification token; `/admin/seo/search-console` can save a replacement (system_settings `seo.gsc`, KV `seo:gsc:v1`, no migration): `custom-worker.ts` injects/replaces the `google-site-verification` meta on `/` only (`applyVerificationTag`), "Check the live homepage" fetches the real page. Audited.
+- Three blog featured images (what-is-beigeleads, what-100-dollars, one-time-vs-subscription) now show the horizontal logo top-left (scripts updated). Headshot files `public/about/headshot-forest.webp` and `public/founder/headshot-forest-192.jpg` exist but are not used anywhere yet.
