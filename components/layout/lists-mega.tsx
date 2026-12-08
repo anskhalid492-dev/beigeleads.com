@@ -31,7 +31,7 @@ const COLUMNS: Item[][] = [
   [
     { key: "places", title: "State & Cities", desc: "Location-specific lists", icon: MapPin, href: "/lists/geographic-databases/browse-by-state-region", group: "geographic-databases", kids: ["browse-by-state-region", "browse-by-city"] },
     { key: "functions", title: "Job Functions", desc: "Teams by department", icon: Network, href: "/lists/job-function-lists", group: "job-function-lists" },
-    { key: "health", title: "Healthcare Lists", desc: "Doctors, dentists and clinics", icon: Stethoscope, href: "/lists/healthcare-lists", group: "healthcare-lists" },
+    { key: "health", title: "Healthcare Lists", desc: "Doctors, dentists and clinics", icon: Stethoscope, href: "/lists?industry=healthcare-professionals", group: "" },
     { key: "linkedin", title: "LinkedIn Lists Databases", desc: "Professionals from LinkedIn", icon: LinkedInMark as unknown as LucideIcon, href: "/lists/linkedin-lists-databases", group: "" },
   ],
 ];

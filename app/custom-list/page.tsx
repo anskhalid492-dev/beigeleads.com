@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CustomListBuilder } from "@/components/custom-list/builder";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { Faq, type FaqItem } from "@/components/shared/faq";
+import type { FaqItem } from "@/components/shared/faq";
+import { SolutionFaq } from "@/components/solutions/sections";
 import { JsonLd } from "@/components/shared/json-ld";
 import { getCategories } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/site";
@@ -75,7 +76,7 @@ export default async function CustomListPage(props: { searchParams: Promise<SP> 
           Want something ready now? <Link href="/lists" className="font-semibold underline underline-offset-4">Browse available lists</Link>, <Link href="/sample" className="font-semibold underline underline-offset-4">request a free sample</Link> or read <Link href="/verification" className="font-semibold underline underline-offset-4">how we verify data</Link>.
         </p>
       </section>
-      <Faq items={FAQS} heading="Custom list questions" />
+      <SolutionFaq name="Custom Lists" items={FAQS} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: "Custom B2B contact list builder", url: `${SITE_URL}/custom-list`, description: "Request a custom B2B contact list by industry, location and data fields." }} />
     </>
   );
