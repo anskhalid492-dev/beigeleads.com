@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLd } from "@/components/shared/json-ld";
 import { SolutionFaq } from "@/components/solutions/sections";
 import { SampleTable } from "@/components/shared/sample-table";
-import { Block, FinalCta, WHY_BEIGE, Why } from "@/components/category/blocks";
+import { Block, FinalCta, WHY_BEIGE, WhyPanel } from "@/components/category/blocks";
 import { wrap } from "@/components/category/parts";
 import { ListCard } from "@/components/lists/list-card";
 import { Flag } from "@/components/shared/db-icon";
@@ -103,7 +103,7 @@ export function LocalBusinessesPage({ products }: { products: ShopProduct[] }) {
       )}
 
       <Block title="Why Choose BeigeLeads" tone="sand">
-        <Why items={WHY_BEIGE.slice(0, 4)} />
+        <WhyPanel items={WHY_BEIGE} />
         <ul className="mt-8 grid gap-3 sm:grid-cols-3">
           {([[Mail, "Databases refreshed every 90 days"], [RefreshCw, "Re-verified every 90 days"], [FileDown, "CSV, Excel or TXT, delivered by email"]] as const).map(([Icon, t]) => <li key={t} className="flex items-center gap-3 rounded-2xl bg-white p-4 text-sm font-semibold text-forest-900 ring-1 ring-sand-300"><Icon className="size-4 text-forest-500" aria-hidden />{t}</li>)}
         </ul>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BadgeCheck, Briefcase, Check, Megaphone, Search, ShieldCheck, Target, Users } from "lucide-react";
+import { BadgeCheck, Briefcase, Check, Crosshair, Megaphone, RefreshCw, Repeat, Search, ShieldCheck, Target, Users, Wallet, Eye, Wrench } from "lucide-react";
 import { h2, wrap } from "@/components/category/parts";
 
 export function SalesHero({ eyebrow, h1, sub, primary, secondary, points, children, tone = "sand" }: { eyebrow: string; h1: string; sub: string; primary: { label: string; href: string }; secondary: { label: string; href: string }; points: string[]; children: React.ReactNode; tone?: "sand" | "forest" }) {
@@ -86,6 +86,47 @@ export { Steps } from "@/components/category/steps";
 
 export function Why({ items }: { items: readonly (readonly [string, string])[] }) {
   return <ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">{items.map(([a, b]) => <li key={a} className="flex gap-3"><span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-forest-900 text-forest-300"><Check className="size-3.5" aria-hidden /></span><div><p className="font-bold text-forest-900">{a}</p><p className="mt-0.5">{b}</p></div></li>)}</ul>;
+}
+
+/** "How to choose": a decision guide. Each row is a question to ask before buying. */
+export function Choose({ items }: { items: readonly (readonly [string, string])[] }) {
+  return (
+    <ul className="grid gap-4 md:grid-cols-2">
+      {items.map(([a, b], i) => (
+        <li key={a} className="group flex gap-4 rounded-2xl border border-sand-300 bg-white p-5 transition-colors hover:border-forest-500 sm:p-6">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-forest-100 text-forest-700"><Check className="size-5" aria-hidden /></span>
+          <div className="min-w-0">
+            <p className="display text-xl leading-tight text-forest-900">{a}</p>
+            <p className="mt-1.5 text-[0.95rem] leading-relaxed text-forest-700">{b}</p>
+          </div>
+          <span className="sr-only">Tip {i + 1}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const WHY_ICONS = [Wallet, Eye, RefreshCw, Repeat, Crosshair, Wrench];
+
+/** "Why buy": a dark branded panel with icon tiles. */
+export function WhyPanel({ items }: { items: readonly (readonly [string, string])[] }) {
+  return (
+    <div className="relative overflow-hidden rounded-[2rem] bg-forest-900 p-6 sm:p-10">
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-purple-600/20 blur-3xl" />
+      <ul className="relative grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(([a, b], i) => {
+          const Icon = WHY_ICONS[i % WHY_ICONS.length];
+          return (
+            <li key={a}>
+              <span className="grid size-11 place-items-center rounded-xl bg-forest-700 text-forest-300 ring-1 ring-forest-500/40"><Icon className="size-5" aria-hidden /></span>
+              <p className="display mt-4 text-xl leading-tight text-sand-50">{a}</p>
+              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-forest-100">{b}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 export const WHY_BEIGE: [string, string][] = [
