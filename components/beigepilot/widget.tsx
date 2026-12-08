@@ -130,7 +130,7 @@ export function BeigePilot() {
       {mounted && cfg && <Panel cfg={cfg} path={path} open={open} launch={launch} onClosed={closed} />}
       {pro.bubble && !open && !hidden && (
         <ProBubble name={name} text={pro.bubble.text} cta={pro.bubble.cta} secondary={pro.bubble.secondary} intensity={cfg?.motion} onCta={() => openWith(pro.click())} onClose={pro.dismiss}
-          className={`${side} ${onCart ? "bottom-[10.5rem] lg:bottom-[7rem]" : "bottom-[7rem]"}`} />
+          className={`${cfg?.launcher === "left" ? "left-4" : "right-4"} ${onCart ? "bottom-[10.5rem] lg:bottom-[7rem]" : "bottom-[7rem]"}`} />
       )}
       {!hidden && (
         <button ref={btn} type="button" data-pose={pose} onClick={openIt} aria-label={`Open ${name}, the BeigeLeads assistant`}
