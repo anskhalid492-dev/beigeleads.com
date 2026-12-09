@@ -77,7 +77,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
               <tbody className="divide-y divide-sand-200">
                 {rows.map((o) => (
                   <tr key={o.id}>
-                    <td className="px-4 py-3 font-mono text-xs" title={o.id}>{o.id.slice(0, 8)}</td>
+                    <td className="px-4 py-3 font-mono text-xs" title={o.id}><Link href={`/admin/orders/${o.id}`} className="font-semibold text-forest-900 underline underline-offset-4 hover:text-purple-700">{o.id.slice(0, 8)}</Link></td>
                     <td className="px-4 py-3">{o.slug ?? "—"}</td><td className="px-4 py-3">{o.pkg ?? "—"}</td>
                     <td className="px-4 py-3">{o.email}</td><td className="px-4 py-3 font-semibold text-forest-900">{usd(o.cents)}{disc.get(o.id) ? <span className="block text-xs font-normal text-forest-700">−{usd(disc.get(o.id)!.cents)}{disc.get(o.id)!.code ? ` (${disc.get(o.id)!.code})` : ""}</span> : null}</td>
                     <td className="px-4 py-3"><Badge tone={payTone[o.status]}>{o.status.replace("_", " ")}</Badge></td>

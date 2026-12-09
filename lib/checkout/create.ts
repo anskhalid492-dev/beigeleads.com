@@ -101,7 +101,7 @@ export async function createOrder(env: CloudflareEnv, input: CreateInput): Promi
   if (!opt) throw new CheckoutError("Choose a payment method.");
   const main = on(env.MAINNET_ENABLED);
   const network = main ? opt.mainnet : opt.test;
-  if (!main && opt.contract !== undefined && !testContract(env, opt.id)) throw new CheckoutError("Test payments for this token are not configured.");
+  if (!main && opt.contract !== undefined && !testContract(env, opt.id)) throw new CheckoutError("Payments with this token are not open yet. Please choose another payment method or contact us.");
   const spec = { coin: opt.coin, network: opt.chain, decimals: opt.decimals };
   const wallet = (await db.select().from(schema.wallets).where(and(eq(schema.wallets.coin, opt.coin), eq(schema.wallets.network, network)))).find((w) => isActive(w));
   if (!wallet) throw new CheckoutError(`${opt.label} payments are not available right now. Please try again later.`);
