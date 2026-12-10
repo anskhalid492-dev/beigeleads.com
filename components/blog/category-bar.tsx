@@ -16,7 +16,7 @@ export function CategoryBar({ cats, activeId, allActive }: { cats: Cat[]; active
   return (
     <nav aria-label="Categories" className="relative mt-6">
       <div className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-        <div className="flex w-max items-center gap-1 rounded-full border border-sand-200 bg-white p-1.5 shadow-sm">
+        <div className="mx-auto flex w-max max-w-none items-center gap-1 rounded-full border border-sand-200 bg-white p-1.5 shadow-sm">
           <Link href="/blog" aria-current={allActive ? "page" : undefined} className={`${base} ${allActive ? on : off}`}>All articles</Link>
           {cats.map((c) => {
             const a = c.id === activeId;
