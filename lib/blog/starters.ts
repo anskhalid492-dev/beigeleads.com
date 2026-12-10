@@ -1,3 +1,4 @@
+import { BUYGUIDE_STARTERS } from "./buyguide-starters";
 import { AGENCY_STARTERS } from "./agency-starters";
 import { WHATIS_STARTERS } from "./whatis-starters";
 import { PRICE_STARTERS } from "./price-starters";
@@ -214,4 +215,4 @@ When you are ready to start, [browse the ready-made lists](/lists) or [request a
 export const starterDoc = (s: StarterArticle) => mdToDoc(s.markdown);
 
 // Guides come after the articles so existing article lookups by position keep working.
-STARTERS.push(...GUIDE_STARTERS, ...CASE_STUDY_STARTERS, ...AGENCY_STARTERS, ...WHATIS_STARTERS, ...PRICE_STARTERS);
+STARTERS.push(...GUIDE_STARTERS, ...CASE_STUDY_STARTERS, ...AGENCY_STARTERS, ...WHATIS_STARTERS, ...PRICE_STARTERS, ...BUYGUIDE_STARTERS);
