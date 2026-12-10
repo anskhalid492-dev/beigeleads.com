@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { PostCard } from "@/components/blog/cards";
+import { CategoryBar } from "@/components/blog/category-bar";
 import { Button } from "@/components/ui/button";
 import { listPublished, publishedCategories } from "@/lib/blog/posts";
 import { listCategories } from "@/lib/blog/taxonomy";
@@ -44,10 +45,7 @@ export default async function BlogCategory(props: PageProps<"/blog/category/[slu
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <h1 className="display text-6xl text-forest-900 sm:text-7xl">{d.cat.name}</h1>
         {d.cat.description && <p className="mt-3 max-w-2xl text-lg">{d.cat.description}</p>}
-        <nav aria-label="Categories" className="mt-6 flex flex-wrap gap-2">
-          <Link href="/blog" className="rounded-full border border-sand-300 px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-sand-100">All</Link>
-          {d.cats.map((c) => <Link key={c.id} href={`/blog/category/${c.slug}`} aria-current={c.id === d.cat.id ? "page" : undefined} className={`rounded-full border px-4 py-1.5 text-sm font-semibold text-forest-900 ${c.id === d.cat.id ? "border-forest-700 bg-forest-100" : "border-sand-300 hover:bg-sand-100"}`}>{c.name}</Link>)}
-        </nav>
+        <CategoryBar cats={d.cats} activeId={d.cat.id} />
         {d.l.cards.length === 0 ? <p className="mt-12 rounded-2xl border border-sand-200 bg-white p-10 text-center">No articles in this category yet. <Link className="underline" href="/blog">See all articles</Link>.</p> : (
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{d.l.cards.map((p) => <li key={p.id}><PostCard p={p} /></li>)}</ul>
         )}

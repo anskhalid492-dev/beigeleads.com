@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { CardMeta, PostCard } from "@/components/blog/cards";
+import { CategoryBar } from "@/components/blog/category-bar";
 import { Button } from "@/components/ui/button";
 import { NewsletterCta } from "@/components/blog/newsletter";
 import { newsletterOn } from "@/lib/newsletter";
@@ -53,10 +54,7 @@ export default async function BlogIndex(props: PageProps<"/blog">) {
           </form>
         </header>
 
-        <nav aria-label="Categories" className="mt-6 flex flex-wrap gap-2 py-2">
-          <Link href="/blog" aria-current={!q ? "page" : undefined} className="rounded-full border border-forest-700 bg-forest-100 px-4 py-1.5 text-sm font-semibold text-forest-900">All articles</Link>
-          {data?.cats.map((c) => <Link key={c.id} href={`/blog/category/${c.slug}`} className="rounded-full border border-sand-300 px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-sand-100">{c.name} <span className="text-forest-500">{c.posts}</span></Link>)}
-        </nav>
+        <CategoryBar cats={data?.cats ?? []} allActive={!q} />
 
         {!data ? (
           <p className="mt-16 text-center">The blog is not available right now. Please check back soon.</p>
