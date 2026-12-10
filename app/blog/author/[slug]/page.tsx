@@ -133,12 +133,6 @@ export default async function AuthorPage(props: PageProps<"/blog/author/[slug]">
             </nav>
           )}
         </section>
-
-        <section className="mt-16 rounded-[2rem] bg-forest-900 p-8 text-center sm:p-12" aria-labelledby="acta">
-          <h2 id="acta" className="display text-4xl !text-sand-50 sm:text-5xl">Pay once. Own the list.</h2>
-          <p className="mx-auto mt-3 max-w-xl text-sand-200">Browse ready-made business contact lists, or ask for a free masked sample first.</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3"><Button asChild><Link href="/lists">Browse lists</Link></Button><Button asChild variant="secondary"><Link href="/sample">Request a sample</Link></Button></div>
-        </section>
       </div>
     </>
   );
