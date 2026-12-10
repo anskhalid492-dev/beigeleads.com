@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Briefcase, Building2, FileText, MapPin } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { AuthorAvatar } from "@/components/blog/avatar";
@@ -57,7 +58,11 @@ export default async function AuthorPage(props: PageProps<"/blog/author/[slug]">
   const qs = (n: number) => { const u = new URLSearchParams(); if (cat) u.set("category", cat.slug); if (n > 1) u.set("page", String(n)); const s = u.toString(); return s ? `?${s}` : `/blog/author/${a.slug}`; };
   const paragraphs = a.fullBio.split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
   const sameAs = Object.values(a.links);
-  const meta = [a.title, a.company, a.location].filter(Boolean);
+  const facts = [
+    { Icon: Briefcase, label: "Job title", v: a.title },
+    { Icon: Building2, label: "Company", v: a.company },
+    { Icon: MapPin, label: "Location", v: a.location },
+  ].filter((f) => f.v);
   return (
     <>
       <JsonLd data={{
@@ -70,14 +75,27 @@ export default async function AuthorPage(props: PageProps<"/blog/author/[slug]">
       }} />
       <Breadcrumbs wide items={[{ name: "Blog", href: "/blog" }, { name: a.name, href: `/blog/author/${a.slug}` }]} />
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <header className="grid gap-8 rounded-[2rem] bg-sand-100 p-6 sm:p-10 md:grid-cols-[14rem_minmax(0,1fr)] md:items-center">
-          <div className="mx-auto md:mx-0"><AuthorAvatar photo={a.photo} name={a.name} size={224} className="!rounded-3xl border border-sand-200 shadow-sm max-md:!size-44" /></div>
-          <div className="min-w-0">
-            <h1 className="display text-5xl text-forest-900 sm:text-7xl">{a.name}</h1>
-            {meta.length > 0 && <p className="mt-2 text-lg font-semibold text-forest-700">{meta.join(" · ")}</p>}
-            {a.shortBio && <p className="mt-4 max-w-2xl text-lg">{a.shortBio}</p>}
-            <AuthorLinksList links={a.links} className="mt-5" />
-            <p className="mt-5 text-sm font-semibold text-forest-900">{total} published article{total === 1 ? "" : "s"}</p>
+        <header className="overflow-hidden rounded-[2rem] border border-sand-200 bg-sand-100">
+          <div className="grid gap-8 p-6 sm:p-10 md:grid-cols-[14rem_minmax(0,1fr)] md:items-center">
+            <div className="mx-auto md:mx-0"><AuthorAvatar photo={a.photo} name={a.name} size={224} className="!rounded-3xl border border-sand-200 shadow-sm max-md:!size-44" /></div>
+            <div className="min-w-0 text-center md:text-left">
+              <h1 className="display text-5xl text-forest-900 sm:text-7xl">{a.name}</h1>
+              {facts.length > 0 && (
+                <ul className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start" aria-label="About the author">
+                  {facts.map(({ Icon, label, v }) => (
+                    <li key={label} className="inline-flex items-center gap-2 rounded-full border border-sand-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-forest-900">
+                      <Icon className="size-4 shrink-0 text-forest-500" aria-hidden />
+                      <span className="sr-only">{label}: </span>{v}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {a.shortBio && <p className="mx-auto mt-5 max-w-2xl text-lg md:mx-0">{a.shortBio}</p>}
+              <AuthorLinksList links={a.links} className="mt-5 justify-center md:justify-start" />
+            </div>
+          </div>
+          <div className="flex items-center justify-center gap-2 border-t border-sand-200 bg-white/60 px-6 py-3 text-sm font-semibold text-forest-900 md:justify-start md:px-10">
+            <FileText className="size-4 text-forest-500" aria-hidden />{total} published article{total === 1 ? "" : "s"}
           </div>
         </header>
 
