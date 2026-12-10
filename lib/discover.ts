@@ -12,7 +12,7 @@ export type Discovery = {
   total: number; // number of matching lists (a search result, not the size of the catalog)
 };
 
-const STOP = new Set(["i", "need", "want", "get", "find", "me", "a", "an", "the", "of", "in", "near", "from", "within", "for", "all", "with", "and", "my", "list", "lists", "database", "databases", "contacts", "contact", "leads", "lead", "verified", "businesses", "business", "buy", "emails", "email"]);
+const STOP = new Set(["i", "need", "want", "get", "find", "me", "a", "an", "the", "of", "in", "near", "from", "within", "for", "all", "with", "and", "my", "list", "lists", "database", "databases", "contacts", "contact", "leads", "lead", "verified", "businesses", "business", "buy", "emails", "email", "one", "all-in-one", "everything", "every", "complete", "entire", "whole", "full", "types", "type", "kinds", "kind", "any", "total", "together", "combined", "package", "bundle", "data", "bases", "base"]);
 const ALIAS: Record<string, string> = { usa: "united states", us: "united states", america: "united states", uk: "united kingdom", uae: "united arab emirates", mobile: "phone", cell: "phone", telephone: "phone", people: "consumer", consumers: "consumer" };
 const stem = (w: string) => (w.length > 3 ? w.replace(/ies$/, "y").replace(/(es|s)$/, "") : w);
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();

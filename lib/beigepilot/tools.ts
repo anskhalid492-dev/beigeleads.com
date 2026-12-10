@@ -133,13 +133,23 @@ export async function runTool(ctx: ToolCtx, name: string, args: Record<string, u
         const lim = Math.min(8, Math.max(1, Number(args.limit) || 6));
         const names = { cat: (s: string) => getCategory(s)?.name ?? s, country: (s: string) => getCountry(s)?.name ?? s };
         const min = Math.max(0, Math.floor(Number(args.minRecords) || 0));
-        const d = discover(getProducts(), q, names, lim);
+        let d = discover(getProducts(), q, names, lim);
+        // "All in one" / "everything for Germany": show every channel for the place (business email, consumer, phone, WhatsApp...), not just one.
+        const broad = /\b(all[\s-]*in[\s-]*one|everything|all\s+types|every\s+type|all\s+kinds|complete|entire|whole|combined)\b/i.test(q);
+        if (broad) {
+          const seen = new Set(d.exact.map((x) => x.slug));
+          for (const ch of ["business email", "consumer", "phone", "whatsapp"]) {
+            const more = discover(getProducts(), `${q} ${ch}`, names, 4);
+            for (const x of more.exact) if (!seen.has(x.slug)) { seen.add(x.slug); d.exact.push(x); }
+          }
+          d = { ...d, exact: d.exact.slice(0, 8) };
+        }
         const pick = (l: { slug: string }) => getProduct(l.slug);
         // Quantity: the list must really offer a package (or total) of at least the requested size.
         const big = (p: Product) => !min || offeredPackages(p).some((k) => k.records >= min) || (p.recordCount ?? 0) >= min;
         const show = (p: Product) => ctx.sa.unavailable || forSale(p);
         const exact = d.exact.map(pick).filter((p): p is Product => !!p).filter(show);
-        const matches = exact.filter(big).slice(0, ctx.sa.maxRecs);
+        const matches = exact.filter(big).slice(0, broad ? Math.max(ctx.sa.maxRecs, 8) : ctx.sa.maxRecs);
         const closest = ctx.sa.alternatives ? [...exact.filter((p) => !big(p)), ...d.close.map(pick).filter((p): p is Product => !!p).filter(show)].slice(0, 4) : [];
         return { matches: matches.map(summary), closest: closest.map(summary), requestedMinimumContacts: min || undefined, note: matches.length ? (exact.length > matches.length ? "Some lists were left out because their biggest package is smaller than the requested quantity." : undefined) : "No exact match. Say so plainly (including when the quantity is too large); offer the closest lists if any, or the custom list builder (/custom-list) or contact page (/contact)." };
       }

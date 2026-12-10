@@ -27,3 +27,9 @@ describe("discover", () => {
   });
   it("suggests names and categories", () => { expect(suggest(P, "plum", names)).toContain("Plumbers Email List in Texas, USA"); });
 });
+
+import { queryTokens as _qt } from "@/lib/discover";
+import { it as _it, expect as _ex } from "vitest";
+_it("all-in-one wording does not block a country match", () => {
+  _ex(_qt("i need all in one germany business list")).toEqual(["germany"]);
+});
