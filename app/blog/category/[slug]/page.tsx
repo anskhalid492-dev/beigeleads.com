@@ -43,13 +43,19 @@ export default async function BlogCategory(props: PageProps<"/blog/category/[slu
     <>
       <Breadcrumbs wide items={[{ name: "Blog", href: "/blog" }, { name: d.cat.name, href: `/blog/category/${d.cat.slug}` }]} />
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <header className="rounded-[2rem] bg-sand-100 px-6 py-12 text-center sm:px-10 sm:py-16">
-          <p className="inline-flex items-center gap-2 rounded-full bg-forest-100 px-3 py-1 text-sm font-bold text-forest-900">
-            Category
-            <span className="rounded-full bg-white/70 px-1.5 text-xs tabular-nums">{d.l.total} {d.l.total === 1 ? "article" : "articles"}</span>
+        <header className="relative isolate overflow-hidden rounded-[2rem] bg-forest-900 px-6 py-14 text-center sm:px-10 sm:py-20">
+          <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 -z-10 size-80 rounded-full bg-forest-500/40 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-20 -z-10 size-96 rounded-full bg-forest-700/70 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]" />
+          <Link href="/blog" className="inline-flex items-center gap-1.5 rounded-full border border-forest-500 px-3.5 py-1.5 text-sm font-semibold text-sand-100 transition-colors hover:border-sand-200 hover:text-sand-50">
+            <span aria-hidden>&larr;</span> The BeigeLeads Journal
+          </Link>
+          <h1 className="display mx-auto mt-6 max-w-4xl !text-sand-50 text-5xl sm:text-7xl">{d.cat.name}</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-sand-200 sm:text-xl">{d.cat.description || `Articles about ${d.cat.name} from the BeigeLeads Journal.`}</p>
+          <p className="mt-7 inline-flex items-center gap-2 rounded-full bg-forest-700 px-4 py-1.5 text-sm font-bold text-sand-50">
+            <span className="size-2 rounded-full bg-forest-100" aria-hidden />
+            {d.l.total} {d.l.total === 1 ? "article" : "articles"}
           </p>
-          <h1 className="display mx-auto mt-5 max-w-4xl text-5xl text-forest-900 sm:text-7xl">{d.cat.name}</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg sm:text-xl">{d.cat.description || `Articles on ${d.cat.name.toLowerCase()} from the BeigeLeads Journal.`}</p>
         </header>
         <CategoryBar cats={d.cats} activeId={d.cat.id} />
         {d.l.cards.length === 0 ? (
