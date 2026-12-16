@@ -69,6 +69,8 @@ export function CartView() {
           if (j.pricing.dropped.length > 0) cartActions.replaceAll(j.pricing.lines.map((l) => ({ slug: l.slug, pkg: l.packageName })));
           if (j.pricing.droppedBundles.length > 0) cartActions.replaceBundles(j.pricing.bundles.map((b) => b.slug));
         }
+        // A list that was renamed (new SEO slug) is still stored under its OLD slug in this browser: the server finds it, but "Remove" used the new slug and never matched, so the item could not be removed. Store the current slug.
+        else if (j.pricing.lines.length === cart.length && cart.some((c) => !j.pricing.lines.some((l) => l.slug === c.slug))) cartActions.replaceAll(j.pricing.lines.map((l) => ({ slug: l.slug, pkg: l.packageName })));
       })
       .catch((e: Error) => {
         if (e.name === "AbortError") return;
