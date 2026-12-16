@@ -69,10 +69,18 @@ async function openai(key: string, cfg: CallCfg, system: string, msgs: Msg[], to
   }
   // Reasoning models (o-series, gpt-5) spend max_completion_tokens on hidden thinking too: keep thinking short and the budget roomy, or the visible answer comes back empty.
   const reasoning = /^(o\d|gpt-5)/.test(cfg.model) && !/chat/.test(cfg.model);
-  const b = await send("https://api.openai.com/v1/chat/completions", {
+  // gpt-5.1 and newer refuse function tools together with a thinking level other than "none" on /v1/chat/completions, so tool calls use "none" there. If a model still complains about reasoning_effort, retry once with "none".
+  const noThinkWithTools = tools.length > 0 && /^gpt-5\.\d/.test(cfg.model);
+  const call = (effort: string) => send("https://api.openai.com/v1/chat/completions", {
     method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: cfg.model, messages, max_completion_tokens: reasoning ? Math.max(cfg.maxTokens, 4000) : cfg.maxTokens, ...(reasoning ? { reasoning_effort: "low" } : { temperature: cfg.temperature }), ...(tools.length ? { tools: tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.parameters } })), tool_choice: "auto" } : {}) }),
+    body: JSON.stringify({ model: cfg.model, messages, max_completion_tokens: reasoning ? Math.max(cfg.maxTokens, 4000) : cfg.maxTokens, ...(reasoning ? { reasoning_effort: effort } : { temperature: cfg.temperature }), ...(tools.length ? { tools: tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.parameters } })), tool_choice: "auto" } : {}) }),
   }, cfg.timeoutMs);
+  let b: Json;
+  try { b = await call(noThinkWithTools ? "none" : "low"); }
+  catch (e) {
+    if (reasoning && e instanceof Error && /reasoning_effort/i.test(e.message) && !noThinkWithTools) b = await call("none");
+    else throw e;
+  }
   const choice = ((b.choices as Json[])?.[0] ?? {}) as Json;
   const msg = (choice.message ?? {}) as Json;
   const u = (b.usage ?? {}) as Json;
