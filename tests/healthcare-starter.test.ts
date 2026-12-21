@@ -7,7 +7,7 @@ import { STARTERS } from "@/lib/blog/starters";
 
 const S = HEALTHCARE_STARTERS[0];
 const BANNED = /\b(delve|tapestry|pivotal|robust|leverage|unlock|unleash|revolutioni[sz]e|game-changing|seamless|cutting-edge|transformative)\b/i;
-const OK = new Set(["/lists/healthcare-lists", "/lists/doctors-and-specialists", "/lists/clinics-and-hospitals", "/lists/dentists", "/sample", "/legal/lawful-use", "/legal/refund-replacement", "/compare/beigeleads-vs-zoominfo", "/compare/beigeleads-vs-apollo", "/compare/beigeleads-vs-lusha"]);
+const OK = new Set(["/lists/healthcare-lists", "/lists/doctors-and-specialists", "/lists/clinics-and-hospitals", "/lists/dentists", "/sample", "/legal/lawful-use", "/legal/refund-replacement", "/compare/beigeleads-vs-zoominfo", "/compare/beigeleads-vs-apollo"]);
 
 describe("healthcare database providers article", () => {
   const doc = cleanDoc(mdToDoc(S.markdown));

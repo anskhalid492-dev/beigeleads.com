@@ -5,7 +5,7 @@ import type { StarterArticle } from "./starters";
  * Research read on 21 Dec 2026 (pages opened, not only snippets where noted): Saleshandy and Ampliz comparison articles, Definitive
  * Healthcare FAQ + contact-database page, IQVIA OneKey landing pages, Komodo Health methodology pages, Apollo healthcare pages,
  * Saleshandy pricing documents, Datarade listing for MedicoReach, DataCaptive list pages, HHS HIPAA pages (search-result text).
- * Provider figures are PROVIDER-REPORTED and labelled so. Prices for Apollo, ZoomInfo and Lusha come from lib/compare/* (read 5 Dec 2026).
+ * Provider figures are PROVIDER-REPORTED and labelled so. Prices for Apollo and ZoomInfo come from lib/compare/* (read 5 Dec 2026).
  * Owner facts used: ten BeigeLeads healthcare products with record counts and starting prices (owner brief, 21 Dec 2026).
  * RE-CHECK before publishing: every BeigeLeads count/price against the live product pages, every provider price, the external links.
  * Headline uses "[Compared]" not "[Tested & Compared]": the article is desk research, not hands-on testing.
@@ -25,7 +25,7 @@ export const HEALTHCARE_STARTERS: StarterArticle[] = [
     brandImage: "/blog-images/best-healthcare-database-providers.webp",
     markdown: `The best healthcare database provider depends on what you need to do with the data. Buy a healthcare contact database or list if you want to email doctors, clinic owners or hospital buyers. Pay for a commercial intelligence platform if you need hospital financials and physician affiliations. Use a claims and real-world data platform only for patient-journey analysis, because it does not give you people to contact.
 
-*BeigeLeads sells healthcare contact lists, so it appears at the end as one option. The ten providers below are ranked by use case, not by whether they sell what we sell. Prices and figures were checked in December 2026.*
+*BeigeLeads publishes this comparison and sells healthcare contact lists, so we list ourselves first and say so. We describe the other nine providers on their own terms and state where each fits better than we do. Prices and figures were checked in December 2026.*
 
 Healthcare buyers have a narrower problem than general B2B sales teams. You are not looking for "managers at companies". You are looking for cardiologists in Ohio, a hospital CFO, the procurement lead at a health system, or the owner of an orthodontic practice. A general B2B database can find some of these people through an industry filter. It usually cannot filter by medical specialty or practice type with the depth a healthcare vendor can.
 
@@ -35,13 +35,13 @@ The market also mixes very different products under one phrase. Some providers s
 
 | Provider | Best for | Data type | Healthcare coverage (provider-reported) | Pricing model |
 |---|---|---|---|---|
+| BeigeLeads | Fixed-price specialty lists you keep | Healthcare professional and business contact lists | US lists by specialty and role, such as doctors, cardiologists, dentists and hospital CFOs | One-time purchase, from $39 per list |
 | Saleshandy | Teams that also send the cold emails | General B2B database plus outreach | 852M+ B2B contacts; its own guide cites 1.4M+ healthcare | Subscription with credits, from $34 a month billed annually |
 | Ampliz | Healthcare-only contact search | Healthcare contact database | 6.8M+ NPI-verified providers, 11M+ executives, 9K+ hospitals | Credits; prices not published |
 | Definitive Healthcare | Hospital and physician market intelligence | Commercial intelligence with contact data | 9K+ hospital and IDN profiles, 3M+ clinicians | Custom quote |
 | IQVIA OneKey | Reference data on professionals and organizations | HCP and HCO reference data | 10.9M healthcare professionals on its landing page | Contact for pricing |
 | ZoomInfo | Enterprise teams selling across industries | B2B intelligence and contacts | Healthcare is one industry filter | Packages from $3K a year |
 | Apollo.io | Small teams that want data and sequencing | General B2B database | Specialty, facility type and region filters | Per-seat plans from $49 a month billed annually |
-| Lusha | Individual lookups and CRM enrichment | General B2B contacts | No healthcare-specific dataset documented | Credits; paid plans from $37.45 a month billed annually |
 | MedicoReach | Buying healthcare email lists by role | Healthcare contact lists | 14M+ records claimed | Quote-based |
 | DataCaptive | Specialty and custom healthcare lists | Healthcare and industry lists | Lists by specialty and facility type | Contact for pricing |
 | Komodo Health | Claims and patient-journey analysis | Real-world patient data | 330M+ de-identified patients | Contact for pricing |
@@ -69,7 +69,27 @@ Two limits apply. Size claims are not comparable, because "contacts", "records",
 
 ## 10 Best Healthcare Database Providers in 2027
 
-### 1. Saleshandy: Best for Teams That Prospect and Send Email in One Tool
+### 1. BeigeLeads: Best for Fixed-Price Healthcare Contact Lists You Keep
+
+**Overview.** BeigeLeads is a B2B data provider that sells ready-made contact databases as one-time purchases. Its healthcare lists cover professional and business contacts, organized by specialty and role. It does not hold patient, clinical or claims data.
+
+**What it offers.** Product-specific databases such as USA Doctors (200,000 records), USA Cardiologists (28,382), USA Oncologists (33,000), USA Orthodontics (10,090), USA Dentists and Optometrists (10,000 each), USA Pharmaceutical Companies (49,000), USA Hospital Procurement (11,279), Family Medicine (22,283) and USA Hospital CFOs (4,769). Browse them in the [healthcare lists](/lists/healthcare-lists), the [doctors and specialists lists](/lists/doctors-and-specialists) and the [clinics and hospitals lists](/lists/clinics-and-hospitals).
+
+**Contact fields and geography.** Professional and business contact fields, which vary by product, so read the masked sample on each list page. The examples above are US lists.
+
+**Verification and freshness.** BeigeLeads states that it refreshes its databases every 90 days and replaces bounced emails when a list's bounce rate is above 5%, under its [refund and replacement policy](/legal/refund-replacement). We publish no measured accuracy or bounce rate for these lists, so test a sample.
+
+**Pricing.** One-time purchase, no subscription, from $39 for a dentist or optometrist list to $199 for the doctors or family medicine lists. Packages vary by list; check each product page. You can request a [free masked sample](/sample) first.
+
+**Pros.** A price you can see before you talk to anyone. You own the file, with no renewal. Narrow specialty and hospital-role lists.
+
+**Cons.** No live search, CRM sync or built-in sequencing: you receive a file and send from your own tools. No patient, clinical or claims data. Lists are fixed segments, so ongoing, changing searches suit a subscription better.
+
+**Best suited for.** Medical suppliers, healthcare software vendors and agencies running a defined campaign to one specialty or hospital role.
+
+**Verdict.** Our pick if you know your audience and want a finished file at a known price. If you need ongoing lookups or analytics, one of the platforms below fits better.
+
+### 2. Saleshandy: Best for Teams That Prospect and Send Email in One Tool
 
 **Overview.** Saleshandy is a cold email platform with a built-in B2B database called Lead Finder. Healthcare is a segment of that database, not its own product.
 
@@ -87,7 +107,7 @@ Two limits apply. Size claims are not comparable, because "contacts", "records",
 
 **Verdict.** A practical choice if you already need cold email software. Check a sample of your target specialty before relying on it for niche audiences.
 
-### 2. Ampliz: Best for Healthcare-Only Contact Search
+### 3. Ampliz: Best for Healthcare-Only Contact Search
 
 **Overview.** Ampliz positions itself as a healthcare data and intelligence provider. It also publishes comparison guides in which it lists itself, so read its rankings with that in mind.
 
@@ -105,7 +125,7 @@ Two limits apply. Size claims are not comparable, because "contacts", "records",
 
 **Verdict.** The closest match to a healthcare-native search tool on this list. Ask for a sample in your specialty before committing.
 
-### 3. Definitive Healthcare: Best for Hospital and Physician Market Intelligence
+### 4. Definitive Healthcare: Best for Hospital and Physician Market Intelligence
 
 **Overview.** Definitive Healthcare is a commercial intelligence platform for the US healthcare market. Contact data is part of it, not the whole of it.
 
@@ -123,7 +143,7 @@ Two limits apply. Size claims are not comparable, because "contacts", "records",
 
 **Verdict.** Excellent for understanding a hospital system. Often more than you need for a straight email campaign.
 
-### 4. IQVIA OneKey: Best for Reference Data on Professionals and Organizations
+### 5. IQVIA OneKey: Best for Reference Data on Professionals and Organizations
 
 **Overview.** OneKey is IQVIA's reference database of healthcare professionals, organizations and their affiliations. IQVIA also supplies prescribing and market data to life sciences companies.
 
@@ -139,7 +159,7 @@ Two limits apply. Size claims are not comparable, because "contacts", "records",
 
 **Verdict.** Strong for reference-grade data. Confirm which OneKey product, and which count, your quote covers.
 
-### 5. ZoomInfo: Best for Enterprise Teams Selling Across Industries
+### 6. ZoomInfo: Best for Enterprise Teams Selling Across Industries
 
 **Overview.** ZoomInfo is an enterprise go-to-market platform covering many industries, with healthcare organizations and executives as one segment.
 
@@ -155,7 +175,7 @@ Two limits apply. Size claims are not comparable, because "contacts", "records",
 
 **Verdict.** Choose it for breadth, not healthcare depth. See our [BeigeLeads vs ZoomInfo comparison](/compare/beigeleads-vs-zoominfo) for the pricing model side by side.
 
-### 6. Apollo.io: Best for Small Teams That Want Data and Sequencing
+### 7. Apollo.io: Best for Small Teams That Want Data and Sequencing
 
 **Overview.** Apollo combines a B2B contact database with email sequences and a dialer.
 
@@ -170,24 +190,6 @@ Two limits apply. Size claims are not comparable, because "contacts", "records",
 **Best suited for.** Small outbound teams testing healthcare as one market.
 
 **Verdict.** Low entry cost and easy to trial. Test your exact specialty before you build a campaign around it. Our [BeigeLeads vs Apollo page](/compare/beigeleads-vs-apollo) covers the model differences.
-
-### 7. Lusha: Best for Individual Lookups and CRM Enrichment
-
-**Overview.** Lusha is a credit-based contact platform used through a web workspace, a Chrome extension and an API.
-
-**What it offers.** A verified email reveal costs 1 credit and a phone reveal costs 5. There is a permanent Free plan with 40 credits a month.
-
-**Healthcare coverage.** We found no healthcare-specific dataset or specialty filters documented on its pricing and product pages. Treat it as a general B2B tool.
-
-**Pricing.** Starter is $49.90 a month, or $37.45 a month billed annually, for 400 credits a month. Pro is $69.90 a month for 600 credits. Premium is $399.90 a month for 3,400 credits. Paid plans renew automatically.
-
-**Pros.** Quick one-off lookups. Public prices.
-
-**Cons.** Cost follows the number of reveals. No documented specialty targeting for healthcare.
-
-**Best suited for.** Reps who look up a few named contacts, such as a hospital procurement lead, rather than buying volume.
-
-**Verdict.** Good for single contacts, a poor fit for building a specialty list. See [BeigeLeads vs Lusha](/compare/beigeleads-vs-lusha).
 
 ### 8. MedicoReach: Best for Buying Healthcare Email Lists by Role
 
@@ -250,7 +252,7 @@ The ten providers fall into five product types. Mixing them up is the most commo
 | Hospital and organization database | Facilities, leadership, size | Definitive Healthcare | Account targeting, healthcare IT sales |
 | Commercial intelligence platform | Market, referral and facility analytics | Definitive Healthcare | Territory planning, market analysis |
 | Claims and real-world data platform | De-identified patient events | Komodo Health | Pharma research, market sizing |
-| General B2B database with healthcare filters | Cross-industry contacts | Saleshandy, ZoomInfo, Apollo, Lusha | Mixed-industry outbound |
+| General B2B database with healthcare filters | Cross-industry contacts | Saleshandy, ZoomInfo, Apollo | Mixed-industry outbound |
 
 For **B2B sales prospecting** and **medical supplier outreach**, you need a contact database or a good general database with specialty filters. For **healthcare technology sales**, hospital and organization data matters as much as contacts, so an intelligence platform may earn its cost. For **pharmaceutical commercial research** and **market analysis**, intelligence and claims platforms answer questions that a contact file cannot.
 
@@ -294,9 +296,9 @@ Five pricing models appear in this market, and the same dollar figure means diff
 
 | Provider | Model | Published price (checked Dec 2026) |
 |---|---|---|
+| BeigeLeads | One-time list purchase | From $39 per list; $199 for doctors and family medicine |
 | Saleshandy | Subscription with credits | From $34 a month billed annually |
 | Apollo.io | Per-seat subscription with credits | $49, $79 and $119 per user per month billed annually; Free plan available |
-| Lusha | Credits, monthly or annual | $49.90 a month, or $37.45 billed annually, for Starter; Free plan available |
 | ZoomInfo | Annual package with credits | From $3K a year |
 | Ampliz | Credits | Contact for pricing |
 | Definitive Healthcare | Enterprise subscription | Contact for pricing |
@@ -359,13 +361,13 @@ Ready to compare a real file? [Explore BeigeLeads' healthcare lists](/lists/heal
 
 ## Final Verdict: Which Healthcare Database Provider Should You Choose?
 
+- **Fixed-price healthcare contact lists you keep:** BeigeLeads, with doctor, specialist, dentist and hospital-role lists from $39.
 - **General B2B prospecting with outreach tools:** Saleshandy or Apollo.io, for the price and the bundled sequencing.
-- **Healthcare-specific professional contact lists:** Ampliz, MedicoReach or DataCaptive for quote-based healthcare data, or a one-time list from BeigeLeads if you want a fixed price and a file you keep.
+- **Quote-based healthcare contact lists:** Ampliz, MedicoReach or DataCaptive, if you want to negotiate volume.
 - **Hospital procurement targeting:** Definitive Healthcare if you need account intelligence, a hospital-role list if you only need contacts.
 - **Healthcare market intelligence:** Definitive Healthcare or IQVIA OneKey.
 - **Claims and real-world data analysis:** Komodo Health.
 - **Enterprise, multi-industry teams:** ZoomInfo.
-- **Single contact lookups:** Lusha.
 
 If you are a small team with a defined audience, such as dentists in a few states or hospital CFOs, a one-time contact database is worth a look. BeigeLeads offers targeted healthcare professional and business contact databases with one-time purchasing, a masked sample on each list, and no subscription. It does not offer patient, clinical or claims data. Read the [healthcare lists](/lists/healthcare-lists), the [doctors and specialists lists](/lists/doctors-and-specialists), the [clinics and hospitals lists](/lists/clinics-and-hospitals) or the [dentist lists](/lists/dentists) and judge the sample against your own criteria.
 
@@ -379,7 +381,7 @@ A healthcare database is a structured set of records about healthcare profession
 
 ### Which healthcare database provider is best in 2027?
 
-There is no single best provider. Ampliz, MedicoReach and DataCaptive are built around healthcare contacts. Definitive Healthcare and IQVIA suit intelligence and reference needs. Saleshandy, Apollo and ZoomInfo suit mixed-industry teams.
+There is no single best provider. For a fixed-price list you keep, BeigeLeads is our pick. Ampliz, MedicoReach and DataCaptive are also built around healthcare contacts. Definitive Healthcare and IQVIA suit intelligence and reference needs. Saleshandy, Apollo and ZoomInfo suit mixed-industry teams.
 
 ### Where can I buy a healthcare professionals email list?
 
