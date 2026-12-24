@@ -1,3 +1,4 @@
+import { withV2 } from "./v2/apply";
 // Starter glossary: original entries written for BeigeLeads. They are NEVER published automatically:
 // the admin downloads or loads them as drafts, reviews them, and publishes explicitly.
 // Rules followed: no statistics, no prices, no counts, no legal advice, no claims about BeigeLeads beyond its published policies.
@@ -409,8 +410,8 @@ const NEW_TERMS: Record<string, string> = {
 };
 const DROP = new Set([...Object.keys(REPLACED), ...Object.keys(NEW_TERMS)]);
 const fixRel = (r: string[]) => Array.from(new Set(r.map((t) => REPLACED[t] ?? t)));
-export const STARTERS: Entry[] = RAW.filter(([term]) => !DROP.has(term)).map(([term, category, short, content, why, example, related, guides, products]) => ({
+export const STARTERS: Entry[] = withV2(RAW.filter(([term]) => !DROP.has(term)).map(([term, category, short, content, why, example, related, guides, products]) => ({
   slug: slugify(term), term, category, shortDefinition: short, content: MORE[term] ? `${content}\n\n${MORE[term]}` : content, whyItMatters: why, example,
   relatedTerms: fixRel(related), relatedGuides: (guides ?? []).map((g) => GUIDES[g] ?? g), relatedProducts: products ?? [],
   seoTitle: "", metaDescription: "", keywords: "", status: "draft" as const,
-}));
+})));
