@@ -22,14 +22,14 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
         <Panel title="Starter entries (ready to review)">
           <div className="space-y-4 p-5 text-sm">
             <p>{STARTERS.length} original entries across 12 topics: B2B databases, B2C data, lead generation, email marketing, cold emailing, email verification, data enrichment, sales prospecting, CRM, data segmentation, marketing automation, and privacy and compliance. Each has a definition, explanation, “why it matters” and an example. They are always added as <strong>drafts</strong>. You review and publish them yourself.</p>
-            <form action={loadStartersAction}><Button type="submit">Add the {STARTERS.length} entries as drafts</Button></form>
+            <form action={loadStartersAction} className="space-y-3"><label className="flex items-start gap-2 text-xs"><input type="checkbox" name="updatePublished" className="mt-0.5" /><span>Also update entries that are already published (keeps them published, replaces their text and SEO fields).</span></label><Button type="submit">Add the {STARTERS.length} entries as drafts</Button></form>
             <div className="flex flex-wrap items-center gap-2"><span className="font-semibold text-forest-900">Or download the file:</span><a className={dl} href="/admin/glossary/download?file=starter&format=csv" download>CSV</a><a className={dl} href="/admin/glossary/download?file=starter&format=xlsx" download>XLSX</a><a className={dl} href="/admin/glossary/download?file=starter&format=json" download>JSON</a></div>
           </div>
         </Panel>
         <Panel title="A to Z expansion (50 terms)">
           <div className="space-y-4 p-5 text-sm">
             <p>{NEW_GLOSSARY.length} terms covering every letter A to Z. New terms are added as drafts. Existing drafts with the same web address are updated; published entries are never changed. Safe to press again.</p>
-            <form action={loadExpansionAction}><Button type="submit">Add or update the {NEW_GLOSSARY.length} terms as drafts</Button></form>
+            <form action={loadExpansionAction} className="space-y-3"><label className="flex items-start gap-2 text-xs"><input type="checkbox" name="updatePublished" className="mt-0.5" /><span>Also update entries that are already published (keeps them published, replaces their text and SEO fields).</span></label><Button type="submit">Add or update the {NEW_GLOSSARY.length} terms as drafts</Button></form>
           </div>
         </Panel>
         <Panel title="Import template">

@@ -95,29 +95,31 @@ export async function importBatchAction(rowsIn: unknown, optsIn: unknown): Promi
 }
 
 /** One-click: the built-in starter entries, added as DRAFTS. Existing entries are skipped. Nothing is published. */
-export async function loadStartersAction(): Promise<void> {
+export async function loadStartersAction(fd?: FormData): Promise<void> {
   const a = await admin(); if (!a) return;
+  const upd = fd?.get("updatePublished") === "on";
   const ctx = await importContextAction();
-  const opts: Opts = { mode: "skip", allowUpdatePublished: false, forceDraft: true };
+  const opts: Opts = { mode: upd ? "update" : "skip", allowUpdatePublished: upd, forceDraft: true };
   const raws = STARTERS.map((s, i) => ({ row: i + 1, raw: { term: s.term, slug: s.slug, category: s.category, shortDefinition: s.shortDefinition, content: s.content, whyItMatters: s.whyItMatters, example: s.example, relatedTerms: s.relatedTerms.join("; "), relatedGuides: s.relatedGuides.join("; "), relatedProducts: s.relatedProducts.join("; ") } as Raw }));
   try {
     const plans = planImport(raws, ctx.existing, ctx.known, opts);
     const r = await applyBatch(db(), plans, opts, a.email);
     revalidate();
-    go("/admin/glossary/import", `Starter entries: ${r.created} added as drafts, ${r.skipped} already existed${r.failed ? `, ${r.failed} failed` : ""}. Nothing is published yet.`, r.failed ? "err" : "ok");
+    go("/admin/glossary/import", `Starter entries: ${r.created} added as drafts, ${r.updated} updated, ${r.skipped} skipped${r.failed ? `, ${r.failed} failed` : ""}. Nothing is published yet.`, r.failed ? "err" : "ok");
   } catch (e) { if (e && typeof e === "object" && "digest" in e) throw e; go("/admin/glossary/import", "Could not save. Migration 0032 may not be applied yet.", "err"); }
 }
 
 /** The 50-term expansion (Nov 2026). Missing terms are created as DRAFTS; existing DRAFT rows with the same slug are updated; published entries are never touched (reported as skipped). Safe to run again. */
-export async function loadExpansionAction(): Promise<void> {
+export async function loadExpansionAction(fd?: FormData): Promise<void> {
   const a = await admin(); if (!a) return;
+  const upd = fd?.get("updatePublished") === "on";
   const ctx = await importContextAction();
-  const opts: Opts = { mode: "update", allowUpdatePublished: false, forceDraft: true };
+  const opts: Opts = { mode: "update", allowUpdatePublished: upd, forceDraft: true };
   const raws = NEW_GLOSSARY.map((s, i) => ({ row: i + 1, raw: { term: s.term, slug: s.slug, category: s.category, shortDefinition: s.shortDefinition, content: s.content, whyItMatters: s.whyItMatters, example: s.example, relatedTerms: s.relatedTerms.join("; "), relatedGuides: s.relatedGuides.join("; "), relatedProducts: s.relatedProducts.join("; "), seoTitle: s.seoTitle, metaDescription: s.metaDescription, keywords: s.keywords } as Raw }));
   try {
     const plans = planImport(raws, ctx.existing, ctx.known, opts);
     const r = await applyBatch(db(), plans, opts, a.email);
     revalidate();
-    go("/admin/glossary/import", `50-term expansion: ${r.created} added as drafts, ${r.updated} drafts updated, ${r.skipped} skipped (already published or unchanged)${r.failed ? `, ${r.failed} failed` : ""}. Review, then publish from the glossary list.`, r.failed ? "err" : "ok");
+    go("/admin/glossary/import", `50-term expansion: ${r.created} added as drafts, ${r.updated} updated, ${r.skipped} skipped (published and protected, or unchanged)${r.failed ? `, ${r.failed} failed` : ""}. Review, then publish from the glossary list.`, r.failed ? "err" : "ok");
   } catch (e) { if (e && typeof e === "object" && "digest" in e) throw e; go("/admin/glossary/import", "Could not save. Migration 0032 may not be applied yet.", "err"); }
 }
