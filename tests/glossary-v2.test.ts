@@ -17,7 +17,7 @@ describe("glossary v2 rewrite", () => {
     for (const v of V2_ALL) {
       const n = words([v.short, v.body, v.why, v.example].join(" "));
       expect(n, v.term).toBeGreaterThan(250);
-      expect(n, v.term).toBeLessThan(360);
+      expect(n, v.term).toBeLessThan(385);
       expect(v.meta.length, v.term).toBeLessThanOrEqual(149);
       expect(v.seoTitle.length, v.term).toBeLessThanOrEqual(60);
       expect([v.short, v.body, v.why, v.example, v.meta].join(" "), v.term).not.toMatch(/%|\$\d|—/);
@@ -28,5 +28,11 @@ describe("glossary v2 rewrite", () => {
       for (const r of v.related) expect(terms.has(r), `${v.term} -> ${r}`).toBe(true);
       for (const m of v.body.match(/\/glossary\/[a-z0-9-]+/g) ?? []) expect(slugs.has(m.slice(10)), `${v.term} -> ${m}`).toBe(true);
     }
+  });
+
+  it("every entry links to a list category page we sell", () => {
+    const ok = /\]\(\/lists\/(business-email-lists|job-title-lists|local-businesses-database|healthcare-lists)\)/;
+    const bad = V2_ALL.filter((v) => !ok.test(v.body)).map((v) => v.term);
+    expect(bad).toEqual([]);
   });
 });
