@@ -31,7 +31,7 @@ export default async function EditImported({ params }: { params: Promise<{ id: s
   const categories = [...names].sort((a, b) => a.localeCompare(b));
   const defaults: string[] = r.categorySlug === "local-businesses-database" ? [...LOCAL_FIELD_NAMES] : [...FIELD_NAMES];
   const custom = fieldsCustomOf(r.sourceJson) && rowFields(r).length > 0;
-  const pseudo = { name: r.name, fields: custom ? rowFields(r) : defaults, recordCount: r.recordCount, lastVerified: r.lastUpdated && r.lastUpdated > PRODUCT_VERIFIED ? r.lastUpdated : PRODUCT_VERIFIED } as unknown as Product;
+  const pseudo = { name: r.name, fields: custom ? rowFields(r) : defaults, recordCount: r.recordCount, lastVerified: r.lastUpdated && r.lastUpdated > PRODUCT_VERIFIED ? r.lastUpdated : PRODUCT_VERIFIED, packages: rowPackages(r).map((k) => ({ name: k.name, records: k.records, priceUsdCents: k.priceUsdCents, highlighted: !!k.highlighted })), categorySlug: r.categorySlug, countrySlug: r.countrySlug, region: r.region ?? undefined, status: r.status === "published" ? "live" : "draft", placeholderData: !!r.placeholder || !r.forSale, fileFormats: r.fileFormats ?? undefined, coverage: r.coverage ?? undefined, slug: r.slug } as unknown as Product;
   const autoFaqs = autoProductFaqs(pseudo, { singular: r.categoryName } as never, { name: r.countryName } as never).map(([q, a]) => ({ q, a }));
   const savedFields = await loadCustomFields(db);
   const savedFaqs = storedFaqs(r.sourceJson);

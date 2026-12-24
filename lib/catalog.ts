@@ -306,7 +306,7 @@ export const getStaticProducts = () => staticProducts;
 /** Packages a buyer may be offered. A package larger than the list's real record count is never offered.
  *  While a list is still placeholder data the count is unknown, so every configured package is shown (the page says so). */
 export const offeredPackages = (p: Product): readonly Package[] =>
-  p.placeholderData || p.recordCount === null ? p.packages : p.packages.filter((k) => k.records <= (p.recordCount ?? 0));
+  p.placeholderData || p.recordCount === null ? (p.packages ?? []) : (p.packages ?? []).filter((k) => k.records <= (p.recordCount ?? 0));
 
 export const formatUsd = (cents: number) =>
   `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
