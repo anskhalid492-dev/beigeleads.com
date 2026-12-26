@@ -1,5 +1,5 @@
 import { solutionProducts } from "@/lib/solution-products";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { FaqAnswer } from "@/components/shared/faq-answer";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";

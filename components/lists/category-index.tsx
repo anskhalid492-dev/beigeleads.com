@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { DbBadge } from "@/components/shared/db-icon";

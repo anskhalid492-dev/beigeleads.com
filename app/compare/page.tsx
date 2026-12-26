@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { compareHref, compareTitle } from "@/lib/compare";
 import { comparisons } from "@/lib/compare-data";

@@ -1,10 +1,10 @@
 // Picks REAL catalog products (live, not placeholder) for a use case. Never invents a list: no match = empty.
-import { getProducts, offeredPackages, getCategory, getCountry, formatUsd, type Product } from "@/lib/catalog";
+import { getListedProducts, offeredPackages, getCategory, getCountry, formatUsd, type Product } from "@/lib/catalog";
 import { isRealProduct } from "@/lib/cart/model";
 
 const hay = (p: Product) => `${p.name} ${p.categorySlug} ${getCategory(p.categorySlug)?.name ?? ""} ${getCountry(p.countrySlug)?.name ?? ""} ${p.region ?? ""}`.toLowerCase();
 
-export function realProducts(): Product[] { return getProducts().filter((p) => isRealProduct(p) && offeredPackages(p).length > 0); }
+export function realProducts(): Product[] { return getListedProducts().filter((p) => isRealProduct(p) && offeredPackages(p).length > 0); }
 
 export function recommend(match: string[], limit = 2): Product[] {
   const all = realProducts();

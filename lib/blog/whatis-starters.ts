@@ -192,7 +192,7 @@ Emails are then checked with [SMTP](/glossary/smtp) tests. Records are refreshed
 
 What this does not mean: it does not mean every email is valid. No list is 100% accurate. People change jobs, companies close, and mail servers behave differently over time. This is called [data decay](/glossary/data-decay). The practical protection is the [replacement policy](/legal/refund-replacement): if the bounce rate on a delivered list is above 5%, BeigeLeads replaces bounced emails until the list is back at 95% verified, or refunds in proportion. You have 30 days to claim.
 
-The product pages show a 95% accuracy figure. That is a BeigeLeads statement tied to this policy. It is not an audit by a third party.
+BeigeLeads does not publish an accuracy percentage, and no third party has audited the data.
 
 ![The verification page explaining the checks](/blog-images/whatis-verification.webp)
 
@@ -311,7 +311,7 @@ Each list page shows its field list. Common fields include business name, catego
 
 ### How accurate is BeigeLeads data?
 
-BeigeLeads says its data is checked with SMTP tests and refreshed every 90 days, and product pages state 95% accuracy as our own figure. No third party has audited this. If bounces pass 5%, the replacement policy applies. No list is 100% accurate, so verify before large sends.
+BeigeLeads says its data is checked with SMTP tests and refreshed every 90 days. It publishes no accuracy percentage, and no third party has audited the data. If bounces pass 5%, the replacement policy applies. No list is 100% accurate, so verify before large sends.
 
 ### Where does BeigeLeads get its data?
 

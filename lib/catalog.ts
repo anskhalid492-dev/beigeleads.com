@@ -1,3 +1,4 @@
+import { listedLists } from "@/lib/seo/recovery/keepers";
 // Catalog access layer. TEMPORARY: reads static placeholder data.
 // When D1 has real data, re-implement these functions with getDb() and keep the signatures,
 // so pages do not change. Tracked in TODO-BEFORE-LAUNCH.md.
@@ -75,7 +76,7 @@ export type Package = {
   highlighted?: boolean;
 };
 
-import { FIELD_NAMES, LOCAL_FIELD_COUNT, LOCAL_FIELD_NAMES, PRODUCT_ACCURACY, PRODUCT_VERIFIED, fieldSummary } from "@/lib/product-fields";
+import { FIELD_NAMES, LOCAL_FIELD_COUNT, LOCAL_FIELD_NAMES, PRODUCT_VERIFIED, fieldSummary } from "@/lib/product-fields";
 export const FIELDS = [
   "Business name",
   "Address",
@@ -292,12 +293,12 @@ const rawProducts = (): readonly Product[] => {
   return rawVal;
 };
 
-// Every product page states the same field catalog, verification date and accuracy (owner decision, 20 Nov 2026).
+// Every product page states the same field catalog and verification date (owner decision, 20 Nov 2026). No accuracy percentage is shown or passed on (owner, 26 Dec 2026).
 let normFrom: readonly Product[] | null = null;
 let normTo: readonly Product[] = [];
 const allProducts = (): readonly Product[] => {
   const raw = rawProducts();
-  if (raw !== normFrom) { normFrom = raw; normTo = raw.map((p) => ({ ...p, fields: p.fieldsCustom && p.fields.length ? p.fields : p.categorySlug === "local-businesses-database" ? LOCAL_FIELD_NAMES : FIELD_NAMES, ...(p.categorySlug === "local-businesses-database" && !(p.fieldsCustom && p.fields.length) ? { fieldCount: LOCAL_FIELD_COUNT } : {}), lastVerified: p.lastVerified && p.lastVerified > PRODUCT_VERIFIED ? p.lastVerified : PRODUCT_VERIFIED, accuracyPct: PRODUCT_ACCURACY })); }
+  if (raw !== normFrom) { normFrom = raw; normTo = raw.map((p) => ({ ...p, fields: p.fieldsCustom && p.fields.length ? p.fields : p.categorySlug === "local-businesses-database" ? LOCAL_FIELD_NAMES : FIELD_NAMES, ...(p.categorySlug === "local-businesses-database" && !(p.fieldsCustom && p.fields.length) ? { fieldCount: LOCAL_FIELD_COUNT } : {}), lastVerified: p.lastVerified && p.lastVerified > PRODUCT_VERIFIED ? p.lastVerified : PRODUCT_VERIFIED, accuracyPct: null })); }
   return normTo;
 };
 /** The products defined in code (used to copy them into the database). */
@@ -323,7 +324,7 @@ export const getRelatedProducts = (p: Product, limit = 3) => {
     Number(x.categorySlug === p.categorySlug) * 8 + Number(x.countrySlug === p.countrySlug) * 4 + Number(!!x.channel && x.channel === p.channel) * 2 + Number(!!p.region && x.region === p.region);
   // Ties are broken by a stable hash of the pair, so links spread over many products instead of always pointing at the same few.
   const h = (x: Product) => { let n = 2166136261; for (const ch of `${p.slug}|${x.slug}`) n = Math.imul(n ^ ch.charCodeAt(0), 16777619); return n >>> 0; };
-  return allProducts().filter((x) => x.slug !== p.slug).map((x) => [score(x), h(x), x] as const).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, limit).map((r) => r[2]);
+  return getListedProducts().filter((x) => x.slug !== p.slug).map((x) => [score(x), h(x), x] as const).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, limit).map((r) => r[2]);
 };
 
 export type ProductFaq = readonly [question: string, answer: string];
@@ -385,6 +386,8 @@ export const getCity = (countrySlug: string, slug: string) =>
 export const inCategory = (p: Pick<Product, "categorySlug" | "extraCategories">, slug: string) => p.categorySlug === slug || !!p.extraCategories?.includes(slug);
 export const getProducts = (categorySlug?: string) =>
   categorySlug ? allProducts().filter((p) => inCategory(p, categorySlug)) : allProducts();
+/** Lists whose page is in the sitemaps. Use this for every grid, hub and Related block (section 208); getProducts() stays the full, buyable catalog. */
+export const getListedProducts = (categorySlug?: string) => listedLists(getProducts(categorySlug));
 export const getProduct = (slug: string) => {
   const all = allProducts();
   return all.find((p) => p.slug === slug) ?? (slugAliases.has(slug) ? all.find((p) => p.slug === slugAliases.get(slug)) : undefined);

@@ -1,11 +1,11 @@
 import { fieldSummary } from "@/lib/product-fields";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, Briefcase, Check, Download, FileSpreadsheet, ListChecks, MapPin, Package, Search, Users, Eye, BadgeDollarSign, type LucideIcon } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLd } from "@/components/shared/json-ld";
 import { DbBadge } from "@/components/shared/db-icon";
 import { SolutionFaq } from "@/components/solutions/sections";
-import { formatUsd, getCategory, offeredPackages, getCountry, getProducts, startingPriceCents, type Product } from "@/lib/catalog";
+import { formatUsd, getCategory, offeredPackages, getCountry, getListedProducts, startingPriceCents, type Product } from "@/lib/catalog";
 import { BUY_STEPS, PRICE_FACTORS, PRICING_FAQS } from "@/lib/pricing-content";
 import { SITE_URL } from "@/lib/site";
 
@@ -15,7 +15,7 @@ const link = "font-semibold text-forest-900 underline underline-offset-4";
 const icons: Record<string, LucideIcon> = { users: Users, briefcase: Briefcase, map: MapPin, list: ListChecks, package: Package, search: Search };
 
 /** Only lists that are really on sale with real prices. Placeholder or draft products never appear. */
-export const purchasable = () => getProducts().filter((p) => p.status === "live" && !p.placeholderData && p.packages.length > 0);
+export const purchasable = () => getListedProducts().filter((p) => p.status === "live" && !p.placeholderData && p.packages.length > 0);
 
 function Hero() {
   const gone = ["Monthly fees", "Credits", "Seat licenses"];

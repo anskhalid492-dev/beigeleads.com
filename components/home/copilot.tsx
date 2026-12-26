@@ -2,7 +2,7 @@
 import { fieldSummary } from "@/lib/product-fields";
 
 import { ArrowUp } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formatUsd } from "@/lib/catalog";
@@ -18,7 +18,7 @@ const CHIPS = ["Germany b2b database", "Switzerland b2b database", "Healthcare d
 function ProductCard({ p, note }: { p: Lite; note?: string }) {
   return (
     <li className="rounded-2xl border border-sand-200 bg-white p-5 text-left shadow-sm transition-shadow hover:shadow-md">
-      <h3 className="text-lg font-bold text-forest-900"><Link href={`/lists/${p.slug}`} className="hover:underline">{p.name}</Link></h3>
+      <h3 className="text-lg font-bold text-forest-900"><Link buyer href={`/lists/${p.slug}`} className="hover:underline">{p.name}</Link></h3>
       <p className="text-sm">{p.categoryName} · {p.countryName}{p.region ? `, ${p.region}` : ""}</p>
       {note && <p className="mt-2 text-sm font-medium text-forest-900">{note}</p>}
       <p className="mt-2 text-sm">
@@ -26,8 +26,8 @@ function ProductCard({ p, note }: { p: Lite; note?: string }) {
         {p.records ? `${p.records.toLocaleString("en-US")} records${p.fromCents ? `, from ${formatUsd(p.fromCents)}` : ""}.` : "Record count and prices are on the list page."}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Button asChild size="sm"><Link href={`/lists/${p.slug}`}>{p.forSale ? "View list" : "View details"}</Link></Button>
-        <Button asChild size="sm" variant="secondary"><Link href={`/sample?product=${p.slug}`}>Free sample</Link></Button>
+        <Button asChild size="sm"><Link buyer href={`/lists/${p.slug}`}>{p.forSale ? "View list" : "View details"}</Link></Button>
+        <Button asChild size="sm" variant="secondary"><Link buyer href={`/sample?product=${p.slug}`}>Free sample</Link></Button>
       </div>
     </li>
   );
@@ -197,15 +197,15 @@ export function Copilot() {
           <div className="space-y-6 rounded-2xl bg-sand-50 p-5 text-forest-900 shadow-xl sm:p-6">
             {(result.categories.length > 0 || result.countries.length > 0) && (
               <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
-                {result.categories.map((c) => <Link key={c.slug} href={`/lists/${c.slug}`} className="rounded-full bg-white px-3 py-1 font-semibold shadow-sm hover:bg-purple-100">{c.name}</Link>)}
-                {result.countries.map((c) => <Link key={c.slug} href={`/lists?country=${c.slug}`} className="rounded-full border border-sand-300 px-3 py-1 hover:bg-purple-100">{c.name}</Link>)}
+                {result.categories.map((c) => <Link buyer key={c.slug} href={`/lists/${c.slug}`} className="rounded-full bg-white px-3 py-1 font-semibold shadow-sm hover:bg-purple-100">{c.name}</Link>)}
+                {result.countries.map((c) => <Link buyer key={c.slug} href={`/lists?country=${c.slug}`} className="rounded-full border border-sand-300 px-3 py-1 hover:bg-purple-100">{c.name}</Link>)}
               </div>
             )}
             {result.exact.length > 0 && (
               <div>
                 <h2 className="text-xl font-bold text-forest-900">{result.exact.length === 1 ? "We have this list" : result.total > result.exact.length ? `Top ${result.exact.length} matching lists` : `We have ${result.exact.length} matching lists`}</h2>
                 <ul className="mt-4 grid gap-4 text-left">{result.exact.map((p) => <ProductCard key={p.slug} p={p} />)}</ul>
-                {result.total > result.exact.length && <p className="mt-4 text-sm"><Link href={`/lists?q=${encodeURIComponent(result.q)}`} className="font-semibold underline underline-offset-4">See all matching lists</Link></p>}
+                {result.total > result.exact.length && <p className="mt-4 text-sm"><Link buyer href={`/lists?q=${encodeURIComponent(result.q)}`} className="font-semibold underline underline-offset-4">See all matching lists</Link></p>}
               </div>
             )}
             {result.close.length > 0 && (
@@ -218,10 +218,10 @@ export function Copilot() {
               <div className="rounded-2xl border-2 border-forest-900 bg-forest-100 p-6">
                 <h2 className="display text-3xl text-forest-900">Not seeing your ideal prospects? We can help you build it.</h2>
                 <p className="mx-auto mt-2 max-w-lg">We couldn&apos;t find a match for &ldquo;{result.q}&rdquo;. Send us your requirements and we will check whether we can source it. Your search is carried over.</p>
-                <Button asChild size="lg" className="mt-4"><Link href={customListHref(result.q)}>Build my custom list</Link></Button>
+                <Button asChild size="lg" className="mt-4"><Link buyer href={customListHref(result.q)}>Build my custom list</Link></Button>
               </div>
             )}
-            {result.exact.length > 0 && <p className="text-sm">Not what you need? <Link href={customListHref(result.q)} className="font-semibold underline underline-offset-4">Build a custom list</Link>.</p>}
+            {result.exact.length > 0 && <p className="text-sm">Not what you need? <Link buyer href={customListHref(result.q)} className="font-semibold underline underline-offset-4">Build a custom list</Link>.</p>}
           </div>
         )}
       </div>

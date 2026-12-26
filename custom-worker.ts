@@ -13,6 +13,7 @@ import { purgeHistory } from "./lib/beigepilot/history";
 import { getSettings as getBpSettings } from "./lib/beigepilot/store";
 import { applyVerificationTag, applyPageSeo, type PageOverrideMap } from "./lib/seo/page-rewrite";
 import { findRedirect, isProtected, type RedirectMap } from "./lib/seo/redirect-rules";
+import { applyNoindex, isNoindexed, recoveryRedirect } from "./lib/seo/recovery/robots";
 import { expireStaleAttempts, runPaymentWatcher } from "./lib/payments/watcher";
 
 const CACHE_SECONDS = 60;
@@ -45,7 +46,7 @@ async function managedRedirect(request: Request, env: CloudflareEnv): Promise<Re
  */
 async function cachedBlog(request: Request, env: CloudflareEnv, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(request.url);
-  const cacheable = request.method === "GET" && (url.pathname === "/" || url.pathname === "/sitemap.xml" || url.pathname === "/blog" || url.pathname.startsWith("/blog/") || url.pathname === "/guides" || url.pathname.startsWith("/guides/") || url.pathname === "/case-studies" || url.pathname.startsWith("/case-studies/") || url.pathname === "/glossary" || url.pathname.startsWith("/glossary/") || url.pathname === "/help-center" || url.pathname.startsWith("/help/") || url.pathname.startsWith("/lists/") || url.pathname.startsWith("/compare/")) && !url.searchParams.has("q") && !request.headers.has("cookie") && !request.headers.has("rsc") && !url.searchParams.has("_rsc");
+  const cacheable = request.method === "GET" && (url.pathname === "/" || url.pathname === "/blog" || url.pathname.startsWith("/blog/") || url.pathname === "/guides" || url.pathname.startsWith("/guides/") || url.pathname === "/case-studies" || url.pathname.startsWith("/case-studies/") || url.pathname === "/glossary" || url.pathname.startsWith("/glossary/") || url.pathname === "/help-center" || url.pathname.startsWith("/help/") || url.pathname.startsWith("/lists/") || url.pathname.startsWith("/compare/")) && !url.searchParams.has("q") && !request.headers.has("cookie") && !request.headers.has("rsc") && !url.searchParams.has("_rsc");
   if (!cacheable) return handler.fetch(request, env, ctx);
   const cache = (caches as unknown as { default: Cache }).default;
   const hit = await cache.match(request);
@@ -56,6 +57,23 @@ async function cachedBlog(request: Request, env: CloudflareEnv, ctx: ExecutionCo
   out.headers.set("cache-control", `public, max-age=0, s-maxage=${CACHE_SECONDS}`);
   ctx.waitUntil(cache.put(request, out.clone()));
   return out;
+}
+
+/** SEO recovery (section 208): the ONE extra 301. A true 301, checked before anything else. */
+function recovery301(request: Request): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const to = recoveryRedirect(url.pathname, url.search);
+  return to ? new Response(null, { status: 301, headers: { location: new URL(to, url).toString(), "cache-control": "public, max-age=300" } }) : null;
+}
+
+/** SEO recovery (section 208): the fixed list of 2,996 URLs stays live and buyable but carries noindex, follow. Runs last, on cached and fresh pages alike. */
+async function withNoindex(request: Request, res: Response): Promise<Response> {
+  if (request.method !== "GET" || !res.body || !(res.headers.get("content-type") ?? "").includes("text/html")) return res;
+  if (!isNoindexed(new URL(request.url).pathname)) return res;
+  const headers = new Headers(res.headers);
+  headers.delete("content-length"); headers.delete("etag");
+  return new Response(applyNoindex(await res.text()), { status: res.status, headers });
 }
 
 let gscTag: { at: number; token: string | null } | null = null;
@@ -94,7 +112,7 @@ async function withPageSeo(request: Request, env: CloudflareEnv, res: Response):
 }
 
 export default {
-  fetch: async (request: Request, env: CloudflareEnv, ctx: ExecutionContext) => (await managedRedirect(request, env)) ?? withPageSeo(request, env, await cachedBlog(request, env, ctx)),
+  fetch: async (request: Request, env: CloudflareEnv, ctx: ExecutionContext) => recovery301(request) ?? (await managedRedirect(request, env)) ?? withNoindex(request, await withPageSeo(request, env, await cachedBlog(request, env, ctx))),
 
   async scheduled(event, env, ctx) {
     // Cron expressions are set in wrangler.jsonc: every minute = payment watcher, every 15 min = expiry sweep.

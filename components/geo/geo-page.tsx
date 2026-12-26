@@ -1,5 +1,6 @@
+import { isListed } from "@/lib/seo/recovery/keepers";
 import { fieldSummary } from "@/lib/product-fields";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Faq } from "@/components/shared/faq";
 import { Button } from "@/components/ui/button";
@@ -33,26 +34,26 @@ export function GeoPage({ d }: { d: GeoPageData }) {
         {product && <p className="mt-4 max-w-2xl text-sm">This page is a view of the {product.name}. {view ? `${view.area.name} is a part of that file, not a separate product.` : ""}</p>}
       </section>
 
-      {!view && regions.length > 0 && (
+      {!view && regions.some((x) => isListed(x.href)) && (
         <section className="border-t border-sand-200 bg-sand-100 py-14"><div className="mx-auto max-w-6xl px-4">
-          <PlaceSection title={`${c.name} Email Lists by States`} lead={`Pick a state or region in ${k.name} to see the recorded inventory there.`} places={regions} noun="states" />
+          <PlaceSection title={`${c.name} Email Lists by States`} lead={`Pick a state or region in ${k.name} to see the recorded inventory there.`} places={regions.filter((x) => isListed(x.href))} noun="states" />
         </div></section>
       )}
-      {places.length > 0 && (
+      {places.some((x) => isListed(x.href)) && (
         <section className="border-t border-sand-200 py-14"><div className="mx-auto max-w-6xl px-4">
-          <PlaceSection title={view ? `${c.name} Email Lists in ${view.area.name} by Cities` : `${c.name} Email Lists by Cities`} lead="Pick a city to see the recorded inventory there." places={places} noun="cities" />
+          <PlaceSection title={view ? `${c.name} Email Lists in ${view.area.name} by Cities` : `${c.name} Email Lists by Cities`} lead="Pick a city to see the recorded inventory there." places={places.filter((x) => isListed(x.href))} noun="cities" />
         </div></section>
       )}
-      {view && siblings.length > 0 && (
+      {view && siblings.some((x) => isListed(x.href)) && (
         <section className="border-t border-sand-200 bg-sand-100 py-14"><div className="mx-auto max-w-6xl px-4">
           <h2 className="display text-3xl text-forest-900">{view.parent ? `More cities in ${view.parent.name}` : `Other ${view.area.level === "region" ? "states and regions" : "cities"}`}</h2>
-          <ul className="mt-5 flex flex-wrap gap-2">{siblings.slice(0, 24).map((s) => <li key={s.href}><Link href={s.href} className="inline-flex rounded-full border border-forest-900 px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50">{s.name}</Link></li>)}</ul>
+          <ul className="mt-5 flex flex-wrap gap-2">{siblings.filter((x) => isListed(x.href)).slice(0, 24).map((s) => <li key={s.href}><Link href={s.href} className="inline-flex rounded-full border border-forest-900 px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50">{s.name}</Link></li>)}</ul>
         </div></section>
       )}
-      {otherCategories.length > 0 && (
+      {otherCategories.some((o) => isListed(d.path.replace(`/lists/${c.slug}`, `/lists/${o.slug}`))) && (
         <section className="border-t border-sand-200 py-14"><div className="mx-auto max-w-6xl px-4">
           <h2 className="display text-3xl text-forest-900">Other industries {view ? `in ${view.area.name}` : `in ${k.name}`}</h2>
-          <ul className="mt-5 flex flex-wrap gap-2">{otherCategories.map((o) => <li key={o.slug}><Link href={`${d.path.replace(`/lists/${c.slug}`, `/lists/${o.slug}`)}`} className="inline-flex rounded-full border border-sand-300 bg-sand-50 px-4 py-1.5 text-sm font-semibold text-forest-900 hover:border-forest-900">{o.name}{o.records ? ` (${n(o.records)})` : ""}</Link></li>)}</ul>
+          <ul className="mt-5 flex flex-wrap gap-2">{otherCategories.filter((o) => isListed(d.path.replace(`/lists/${c.slug}`, `/lists/${o.slug}`))).map((o) => <li key={o.slug}><Link href={`${d.path.replace(`/lists/${c.slug}`, `/lists/${o.slug}`)}`} className="inline-flex rounded-full border border-sand-300 bg-sand-50 px-4 py-1.5 text-sm font-semibold text-forest-900 hover:border-forest-900">{o.name}{o.records ? ` (${n(o.records)})` : ""}</Link></li>)}</ul>
         </div></section>
       )}
       <Faq heading={`${copy.h1}: questions`} items={copy.faqs} />

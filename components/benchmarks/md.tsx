@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import type { ReactNode } from "react";
 
 // Tiny renderer for benchmark long-form text. Builds React elements only (no raw HTML). Links: site paths or https.

@@ -1,3 +1,4 @@
+import { isListed } from "@/lib/seo/recovery/keepers";
 import { SITE_URL } from "@/lib/site";
 import { getCategory, getCountry, getProductFaqs, getRelatedProducts, offeredPackages, type Country, type Package, type Product } from "@/lib/catalog";
 import { usState } from "@/lib/us-states";
@@ -24,7 +25,7 @@ export const ID = {
   policy: `${SITE_URL}/legal/refund-replacement#return-policy`,
   country: (code: string) => `${SITE_URL}/#place-${code.toLowerCase()}`,
   area: (cc: string, s: string) => `${SITE_URL}/#place-${cc.toLowerCase()}-${s}`,
-  industry: (slug: string) => `${SITE_URL}/lists/${slug}#industry`,
+  industry: (slug: string) => (isListed(`/lists/${slug}`) ? `${SITE_URL}/lists/${slug}#industry` : `${SITE_URL}/lists#industry-${slug}`),
   industrySet: `${SITE_URL}/lists#industries`,
 };
 
@@ -111,7 +112,7 @@ export function buildProductGraph(p: Product, forSale: boolean, reviews: ReviewI
   graph.push({ "@type": "WebSite", "@id": ID.site, url: SITE_URL, name: "BeigeLeads", publisher: { "@id": ID.org } });
   graph.push({ "@type": "DataCatalog", "@id": ID.catalog, name: "BeigeLeads ready-made contact databases", url: `${SITE_URL}/lists`, publisher: { "@id": ID.org } });
   graph.push({ "@type": "DefinedTermSet", "@id": ID.industrySet, name: "BeigeLeads list categories", url: `${SITE_URL}/lists` });
-  graph.push(clean({ "@type": "DefinedTerm", "@id": ID.industry(c.slug), name: general ? "Business databases" : c.name, url: `${SITE_URL}/lists/${c.slug}`, inDefinedTermSet: { "@id": ID.industrySet } }));
+  graph.push(clean({ "@type": "DefinedTerm", "@id": ID.industry(c.slug), name: general ? "Business databases" : c.name, ...(isListed(`/lists/${c.slug}`) ? { url: `${SITE_URL}/lists/${c.slug}` } : {}), inDefinedTermSet: { "@id": ID.industrySet } }));
   graph.push(...places);
 
   graph.push(clean({
@@ -119,7 +120,7 @@ export function buildProductGraph(p: Product, forSale: boolean, reviews: ReviewI
     isPartOf: { "@id": ID.site }, breadcrumb: { "@id": ID.crumbs(p.slug) }, mainEntity: { "@id": ID.product(p.slug) },
     about: [{ "@id": ID.dataset(p.slug) }], dateModified: modified ?? undefined, inLanguage: "en",
   }));
-  graph.push({ "@type": "BreadcrumbList", "@id": ID.crumbs(p.slug), itemListElement: crumbs.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: `${SITE_URL}${x.href}` })) });
+  graph.push({ "@type": "BreadcrumbList", "@id": ID.crumbs(p.slug), itemListElement: crumbs.filter((x, i) => i === crumbs.length - 1 || isListed(x.href)).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: `${SITE_URL}${x.href}` })) });
 
   // Dataset: the contact list itself. Paid, so isAccessibleForFree is false. No contentUrl: the delivery link is private and is never published.
   graph.push(clean({

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Check } from "lucide-react";
 import { DbBadge, Flag } from "@/components/shared/db-icon";
 import { formatUsd } from "@/lib/catalog";
@@ -55,8 +55,8 @@ export function DatabaseRow({ p }: { p: ShopProduct }) {
         </div>
       </div>
       <div className="flex gap-2 md:flex-col">
-        <Link href={`/lists/${p.slug}`} className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-purple-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">View Database</Link>
-        <Link href={`/lists/${p.slug}#sample`} className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-sand-300 px-5 text-sm font-semibold text-forest-900 hover:border-forest-900">Preview sample</Link>
+        <Link buyer href={`/lists/${p.slug}`} className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-purple-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">View Database</Link>
+        <Link buyer href={`/lists/${p.slug}#sample`} className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-sand-300 px-5 text-sm font-semibold text-forest-900 hover:border-forest-900">Preview sample</Link>
       </div>
     </div>
   );
@@ -81,7 +81,7 @@ export function CustomBand({ title, text, href, label = "Build my custom list" }
         <div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-forest-900 p-7 text-sand-100 sm:p-10 md:flex-row md:items-center">
           <div className="max-w-xl"><h2 className="display text-[2rem] leading-tight text-sand-50 sm:text-4xl">{title}</h2><p className="mt-3 text-sand-200">{text}</p></div>
           <div className="flex flex-wrap gap-3">
-            <Link href={href} className="inline-flex h-12 items-center rounded-full bg-purple-600 px-6 font-semibold text-white hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300">{label}</Link>
+            <Link buyer href={href} className="inline-flex h-12 items-center rounded-full bg-purple-600 px-6 font-semibold text-white hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300">{label}</Link>
             <Link href="/sample" className="inline-flex h-12 items-center rounded-full border border-sand-300/50 px-6 font-semibold text-sand-50 hover:bg-forest-700">Request a free sample</Link>
           </div>
         </div>

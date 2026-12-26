@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useState } from "react";
 
 export type Place = { name: string; href: string; records: number | null };

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Button } from "@/components/ui/button";
 import { CHAPTERS, FOUNDER, PHILOSOPHY, VISION } from "@/lib/about-content";

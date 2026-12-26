@@ -1,24 +1,27 @@
 "use client";
+import { isListed } from "@/lib/seo/recovery/keepers";
 
 import { CartHeaderLink } from "@/components/cart/header-link";
 import { BrandLogo } from "@/components/shared/brand-logo";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ListsMegaPanel, ListsMobile } from "@/components/layout/lists-mega";
+import { LISTS_MENU, ListsMegaPanel, ListsMobile } from "@/components/layout/lists-mega";
 import { ResourcesMegaPanel, ResourcesMobile } from "@/components/layout/resources-mega";
 import { RESOURCE_LINKS } from "@/lib/resources-nav";
 import { SolutionIcon } from "@/components/solutions/icons";
 import { getSolution } from "@/lib/solutions";
 import { TAXONOMY, type TaxGroup } from "@/lib/taxonomy";
 
-const GROUPS = [
+const ALL_GROUPS = [
   { heading: "By use case", slugs: ["b2b-lead-generation", "cold-email-marketing", "sales-prospecting", "market-research"] },
   { heading: "By audience", slugs: ["marketing-agencies", "recruitment-staffing", "local-business-marketing", "business-expansion"] },
   { heading: "By industry", slugs: ["healthcare-marketing", "real-estate-prospecting", "ecommerce-market-research", "influencer-marketing"] },
 ] as const;
+// Pages outside the sitemaps are not linked. No solution page left = the menu item is a plain link to /solutions.
+const GROUPS = ALL_GROUPS.map((g) => ({ heading: g.heading, slugs: (g.slugs as readonly string[]).filter((s) => isListed(`/solutions/${s}`)) })).filter((g) => g.slugs.length);
 
 const LINKS = [
   { label: "DFY", href: "/dfy-outbound" },
@@ -132,12 +135,12 @@ export function Header({ lists }: { lists: ListsMenuData }) {
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-            <div onMouseEnter={() => hoverOpen("lists")} onMouseLeave={hoverClose}>
+            {LISTS_MENU ? <div onMouseEnter={() => hoverOpen("lists")} onMouseLeave={hoverClose}>
               {trigger("lists", "Lists", pathname.startsWith("/lists"))}
-            </div>
-            <div onMouseEnter={() => hoverOpen("solutions")} onMouseLeave={hoverClose}>
+            </div> : <Link href="/lists" className={linkClass("/lists")}>Lists</Link>}
+            {GROUPS.length > 0 ? <div onMouseEnter={() => hoverOpen("solutions")} onMouseLeave={hoverClose}>
               {trigger("solutions", "Solutions", pathname.startsWith("/solutions"))}
-            </div>
+            </div> : <Link href="/solutions" className={linkClass("/solutions")}>Solutions</Link>}
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} className={linkClass(l.href)}>
                 {l.label}
@@ -233,10 +236,10 @@ export function Header({ lists }: { lists: ListsMenuData }) {
         {mobile && (
           <div id="mobile-menu" className="mega-in absolute inset-x-0 top-full mt-3 max-h-[75vh] overflow-y-auto rounded-3xl border border-sand-200 bg-white p-4 shadow-2xl lg:hidden">
             <ul className="space-y-1 text-base font-medium text-forest-900">
-              <li><ListsMobile tax={tax} industries={industries} onNavigate={() => setMobile(false)} /></li>
+              <li>{LISTS_MENU ? <ListsMobile tax={tax} industries={industries} onNavigate={() => setMobile(false)} /> : <Link href="/lists" className="block rounded-xl px-3 py-3 hover:bg-sand-100">Lists</Link>}</li>
               <li><CartHeaderLink withLabel onClick={close} /></li>
               <li>
-                <details className="group">
+                {GROUPS.length === 0 ? <Link href="/solutions" className="block rounded-xl px-3 py-3 hover:bg-sand-100">Solutions</Link> : <details className="group">
                   <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-3 hover:bg-sand-100">
                     Solutions <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
                   </summary>
@@ -251,7 +254,7 @@ export function Header({ lists }: { lists: ListsMenuData }) {
                       </div>
                     ))}
                   </div>
-                </details>
+                </details>}
               </li>
               {LINKS.map((l) => (
                 <li key={l.href}><Link href={l.href} className="block rounded-xl px-3 py-3 hover:bg-sand-100">{l.label}</Link></li>

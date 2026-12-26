@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowUpRight } from "lucide-react";
 import { fmtDate } from "@/components/blog/cards";
 import { isIllustrative } from "@/lib/case-studies";

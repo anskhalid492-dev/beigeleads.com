@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { LookupView } from "@/lib/orders/lookup";
@@ -42,7 +42,7 @@ export function OrderLookupForm({ compact = false, initialId = "" }: { compact?:
           <p className="mt-1">{o.detail}</p>
           <ul className="mt-3 list-disc space-y-0.5 pl-5">{o.items.map((x) => <li key={x}>{x}</li>)}</ul>
           <p className="mt-3 font-mono text-xs text-forest-500">Order {o.id}</p>
-          {o.payUrl && <p className="mt-3"><Link className="font-semibold underline" href={o.payUrl}>Open the payment page</Link></p>}
+          {o.payUrl && <p className="mt-3"><Link buyer className="font-semibold underline" href={o.payUrl}>Open the payment page</Link></p>}
           {o.canResend && (
             <div className="mt-3 border-t border-sand-200 pt-3">
               <p>Cannot find the delivery email?</p>

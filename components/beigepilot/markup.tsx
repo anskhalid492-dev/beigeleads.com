@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import type { ReactNode } from "react";
 
 /** Tiny safe renderer for assistant text: paragraphs, - lists, 1. lists, **bold** and relative / beigeleads.com links. No HTML is ever injected. */
@@ -9,7 +9,7 @@ const inline = (s: string): ReactNode[] =>
     const l = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     if (l) {
       const href = l[2].replace(/^https:\/\/(www\.)?beigeleads\.com/, "");
-      return href.startsWith("/") ? <Link key={i} href={href} className="font-semibold text-purple-700 underline underline-offset-2">{l[1]}</Link> : <span key={i}>{l[1]}</span>;
+      return href.startsWith("/") ? <Link buyer key={i} href={href} className="font-semibold text-purple-700 underline underline-offset-2">{l[1]}</Link> : <span key={i}>{l[1]}</span>;
     }
     return <span key={i}>{part}</span>;
   });

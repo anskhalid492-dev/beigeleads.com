@@ -1,6 +1,7 @@
+import { listedLists } from "@/lib/seo/recovery/keepers";
 // Everything a public glossary page needs, read from D1 (published entries only unless preview is asked for).
 import { and, inArray } from "drizzle-orm";
-import { getProduct, getProducts, type Product } from "@/lib/catalog";
+import { getListedProducts, getProduct, type Product } from "@/lib/catalog";
 import type { getDbFromEnv } from "@/lib/db";
 import { schema } from "@/lib/db";
 import { live } from "@/lib/blog/posts";
@@ -25,10 +26,10 @@ export async function guideLinks(db: Db, refs: string[]): Promise<GuideLink[]> {
   } catch { return []; }
 }
 export function productsFor(refs: string[]): Product[] {
-  const all = getProducts();
+  const all = getListedProducts();
   const out: Product[] = [];
   for (const r of refs) { const k = r.trim().toLowerCase(); const p = getProduct(k) ?? all.find((x) => x.name.toLowerCase() === k); if (p && !out.includes(p)) out.push(p); }
-  return out.slice(0, 4);
+  return listedLists(out).slice(0, 4);
 }
 
 export async function buildView(db: Db, t: Term): Promise<TermView> {

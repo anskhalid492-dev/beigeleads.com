@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, Check, CircleHelp, LifeBuoy, MessageSquare, Search, Send, ShoppingCart, Target, Wallet, type LucideIcon } from "lucide-react";
 import { AI_V2_FEATURES, AI_V2_LANGS, AI_V2_MEMORY, AI_V2_OFFER_RULES, AI_V2_STEPS, AI_BENEFITS, AI_BUDGET_PROMPTS, AI_CART_STEPS, AI_LIMITS, AI_PROMPTS, AI_SEARCHES, AI_SEARCH_BY, AI_STEPS, AI_SUPPORT_STEPS } from "@/lib/ai-assistant-content";
 import { HeroChat } from "./hero-chat";

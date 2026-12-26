@@ -811,3 +811,7 @@ li > span > .ev-res, li > .relative > .ev-res { opacity: 0; }
   .cr-ring { opacity: 0.3; }
   .cr-float { animation: none; opacity: 0.8; transform: translateY(-60px); }
 }
+
+/* Text that used to link to a page outside the sitemaps (CLAUDE.md section 208): plain, no hover, no arrow. */
+[data-unlinked] { cursor: default; pointer-events: none; text-decoration: none; }
+[data-unlinked] :is(.lucide-arrow-right, .lucide-arrow-up-right) { display: none; }

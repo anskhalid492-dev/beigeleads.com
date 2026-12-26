@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useState } from "react";
 import { Check, FileText, ShoppingBag } from "lucide-react";
 import { DbBadge } from "@/components/shared/db-icon";
@@ -52,7 +52,7 @@ export function ChatProductCard({ c, onAdded, onPick }: { c: Card; onAdded?: () 
       <div className="flex items-start gap-2.5">
         <DbBadge category={c.category} country={c.countryCode} hint={c.name} />
         <div className="min-w-0 flex-1">
-          <h3 className="font-bold leading-snug text-forest-900"><Link href={c.url} className="hover:underline">{c.name}</Link></h3>
+          <h3 className="font-bold leading-snug text-forest-900"><Link buyer href={c.url} className="hover:underline">{c.name}</Link></h3>
           <p className="mt-0.5 text-xs">{place}{c.records ? ` · ${fmtNum(c.records)} contacts` : ""}</p>
           <p className="text-xs">{date ? `Last updated ${date}` : "Last updated date not recorded"}{c.startingPrice ? ` · From ${c.startingPrice}` : ""}</p>
         </div>
@@ -71,8 +71,8 @@ export function ChatProductCard({ c, onAdded, onPick }: { c: Card; onAdded?: () 
         {sellable && <button type="button" disabled={!chosen || state === "adding"} onClick={add} className="inline-flex items-center gap-1.5 rounded-full bg-purple-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">
           {state === "adding" ? <span aria-hidden className="size-3.5 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none" /> : <ShoppingBag className="size-3.5" aria-hidden />}
           {state === "adding" ? "Adding…" : chosen ? "Add to Cart" : "Choose a package"}</button>}
-        <Link href={c.url} className="rounded-full border border-forest-900 px-3.5 py-1.5 text-xs font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50">View Details</Link>
-        <Link href={c.sampleUrl} className="inline-flex items-center gap-1 px-1.5 py-1.5 text-xs font-semibold text-purple-700 underline underline-offset-2"><FileText className="size-3.5" aria-hidden />Free sample</Link>
+        <Link buyer href={c.url} className="rounded-full border border-forest-900 px-3.5 py-1.5 text-xs font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50">View Details</Link>
+        <Link buyer href={c.sampleUrl} className="inline-flex items-center gap-1 px-1.5 py-1.5 text-xs font-semibold text-purple-700 underline underline-offset-2"><FileText className="size-3.5" aria-hidden />Free sample</Link>
       </div>
       {state === "added" && done && <AddedNote name={c.name} pkg={done.pkg} price={done.price} updated={done.updated} count={cart.length} onContinue={() => { setState("idle"); setDone(null); }} />}
       {state === "error" && <p role="alert" className="mt-2 rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-forest-900 ring-1 ring-amber-300">{ERR}</p>}

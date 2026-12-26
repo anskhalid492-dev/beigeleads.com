@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { ApiForm } from "@/components/forms/api-form";
 import { reviewByToken } from "@/lib/followups/reviews";

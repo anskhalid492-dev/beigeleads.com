@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { isListed } from "@/lib/seo/recovery/keepers";
+import Link from "@/components/shared/link";
 import { ArrowRight, Check, FlaskConical, Globe, Inbox, ListChecks, Mail, PenLine, Send, ShieldCheck, type LucideIcon } from "lucide-react";
 import { DFY_BEHIND, DFY_OWNERSHIP_POINTS, DFY_SERVICES, DFY_STEPS, DFY_WHO } from "@/lib/dfy/content";
 import { range, type DfySettings } from "@/lib/dfy/settings";
@@ -80,14 +81,14 @@ export function DfyWho() {
   return (
     <section className="bg-sand-100 py-16 lg:py-20"><div className={wrap}>
       <h2 className={h2}>Who done-for-you outbound is for</h2>
-      <p className="mt-3 max-w-2xl text-lg">Each use case links to the BeigeLeads solution page with the lists and guidance for it.</p>
+      <p className="mt-3 max-w-2xl text-lg">The teams and goals the service is built for.</p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {DFY_WHO.map((w) => (
           <li key={w.title}>
             <Link href={w.href} className="group flex h-full flex-col rounded-2xl border border-sand-200 bg-white p-5 transition-colors hover:border-forest-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">
               <h3 className="font-bold text-forest-900">{w.title}</h3>
               <p className="mt-1.5 flex-1 text-[0.95rem] leading-relaxed">{w.text}</p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 group-hover:text-purple-700">{w.link} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
+              {isListed(w.href) && <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 group-hover:text-purple-700">{w.link} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>}
             </Link>
           </li>
         ))}

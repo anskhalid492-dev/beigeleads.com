@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { CalendarClock, Globe2, Layers, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DbBadge, Flag, StateFlag } from "@/components/shared/db-icon";

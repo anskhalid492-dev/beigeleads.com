@@ -1,6 +1,5 @@
-// Owner decision (20 Nov 2026): every product page states the same 40+ field catalog, "1 January 2027" as last verified and 95% accuracy.
+// Owner decision (20 Nov 2026): every product page states the same 40+ field catalog and "1 January 2027" as last verified. The 95% accuracy figure was removed on 26 Dec 2026.
 export const PRODUCT_VERIFIED = "2027-01-01";
-export const PRODUCT_ACCURACY = 95;
 
 export type FieldGroup = "Business" | "Location" | "Contact" | "Online presence" | "Operations" | "Google listing";
 export const FIELD_GROUPS: readonly FieldGroup[] = ["Business", "Location", "Contact", "Online presence", "Operations"];

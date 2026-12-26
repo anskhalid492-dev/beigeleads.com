@@ -1,3 +1,4 @@
+import { gridLists } from "@/lib/seo/recovery/keepers";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hydrateCatalog } from "@/lib/catalog-db";
@@ -29,7 +30,7 @@ export default async function GeoRoute(props: { params: Promise<{ category: stri
   if (await isTaxGroup(category)) {
     const t = geo.length === 1 ? await resolveTax(category, country, geo[0]) : null;
     if (!t) notFound();
-    return <TaxonomyPage {...t} products={(await loadListsData()).products} industries={taxIndustries()} />;
+    return <TaxonomyPage {...t} products={gridLists((await loadListsData()).products)} industries={taxIndustries()} />;
   }
   await hydrateCatalog();
   const pp = productForPlace(category, country, geo);

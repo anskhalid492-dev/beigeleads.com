@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, Bell, Check, CreditCard, ListChecks, LockKeyhole, Mail, Search, Send, ShieldCheck, ShoppingCart, UserRound, UsersRound, type LucideIcon } from "lucide-react";
 import { TPR_BENEFITS, TPR_EMPLOYEE, TPR_MANAGER, TPR_STEPS } from "@/lib/team-requests-content";
 import { REQUEST_DAYS } from "@/lib/sales/team-constants";

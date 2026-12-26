@@ -39,7 +39,7 @@ export const deleteRedirectAction = async (id: number) => run((env) => deleteRed
 export const excludePathAction = async (path: string) => run((env, who) => excludePath(env, who, path), ["/admin/seo/sitemap"]);
 export const includePathAction = async (path: string) => run((env) => includePath(env, path), ["/admin/seo/sitemap"]);
 
-import sitemap from "@/app/sitemap";
+import sitemap from "@/lib/seo/recovery/sitemap";
 import { AUDIT_BATCH, analyzeHtml, type PageAudit } from "@/lib/seo/audit";
 import { SITE_URL } from "@/lib/site";
 
@@ -112,7 +112,7 @@ import { getProducts } from "@/lib/catalog";
 import { hydrateCatalog } from "@/lib/catalog-db";
 
 const LINK_BATCH = 6; // small batches keep each request well inside the Worker CPU and time limits
-const PATHS_KEY = "links:paths:v1";
+const PATHS_KEY = "links:paths:v2";
 async function sitemapPaths(): Promise<string[]> {
   const kv = getCloudflareContext().env.CACHE;
   try { const c = await kv.get(PATHS_KEY); if (c) return JSON.parse(c) as string[]; } catch { /* rebuild */ }

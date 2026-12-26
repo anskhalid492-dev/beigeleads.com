@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { StateFlag } from "@/components/shared/db-icon";
 
 /** Shown above the product page when a state/city URL has no list of its own: says plainly that the page shows the national list. */

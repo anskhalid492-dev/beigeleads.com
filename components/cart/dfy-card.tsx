@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useState } from "react";
 import { Rocket, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";

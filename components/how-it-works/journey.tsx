@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Check, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";

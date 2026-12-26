@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, CircleCheck, CircleSlash } from "lucide-react";
 import { FitCheckForm } from "@/components/fit-check/form";
 import { SolutionFaq } from "@/components/solutions/sections";

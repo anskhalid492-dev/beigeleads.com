@@ -2,7 +2,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { PageHeader, Panel } from "@/components/admin/ui";
 import { guardAdmin } from "@/lib/admin/guard";
 import { listExclusions } from "@/lib/seo/sitemap";
-import sitemap from "@/app/sitemap";
+import sitemap from "@/lib/seo/recovery/sitemap";
 import { SitemapManager } from "./manager";
 
 export const dynamic = "force-dynamic";
@@ -20,12 +20,12 @@ export default async function SitemapAdmin() {
   for (const p of entries) groups.set(section(p), (groups.get(section(p)) ?? 0) + 1);
   return (
     <>
-      <PageHeader title="Sitemap" text="The live sitemap at /sitemap.xml. It lists only pages that exist and are meant to be indexed." />
+      <PageHeader title="Sitemap" text="/sitemap.xml is an index of four fixed files: core, lists, glossary and content. New pages are added by hand, not automatically." />
       <Panel title={`Pages in the sitemap (${entries.length})`}>
         <ul className="grid gap-x-8 divide-y divide-sand-200 px-5 text-sm sm:grid-cols-2 sm:divide-y-0">
           {[...groups].map(([k, n]) => <li key={k} className="flex justify-between py-2"><span className="font-semibold text-forest-900">{k}</span><span>{n}</span></li>)}
         </ul>
-        <p className="border-t border-sand-200 px-5 py-3 text-xs">Blog articles set to noindex are left out automatically. The whole site is still noindex until launch.</p>
+        <p className="border-t border-sand-200 px-5 py-3 text-xs">These files are part of the code (public/sitemap-*.xml). The exclusions below have no effect on them.</p>
       </Panel>
       <SitemapManager excluded={excluded} />
     </>

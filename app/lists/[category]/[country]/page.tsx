@@ -1,3 +1,4 @@
+import { gridLists } from "@/lib/seo/recovery/keepers";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hydrateCatalog } from "@/lib/catalog-db";
@@ -21,7 +22,7 @@ async function generateMetadataRaw(props: PageProps<"/lists/[category]/[country]
   if (await isTaxGroup(category)) { const t = await resolveTax(category, country); return t ? taxMetadata(t) : {}; }
   await hydrateCatalog();
   const pp = productForPlace(category, country);
-  if (pp) return { ...productMetadata(pp.product.slug), alternates: { canonical: `/lists/${category}/${country}` } };
+  if (pp) { const m = productMetadata(pp.product.slug); const url = `/lists/${category}/${country}`; return { ...m, alternates: { canonical: url }, openGraph: { ...m.openGraph, url } }; }
   const d = await loadGeoPage(category, country, []);
   if (!d) return {};
   // Indexable pages inherit the site-wide setting (noindex until launch); thin pages are always noindex.
@@ -31,15 +32,15 @@ async function generateMetadataRaw(props: PageProps<"/lists/[category]/[country]
 export default async function CountryPage(props: PageProps<"/lists/[category]/[country]">) {
   const { category, country } = await props.params;
   const flat = countryFromFlat(category);
-  if (flat && country === "cities") return <GeoShopPage country={flat} products={(await loadListsData()).products} view="cities" />;
+  if (flat && country === "cities") return <GeoShopPage country={flat} products={gridLists((await loadListsData()).products)} view="cities" />;
   if (await isTaxGroup(category)) {
     const t = await resolveTax(category, country);
     if (!t) notFound();
-    return <TaxonomyPage {...t} products={(await loadListsData()).products} industries={taxIndustries()} />;
+    return <TaxonomyPage {...t} products={gridLists((await loadListsData()).products)} industries={taxIndustries()} />;
   }
   await hydrateCatalog();
   const pp = productForPlace(category, country);
-  if (pp) return <ProductPageView slug={pp.product.slug} />;
+  if (pp) return <ProductPageView slug={pp.product.slug} path={`/lists/${category}/${country}`} />;
   const d = await loadGeoPage(category, country, []);
   if (!d) notFound();
   return <GeoPage d={d} />;

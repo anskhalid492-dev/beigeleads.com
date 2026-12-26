@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Suspense } from "react";
 import { CustomListBuilder } from "@/components/custom-list/builder";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";

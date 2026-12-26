@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { isListed } from "@/lib/seo/recovery/keepers";
+import Link from "@/components/shared/link";
 import { Package, Check, Mail, FileText, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -57,7 +58,7 @@ export function BundleDetail({ bundle: b, related, preview = false, status }: { 
               </div>
               <p className="text-sm"><strong className="text-forest-900">{c.packageName}</strong> package{c.records > 0 ? ` · ${c.records.toLocaleString("en-US")} contacts` : ""}</p>
               <p className="text-sm font-semibold text-forest-900">{formatUsd(c.listCents)}</p>
-              <Link href={`/lists/${c.slug}`} className="text-sm font-semibold text-forest-900 underline underline-offset-4">View database</Link>
+              {isListed(`/lists/${c.slug}`) && <Link href={`/lists/${c.slug}`} className="text-sm font-semibold text-forest-900 underline underline-offset-4">View database</Link>}
             </li>
           ))}
         </ul>
@@ -96,7 +97,7 @@ export function BundleDetail({ bundle: b, related, preview = false, status }: { 
           "@context": "https://schema.org", "@type": "Product", name: b.name, description: b.shortDescription || b.name, url, brand: { "@type": "Brand", name: "BeigeLeads" },
           ...(b.image ? { image: b.image.startsWith("/") ? `${SITE_URL}${b.image}` : b.image } : {}),
           ...(offer ? { offers: { "@type": "Offer", priceCurrency: "USD", price: (b.priceCents / 100).toFixed(2), availability: "https://schema.org/InStock", url } } : {}),
-          isRelatedTo: b.components.map((c) => ({ "@type": "Product", name: c.name, url: `${SITE_URL}/lists/${c.slug}` })),
+          isRelatedTo: b.components.filter((c) => isListed(`/lists/${c.slug}`)).map((c) => ({ "@type": "Product", name: c.name, url: `${SITE_URL}/lists/${c.slug}` })),
         }} />
       )}
     </>

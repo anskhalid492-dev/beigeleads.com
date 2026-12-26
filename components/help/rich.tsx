@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { FaqAnswer } from "@/components/shared/faq-answer";
 import { AlertTriangle, Info, Lightbulb } from "lucide-react";
 import type { Block } from "@/lib/help";
@@ -13,7 +13,7 @@ export function Inline({ text }: { text: string }) {
         if (link) {
           const href = link[2];
           const safe = href.startsWith("/") || /^https:\/\//i.test(href);
-          return safe ? <Link key={i} href={href} className="font-semibold text-forest-900 underline underline-offset-4 hover:text-forest-500">{link[1]}</Link> : <span key={i}>{link[1]}</span>;
+          return safe ? <Link buyer key={i} href={href} className="font-semibold text-forest-900 underline underline-offset-4 hover:text-forest-500">{link[1]}</Link> : <span key={i}>{link[1]}</span>;
         }
         const bold = /^\*\*([^*]+)\*\*$/.exec(p);
         if (bold) return <strong key={i} className="text-forest-900">{bold[1]}</strong>;

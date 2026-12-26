@@ -1,5 +1,6 @@
+import { isListed } from "@/lib/seo/recovery/keepers";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, CalendarCheck2, EyeOff, ShieldCheck, Wallet } from "lucide-react";
 import { Layers } from "lucide-react";
 import { SolutionIcon } from "@/components/solutions/icons";
@@ -61,9 +62,9 @@ export default function SolutionsPage() {
                   </span>
                   <h3 className="display mt-5 text-3xl text-forest-900">{s.name}</h3>
                   <p className="mt-2 flex-1">{s.tagline}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-semibold text-forest-900">
+                  {isListed(`/solutions/${s.slug}`) && <span className="mt-5 inline-flex items-center gap-2 font-semibold text-forest-900">
                     Explore solution <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                  </span>
+                  </span>}
                 </Link>
               </li>
             ))}

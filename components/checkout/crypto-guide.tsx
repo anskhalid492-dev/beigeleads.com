@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 
 /**
  * "New to crypto?" guide. Plain facts about how paying works here; no exchange or wallet is recommended or named

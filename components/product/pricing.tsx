@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Check } from "lucide-react";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { AddToCartButton } from "@/components/cart/add-button";

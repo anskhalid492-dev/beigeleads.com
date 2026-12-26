@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { verifyOptout } from "@/lib/followups/tokens";
 import { loadPrefs } from "@/lib/founder/data";

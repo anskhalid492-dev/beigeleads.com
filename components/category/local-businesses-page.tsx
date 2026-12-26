@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Paged } from "@/components/shared/paged";
 import { Building2, MapPin, ShieldCheck, Mail, FileDown, RefreshCw } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";

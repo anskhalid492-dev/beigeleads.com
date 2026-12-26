@@ -1,6 +1,6 @@
 "use client";
 import { LayoutGrid, List as ListIcon, SlidersHorizontal, X } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";

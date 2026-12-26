@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Check } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ApiForm } from "@/components/forms/api-form";

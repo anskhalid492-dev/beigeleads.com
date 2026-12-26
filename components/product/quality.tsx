@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { AlertTriangle, CalendarCheck, Database, FileSpreadsheet, Globe2, MailCheck, RefreshCw, ShieldCheck, Table2 } from "lucide-react";
 import type { Product } from "@/lib/catalog";
 import { fmtDate } from "./meta";

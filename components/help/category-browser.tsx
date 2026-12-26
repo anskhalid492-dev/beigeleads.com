@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
 
@@ -37,7 +37,7 @@ export function CategoryBrowser({ groups, topic }: { groups: Group[]; topic: str
               <ul className="mt-2 divide-y divide-sand-200 overflow-hidden rounded-2xl border border-sand-200 bg-white">
                 {g.items.map((a) => (
                   <li key={a.slug}>
-                    <Link href={a.href} className="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-sand-50 focus-visible:outline-2 focus-visible:outline-purple-600">
+                    <Link buyer href={a.href} className="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-sand-50 focus-visible:outline-2 focus-visible:outline-purple-600">
                       <span><span className="block text-lg font-bold text-forest-900">{a.title}</span><span className="mt-0.5 block text-base">{a.description}</span><span className="mt-1 block text-xs">{a.minutes} min read</span></span>
                       <ArrowRight className="size-4 shrink-0 text-forest-500 transition-transform group-hover:translate-x-1" aria-hidden />
                     </Link>

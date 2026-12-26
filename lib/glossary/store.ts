@@ -1,3 +1,4 @@
+import { isListed } from "@/lib/seo/recovery/keepers";
 import type { BatchItem } from "drizzle-orm/batch";
 import { and, asc, desc, eq, inArray, like, or, sql } from "drizzle-orm";
 import type { getDbFromEnv } from "@/lib/db";
@@ -63,7 +64,7 @@ export type Card = { slug: string; term: string; category: string; short: string
 export async function publishedCards(db: Db): Promise<Card[]> {
   try {
     const rows = await db.select({ slug: t.slug, term: t.term, category: t.categorySlug, short: t.shortDefinition, featured: t.featured, keywords: t.keywords }).from(t).where(eq(t.status, "published")).orderBy(asc(sql`lower(${t.term})`));
-    return rows.map((r) => ({ ...r, featured: r.featured === 1 }));
+    return rows.filter((r) => isListed(`/glossary/${r.slug}`)).map((r) => ({ ...r, featured: r.featured === 1 })); // hub and Related blocks: sitemap terms only (section 208)
   } catch { return []; }
 }
 export async function publishedBySlug(db: Db, slug: string): Promise<Term | null> {

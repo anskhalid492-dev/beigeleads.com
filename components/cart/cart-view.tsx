@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Mail, FileText, Clock, ArrowRight, ChevronDown, Lock, PackageCheck, Eye, Trash2, TriangleAlert, Check, RefreshCw, Repeat2, Plus, TicketPercent } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { EmptyCart } from "@/components/cart/empty-cart";
@@ -366,7 +366,7 @@ function LineCard({ l, onRemove }: { l: PricedLine; onRemove: () => void }) {
         <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-forest-900 text-forest-300"><IndustryIcon slug={l.categorySlug} hint={l.name} className="size-7" /></span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-            <h3 className="text-lg font-bold leading-snug text-forest-900"><Link href={`/lists/${l.slug}`} className="hover:underline focus-visible:outline-2 focus-visible:outline-purple-600">{l.name}</Link></h3>
+            <h3 className="text-lg font-bold leading-snug text-forest-900"><Link buyer href={`/lists/${l.slug}`} className="hover:underline focus-visible:outline-2 focus-visible:outline-purple-600">{l.name}</Link></h3>
             <p className="display text-3xl leading-none text-forest-900" aria-label={`Price ${formatUsd(l.payCents)}`}>{l.payCents !== l.priceCents && <span className="mr-2 text-lg font-normal text-forest-500 line-through">{formatUsd(l.priceCents)}</span>}<Money cents={l.payCents} /></p>
           </div>
           <p className="mt-1 text-sm">{l.categoryName} · {l.coverage}</p>
@@ -400,7 +400,7 @@ function LineCard({ l, onRemove }: { l: PricedLine; onRemove: () => void }) {
         <p className="min-w-0 text-xs sm:text-sm">One-time license. CSV, Excel or TXT. Unlimited downloads.</p>
         <div className="flex items-center gap-1">
           {rows.length > 0 && <button type="button" onClick={() => setSample(!sample)} aria-expanded={sample} className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 font-semibold text-forest-900 hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-purple-600"><Eye className="size-4" aria-hidden /> {sample ? "Hide sample" : "Masked sample"}</button>}
-          <Link href={`/lists/${l.slug}`} className="inline-flex h-10 items-center rounded-full px-3 font-semibold text-forest-900 hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-purple-600">Details</Link>
+          <Link buyer href={`/lists/${l.slug}`} className="inline-flex h-10 items-center rounded-full px-3 font-semibold text-forest-900 hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-purple-600">Details</Link>
           <button type="button" onClick={onRemove} aria-label={`Remove ${l.name} from cart`} className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 font-semibold text-forest-900 hover:bg-sand-100 focus-visible:outline-2 focus-visible:outline-purple-600"><Trash2 className="size-4" aria-hidden /> Remove</button>
         </div>
       </div>
@@ -411,7 +411,7 @@ function LineCard({ l, onRemove }: { l: PricedLine; onRemove: () => void }) {
             <thead className="bg-sand-100 text-forest-900"><tr><th className="px-3 py-2">Business</th><th className="px-3 py-2">City</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Phone</th></tr></thead>
             <tbody className="divide-y divide-sand-200">{rows.map((r) => <tr key={r.business}><td className="px-3 py-2">{r.business}</td><td className="px-3 py-2">{r.city}</td><td className="px-3 py-2 font-mono">{r.email}</td><td className="px-3 py-2 font-mono">{r.phone}</td></tr>)}</tbody>
           </table>
-          <p className="border-t border-sand-200 px-3 py-2 text-xs">Real rows from a list, with emails and phone numbers masked. <Link className="underline" href={`/sample?product=${l.slug}`}>Request a free sample</Link>.</p>
+          <p className="border-t border-sand-200 px-3 py-2 text-xs">Real rows from a list, with emails and phone numbers masked. <Link buyer className="underline" href={`/sample?product=${l.slug}`}>Request a free sample</Link>.</p>
         </div>
       )}
       {!l.purchasable && <p role="status" className="mt-4 rounded-xl bg-sand-100 px-4 py-2.5 text-sm">{l.reason}</p>}
@@ -429,7 +429,7 @@ function Reach({ items, count }: { items: Suggestion[]; count: number }) {
           <li key={s.slug} className="cart-in flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-sand-200 bg-sand-50 p-4 transition-colors duration-200 hover:bg-white" style={{ "--i": i } as React.CSSProperties}>
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-forest-900 text-forest-300"><IndustryIcon slug={s.categorySlug} hint={s.name} className="size-5" /></span>
             <div className="min-w-0 flex-1 basis-48">
-              <p className="font-bold leading-snug text-forest-900"><Link href={`/lists/${s.slug}`} className="hover:underline focus-visible:outline-2 focus-visible:outline-purple-600">{s.name}</Link></p>
+              <p className="font-bold leading-snug text-forest-900"><Link buyer href={`/lists/${s.slug}`} className="hover:underline focus-visible:outline-2 focus-visible:outline-purple-600">{s.name}</Link></p>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs">{s.countryCode && <Flag code={s.countryCode} className="h-3 w-4" />}{s.coverage}{s.reason && <> · {s.reason}</>}</p>
             </div>
             <div className="flex items-center gap-3">

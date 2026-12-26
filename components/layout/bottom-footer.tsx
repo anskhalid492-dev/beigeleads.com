@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { AiButtons } from "@/components/site-links/ai-buttons";

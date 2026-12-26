@@ -1,6 +1,7 @@
+import { isListed } from "@/lib/seo/recovery/keepers";
 import type { Metadata } from "next";
 import { PromoBanner } from "@/components/promos/banner";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, Check, Download, Eye, FileText, Mail, Search, ShieldCheck, Users, Wallet } from "lucide-react";
 import { Copilot } from "@/components/home/copilot";
 import { BrowseSection } from "@/components/home/browse";
@@ -13,7 +14,7 @@ import { fmtNum } from "@/components/product/meta";
 import { PublicReviews } from "@/components/reviews/public-reviews";
 import { SolutionFaq } from "@/components/solutions/sections";
 import { Button } from "@/components/ui/button";
-import { formatUsd, getCategories, getCities, getCountries, getCountry, getProducts, startingPriceCents } from "@/lib/catalog";
+import { formatUsd, getCategories, getCategory, getCities, getCountries, getCountry, getListedProducts, startingPriceCents } from "@/lib/catalog";
 import { solutions } from "@/lib/solutions";
 
 import { fitMeta } from "@/lib/seo/fit";
@@ -21,8 +22,8 @@ import { fitMeta } from "@/lib/seo/fit";
 // Placeholder product numbers are labelled as such wherever they appear.
 
 const metadataRaw: Metadata = {
-  title: { absolute: "BeigeLeads: 8B+ Business Contacts, Pay Once, No Plan" },
-  description: "Search 8B+ business contact records by industry and location. Preview a free masked sample, pay once, get your file by email. No subscription.",
+  title: { absolute: "BeigeLeads: Business Contact Lists, Pay Once, No Plan" },
+  description: "Search business contact lists by industry and location. Preview a free masked sample, pay once, get your file by email. No subscription.",
   alternates: { canonical: "/" },
 };
 
@@ -95,7 +96,7 @@ export const dynamic = "force-dynamic"; // reads the full catalog and the real s
 export default async function Home() {
   await hydrateCatalog();
   const categories = getCategories();
-  const products = getProducts();
+  const products = getListedProducts();
   // Eight lists, live ones first, spread over different industries and countries.
   const featured = (() => {
     const seen = new Set<string>(); const out: (typeof products)[number][] = [];
@@ -108,7 +109,9 @@ export default async function Home() {
     return out;
   })();
   const countries = getCountries();
-  const browseCats = categories.slice(0, 6).map((c) => ({ slug: c.slug, name: c.name, blurb: c.blurb }));
+  // Industry pages that are in the sitemaps and really exist in the catalog, the best-known ones first.
+  const browseCats = ["local-businesses-database", "hvac", "manufacturers", "legal-service", "education", "engineers", ...categories.map((c) => c.slug)]
+    .filter((s) => isListed(`/lists/${s}`)).flatMap((s) => { const c = getCategory(s); return c ? [{ slug: c.slug, name: c.name, blurb: c.blurb === c.name ? "" : c.blurb }] : []; }).slice(0, 6);
   const browsePlaces = countries.slice(0, 4).map((k) => ({ slug: k.slug, code: k.code, name: k.name, cities: getCities(k.slug).slice(0, 6).map((c) => ({ slug: c.slug, name: c.name })) }));
   return (
     <>

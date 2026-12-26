@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ShoppingCart } from "lucide-react";
 import { useCartCount } from "@/lib/cart/client";
 

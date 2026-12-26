@@ -28,7 +28,7 @@ art("getting-started", "what-is-beigeleads-and-how-it-works", "What Is BeigeLead
 - It does not charge a monthly fee for database lists.
 - It does not promise replies, meetings or sales. A database is a starting point for your own outreach.
 
-!info The accuracy figure shown on a list page is BeigeLeads' own stated figure for that list. It describes how we maintain the data. It is not an independent audit and it is not a promise about your results.
+!info BeigeLeads does not publish an accuracy percentage. What we commit to is the published replacement policy. It is not a promise about your results.
 
 ## Where to go next
 Read [how to find the right business database](/help/getting-started/find-the-right-business-database) or the [complete purchasing guide](/help/getting-started/purchasing-b2b-databases-guide). If you prefer to ask a question, [Pilo](/ai-assistant) can search the catalog for you.
@@ -139,7 +139,7 @@ art("getting-started", "understanding-database-product-information", "Understand
 - **Actions.** **Get This List** takes you to the packages. **Request a Sample** opens the sample form for this list.
 
 ## At-a-glance facts
-Small cards summarise the list: the data fields, the file formats and the accuracy figure. The accuracy figure is BeigeLeads' own stated figure. It is not an independent audit. Record counts appear only when they are real; very large counts are shown rounded down, for example 1M+.
+Small cards summarise the list: the data fields, the last updated date and the replacement policy. Record counts appear only when they are real; very large counts are shown rounded down, for example 1M+.
 
 ## The sample
 Where a masked sample exists, a table shows a few rows with part of each email and phone number hidden. If there is no sample, the page shows a request panel instead. We never show invented rows.
@@ -164,7 +164,7 @@ Links to similar lists by industry, country or channel.
 
 ## FAQs
 ? Why does a page have no price? || The list is not on sale yet, or it is listed for information. Request a sample or send a custom request.
-? Is the accuracy figure guaranteed? || It is BeigeLeads' stated figure. The published replacement policy is what we commit to if bounces are high. See [refunds and replacements](/help/payments/refunds-and-replacements).`),
+? Do you guarantee an accuracy figure? || No accuracy percentage is published. The published replacement policy is what we commit to if bounces are high. See [refunds and replacements](/help/payments/refunds-and-replacements).`),
 
 art("getting-started", "how-to-contact-beigeleads-support", "How to Contact BeigeLeads Support",
 "The ways to reach the BeigeLeads team, what to include so we can help faster, and what to expect.",
@@ -270,7 +270,7 @@ Most BeigeLeads lists are business-level. A generic address such as info@ belong
 - Compare the file formats: CSV, Excel or TXT.
 
 ## FAQs
-? Are phone numbers verified like emails? || Emails go through our verification checks. Other fields are collected and checked as described on the data sources and verification pages, but we do not state a separate accuracy figure for them.
+? Are phone numbers verified like emails? || Emails go through our verification checks. Other fields are collected and checked as described on the data sources and verification pages, but we do not state an accuracy figure for them.
 ? Can I get extra fields? || Ask for them in a [custom list request](/custom-list).`),
 
 art("b2b-databases", "understanding-database-record-counts", "Understanding Database Record Counts",
@@ -428,13 +428,13 @@ If a delivered file performs worse than the stated policy, follow the [refunds a
 
 art("b2b-databases", "understanding-data-accuracy-and-limitations", "Understanding Data Accuracy and Limitations",
 "An honest look at what accuracy means for business data, what BeigeLeads states, and the limits you should plan for.",
-"accuracy, limitations, bounce, data quality, 95%, outdated, incomplete, expectations",
+"accuracy, limitations, bounce, data quality, outdated, incomplete, expectations",
 "b2b-databases/what-does-verified-business-data-mean,payments/refunds-and-replacements,data-quality/report-data-quality",
 ["Read the replacement policy", "/legal/refund-replacement"],
 `No business database is perfect. Knowing the limits lets you plan campaigns that survive them.
 
 ## What we state
-Product pages show BeigeLeads' own stated accuracy figure. It is our declared target for how we maintain the list. It is not an independent measurement and not a guarantee for every row.
+BeigeLeads does not publish an accuracy percentage. Emails go through SMTP checks, databases are refreshed every 90 days, and the replacement policy covers high bounces. None of this is a guarantee for every row.
 
 ## Why 100% is not possible
 - People change jobs and companies close between refreshes.
@@ -461,7 +461,7 @@ If more than 5% of emails you send from a delivered list bounce, we replace boun
 
 ## FAQs
 ? Does accuracy mean replies? || No. Accuracy is about data. Replies depend on your offer.
-? Who measures accuracy? || BeigeLeads states the figure. Your own bounce report is what a claim is checked against.`),
+? Who measures accuracy? || No independent measurement is published. Your own bounce report is what a claim is checked against.`),
 
 art("b2b-databases", "how-to-request-a-custom-b2b-database", "How to Request a Custom B2B Database",
 "A step-by-step guide to the custom list form, what to enter and what happens after you submit it.",

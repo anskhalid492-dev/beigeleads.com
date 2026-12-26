@@ -136,7 +136,8 @@ describe("glossary store (local D1)", () => {
     const all = (await listAdmin(db, { per: 100 })).rows;
     const r = await bulk(db, all.slice(0, 5).map((x) => x.id), "publish", "t@x");
     expect(r.ok).toBe(true);
-    const cards = await publishedCards(db); expect(cards).toHaveLength(5);
+    const { isListed } = await import("@/lib/seo/recovery/keepers");
+    const cards = await publishedCards(db); expect(cards).toHaveLength(all.slice(0, 5).filter((x) => isListed(`/glossary/${x.slug}`)).length); // the hub shows sitemap terms only (section 208)
     expect(await publishedBySlug(db, all[10].slug)).toBeNull();
     expect((await publishedBySlug(db, all[0].slug))?.term).toBe(all[0].term);
     await run([{ term: "Thin One", content: "tiny content" }]); // thin draft imported (draft allowed)

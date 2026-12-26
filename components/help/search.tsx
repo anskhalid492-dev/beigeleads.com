@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
@@ -85,7 +85,7 @@ export function HelpSearch({ docs, categories }: { docs: SearchDoc[]; categories
                 <ul>
                   {results.map((r, i) => (
                     <li key={r.id} id={`${id}-${i}`} role="option" aria-selected={i === active}>
-                      <Link href={r.href} onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen(false)} className={`block rounded-2xl px-4 py-3 ${i === active ? "bg-forest-100" : "hover:bg-sand-50"}`}>
+                      <Link buyer href={r.href} onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen(false)} className={`block rounded-2xl px-4 py-3 ${i === active ? "bg-forest-100" : "hover:bg-sand-50"}`}>
                         <span className="block text-xs font-bold text-forest-500">{r.categoryName}</span>
                         <span className="block text-base font-semibold text-forest-900"><Mark text={r.title} q={q} /></span>
                         <span className="block text-sm"><Mark text={r.description} q={q} /></span>
@@ -99,8 +99,7 @@ export function HelpSearch({ docs, categories }: { docs: SearchDoc[]; categories
                   <p className="mt-1 text-sm">No article matches &ldquo;{q}&rdquo;{cat ? " in this category" : ""}.</p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2 text-sm font-semibold">
                     <Link href="/contact" className="rounded-full bg-purple-600 px-5 py-2 text-white hover:bg-purple-700">Contact support</Link>
-                    <a href="#topics" onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen(false)} className="rounded-full border border-sand-300 px-5 py-2 text-forest-900 hover:bg-sand-100">Browse all topics</a>
-                    <Link href="/custom-list" className="rounded-full border border-sand-300 px-5 py-2 text-forest-900 hover:bg-sand-100">Request a custom list</Link>
+                                        <Link href="/custom-list" className="rounded-full border border-sand-300 px-5 py-2 text-forest-900 hover:bg-sand-100">Request a custom list</Link>
                   </div>
                 </div>
               )}

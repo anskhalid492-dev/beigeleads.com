@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, BookOpen, ChevronDown, CircleDollarSign, HelpCircle, Sparkles, type LucideIcon } from "lucide-react";
 import { RESOURCE_GROUPS } from "@/lib/resources-nav";
 

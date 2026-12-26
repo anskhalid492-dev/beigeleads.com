@@ -1,6 +1,8 @@
+import { isListed, listedLists } from "@/lib/seo/recovery/keepers";
+import { listsHref } from "@/lib/shop";
 import { poolFor } from "@/lib/taxonomy-products";
 import { Paged } from "@/components/shared/paged";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Check } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -47,7 +49,7 @@ export function TaxLanding({ group, child, country, tax, products: allProducts, 
   const path = `${base}${child ? `/${child.slug}` : ""}${country ? `/${country.slug}` : ""}`;
   const title = country ? `${child?.name ?? group.name} in ${country.name}` : node.name;
   const paragraphs = (node.content ?? "").split(/\n{2,}/).map((x) => x.trim()).filter(Boolean);
-  const kids = group.slug === "industry-databases" ? industryChildren(industries, tax) : group.children;
+  const kids = (group.slug === "industry-databases" ? industryChildren(industries, tax) : group.children).filter((c) => isListed(childHref(group, c)));
   const custom = `/custom-list?categoryText=${encodeURIComponent(title)}`;
   const crumbs = [{ name: "Lists", href: "/lists" }, { name: group.name, href: base }, ...(child ? [{ name: child.name, href: `${base}/${child.slug}` }] : []), ...(country ? [{ name: country.name, href: path }] : [])];
 
@@ -57,7 +59,7 @@ export function TaxLanding({ group, child, country, tax, products: allProducts, 
   const countries = [...new Map(scoped.map((p) => [p.countrySlug, p])).values()];
   const inds = [...new Map(scoped.filter((p) => p.scope !== "city" && p.categorySlug !== "business").map((p) => [p.categorySlug, p])).values()];
   const cities = scoped.filter((p) => p.scope === "city");
-  const others = tax.filter((g) => g.slug !== group.slug && g.published !== false && g.menuVisible !== false);
+  const others = tax.filter((g) => g.slug !== group.slug && g.published !== false && g.menuVisible !== false && isListed(`/lists/${g.slug}`));
   const primary = products.length ? { label: "Browse ready-made databases", href: "#databases" } : { label: "Browse all ready-made lists", href: "/lists#databases" };
   const faqs = nodeFaqs(title, status, compliance);
 
@@ -112,9 +114,9 @@ export function TaxLanding({ group, child, country, tax, products: allProducts, 
         <section className="border-y border-sand-200 bg-sand-100 py-12 sm:py-14"><div className={wrap}>
           <h2 className="display text-[2.1rem] leading-[1.02] text-forest-900 sm:text-[2.9rem]">Narrow It Down</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
-            {countries.length > 0 && <div><h3 className="font-bold text-forest-900">By country</h3><ul className="mt-3 flex flex-wrap gap-2">{countries.map((p) => <li key={p.countrySlug}><Link href={countryHref(p, allProducts)} className="inline-flex items-center gap-2 rounded-full border border-forest-900 bg-white px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50"><Flag code={p.countryCode} />{p.countryName}</Link></li>)}</ul></div>}
+            {countries.length > 0 && <div><h3 className="font-bold text-forest-900">By country</h3><ul className="mt-3 flex flex-wrap gap-2">{countries.map((p) => <li key={p.countrySlug}><Link href={isListed(countryHref(p, allProducts)) ? countryHref(p, allProducts) : listsHref({ countries: [p.countrySlug] })} className="inline-flex items-center gap-2 rounded-full border border-forest-900 bg-white px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50"><Flag code={p.countryCode} />{p.countryName}</Link></li>)}</ul></div>}
             {cities.length > 0 && <div><h3 className="font-bold text-forest-900">By city</h3><ul className="mt-3 flex flex-wrap gap-2">{cities.map((p) => <li key={p.slug}><Link href={`/lists/${p.slug}`} className="inline-flex rounded-full border border-forest-900 bg-white px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50">{p.name.replace(/ Business Email List$/, "")}</Link></li>)}</ul></div>}
-            {inds.length > 0 && <div><h3 className="font-bold text-forest-900">By industry</h3><ul className="mt-3 flex flex-wrap gap-2">{inds.map((p) => <li key={p.categorySlug}><Link href={`/lists/${p.categorySlug}`} className="inline-flex rounded-full border border-forest-900 bg-white px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50">{p.categoryName}</Link></li>)}</ul></div>}
+            {inds.length > 0 && <div><h3 className="font-bold text-forest-900">By industry</h3><ul className="mt-3 flex flex-wrap gap-2">{inds.map((p) => <li key={p.categorySlug}><Link href={isListed(`/lists/${p.categorySlug}`) ? `/lists/${p.categorySlug}` : listsHref({ industries: [p.categorySlug] })} className="inline-flex rounded-full border border-forest-900 bg-white px-4 py-1.5 text-sm font-semibold text-forest-900 hover:bg-forest-900 hover:text-sand-50">{p.categoryName}</Link></li>)}</ul></div>}
           </div>
         </div></section>
       )}
@@ -151,7 +153,7 @@ export function TaxLanding({ group, child, country, tax, products: allProducts, 
       )}
 
       <SolutionFaq name={title} items={faqs} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: child ? child.blurb : group.blurb, url: `https://beigeleads.com${path}`, ...(products.length ? { mainEntity: { "@type": "ItemList", itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `https://beigeleads.com/lists/${p.slug}`, name: p.name })) } } : {}) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: child ? child.blurb : group.blurb, url: `https://beigeleads.com${path}`, ...(listedLists(products).length ? { mainEntity: { "@type": "ItemList", itemListElement: listedLists(products).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `https://beigeleads.com/lists/${p.slug}`, name: p.name })) } } : {}) }} />
     </>
   );
 }

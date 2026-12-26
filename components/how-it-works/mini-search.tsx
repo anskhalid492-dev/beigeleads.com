@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useId, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
 import { customListHref, searchCatalog } from "@/lib/search";
@@ -33,7 +33,7 @@ export function MiniSearch({ examples }: { examples: readonly string[] }) {
           <ul className="space-y-2">
             {res.exact.map((p) => (
               <li key={p.slug}>
-                <Link href={`/lists/${p.slug}`} className="flex items-center justify-between gap-3 rounded-xl border border-forest-100 bg-forest-100/60 px-4 py-3 font-semibold text-forest-900 hover:bg-forest-100">
+                <Link buyer href={`/lists/${p.slug}`} className="flex items-center justify-between gap-3 rounded-xl border border-forest-100 bg-forest-100/60 px-4 py-3 font-semibold text-forest-900 hover:bg-forest-100">
                   <span>{p.title}<span className="block text-xs font-normal">{getCategory(p.categorySlug)?.blurb}</span></span>
                   <ArrowRight className="size-4 shrink-0" aria-hidden />
                 </Link>
@@ -45,14 +45,14 @@ export function MiniSearch({ examples }: { examples: readonly string[] }) {
           <ul className="space-y-2">
             {res.close.map(({ product, note }) => (
               <li key={product.slug} className="rounded-xl border border-sand-300 bg-sand-50 px-4 py-3">
-                <Link href={`/lists/${product.slug}`} className="font-semibold text-forest-900 underline underline-offset-4">{product.title}</Link>
+                <Link buyer href={`/lists/${product.slug}`} className="font-semibold text-forest-900 underline underline-offset-4">{product.title}</Link>
                 <span className="block">{note}</span>
               </li>
             ))}
           </ul>
         )}
         {res && res.exact.length === 0 && res.close.length === 0 && (
-          <p>We couldn&rsquo;t find an exact match. <Link href={customListHref(q)} className="font-semibold text-forest-900 underline underline-offset-4">Build my custom list</Link></p>
+          <p>We couldn&rsquo;t find an exact match. <Link buyer href={customListHref(q)} className="font-semibold text-forest-900 underline underline-offset-4">Build my custom list</Link></p>
         )}
       </div>
     </div>

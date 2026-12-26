@@ -1,6 +1,7 @@
 "use client";
+import { isListed } from "@/lib/seo/recovery/keepers";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useState } from "react";
 import { ArrowRight, Briefcase, Building2, ChevronDown, ChevronLeft, Crown, Home, Mail, MapPin, Network, Phone, Stethoscope, Store, Users, type LucideIcon } from "lucide-react";
 import { LinkedInMark, WhatsApp } from "@/components/lists/tax-icon";
@@ -37,7 +38,9 @@ const COLUMNS: Item[][] = [
 ];
 
 const ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600";
-const visible = (tax: TaxGroup[], i: Item) => i.group === "" || tax.some((g) => g.slug === i.group && g.menuVisible !== false && g.published !== false);
+const visible = (tax: TaxGroup[], i: Item) => isListed(i.href) && (i.group === "" || tax.some((g) => g.slug === i.group && g.menuVisible !== false && g.published !== false));
+/** With fewer than four entries left the menu is a plain link to /lists instead of a near-empty panel. */
+export const LISTS_MENU = COLUMNS.flat().filter((i) => isListed(i.href)).length >= 4;
 
 /** The four ways to browse, shown by the animated intro block. Words and icons move in step (CSS only). */
 const WAYS: { word: string; icon: LucideIcon }[] = [
@@ -115,7 +118,7 @@ export function ListsMobile({ tax, industries, onNavigate }: Props) {
   const [sel, setSel] = useState<Item | null>(null);
   const items = COLUMNS.flat().filter((i) => visible(tax, i));
   const group = sel ? tax.find((g) => g.slug === sel.group) : undefined;
-  const kids: TaxChild[] = !group || !sel ? [] : (group.slug === "industry-databases" ? industryChildren(industries, tax) : group.children).filter((c) => !sel.kids || sel.kids.includes(c.slug));
+  const kids: TaxChild[] = !group || !sel ? [] : (group.slug === "industry-databases" ? industryChildren(industries, tax) : group.children).filter((c) => (!sel.kids || sel.kids.includes(c.slug)) && isListed(childHref(group, c)));
   const row = `flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-[0.95rem] font-medium text-forest-900 hover:bg-sand-100 ${ring}`;
   return (
     <div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/lib/catalog";

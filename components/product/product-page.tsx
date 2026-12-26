@@ -37,7 +37,7 @@ export function productMetadata(slug: string): Metadata {
   };
 }
 
-export function ProductPageView({ slug }: { slug: string }) {
+export function ProductPageView({ slug, path }: { slug: string; path?: string }) {
   const p = getProduct(slug);
   if (!p) notFound();
   const c = getCategory(p.categorySlug);
@@ -63,7 +63,7 @@ export function ProductPageView({ slug }: { slug: string }) {
       <SolutionFaq name={`the ${p.name}`} items={getProductFaqs(p, c, k)} schema={false} />
       <RelatedProducts items={getRelatedProducts(p, 12)} />
       <TopicLinks path={`/lists/${p.slug}`} h1={`${p.name} ${c.name}`} />
-      <ProductSchema slug={p.slug} />
+      <ProductSchema slug={p.slug} path={path} />
     </>
   );
 }

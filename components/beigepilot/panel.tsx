@@ -1,6 +1,6 @@
 "use client";
 // The BeigePilot chat panel (loaded only after the visitor first opens the assistant). State lives here so minimizing keeps the chat.
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, Check, Copy, MoreVertical, RotateCcw, Search, Send, Square, Tag, ThumbsDown, ThumbsUp, Wallet, GitCompare, X, LifeBuoy, ShieldCheck } from "lucide-react";
 import { useCart } from "@/lib/cart/client";
@@ -336,7 +336,7 @@ export function BeigePilotPanel({ cfg, path, open, launch, onClosed }: { cfg: Cf
                   </div>
                 )}
                 {((m.handoff && form === i) || (form === "direct" && i === lastAssistant)) && <HandoffForm path={path} history={msgs} />}
-                {!!m.sources?.length && <p className="text-xs">Sources: {m.sources.map((s, j) => <span key={s.url}>{j > 0 && " · "}<Link href={s.url} className="font-semibold text-purple-700 underline underline-offset-2">{s.title}</Link></span>)}</p>}
+                {!!m.sources?.length && <p className="text-xs">Sources: {m.sources.map((s, j) => <span key={s.url}>{j > 0 && " · "}<Link buyer href={s.url} className="font-semibold text-purple-700 underline underline-offset-2">{s.title}</Link></span>)}</p>}
               </div>
             </div>
           ))}

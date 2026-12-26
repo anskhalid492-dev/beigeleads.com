@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { BENCH_CATEGORIES, benchAlt, benchImage, type BenchRecord } from "@/lib/benchmarks";
 
 /** Blog-style card: featured image, category, title and the first sentence of the summary. */

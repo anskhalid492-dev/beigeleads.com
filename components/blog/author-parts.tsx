@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Button } from "@/components/ui/button";
 import { LINK_KEYS, LINK_LABELS, type AuthorLinks } from "@/lib/blog/authors";
 import { AuthorAvatar } from "./avatar";

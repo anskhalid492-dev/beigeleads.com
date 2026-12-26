@@ -1,9 +1,10 @@
+import { isListed } from "@/lib/seo/recovery/keepers";
 import { BookOpen, BookText, CircleDollarSign, FileCheck2, Gauge, GraduationCap, HelpCircle, Image as ImageIcon, Newspaper, PackageSearch, Route, Sparkles, Users, Bot, Target, type LucideIcon } from "lucide-react";
 
 export type ResourceLink = { name: string; href: string; text: string; icon: LucideIcon };
 
 /** Single source for the header Resources menu and the footer Resources column (same order). */
-export const RESOURCE_GROUPS: { heading: string; links: ResourceLink[] }[] = [
+const ALL_GROUPS: { heading: string; links: ResourceLink[] }[] = [
   {
     heading: "Buy with confidence",
     links: [
@@ -36,4 +37,6 @@ export const RESOURCE_GROUPS: { heading: string; links: ResourceLink[] }[] = [
   },
 ];
 
+/** Pages outside the sitemaps are never linked from the menu or the footer. */
+export const RESOURCE_GROUPS = ALL_GROUPS.map((g) => ({ ...g, links: g.links.filter((l) => isListed(l.href)) }));
 export const RESOURCE_LINKS = RESOURCE_GROUPS.flatMap((g) => g.links);

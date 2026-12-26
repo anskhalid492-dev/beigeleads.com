@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { isListed } from "@/lib/seo/recovery/keepers";
+import Link from "@/components/shared/link";
 import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "./json-ld";
 
@@ -30,7 +31,7 @@ export function Breadcrumbs({ items, wide = false, schema = true, spaced = true 
         data={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
-          itemListElement: all.map((c, i) => ({
+          itemListElement: all.filter((c, i) => i === all.length - 1 || isListed(c.href)).map((c, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: c.name,

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { BundleBuilder } from "@/components/bundles/builder";
 import { BundleCard } from "@/components/bundles/bundle-card";

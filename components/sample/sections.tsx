@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Eye, EyeOff, ListChecks, Mail, ShieldCheck, Table2 } from "lucide-react";
 
 export function Benefits() {

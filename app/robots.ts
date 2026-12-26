@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 // Owner decision (7 Dec 2026): crawling is open to all crawlers, including AI crawlers.
-// Pages still carry the site-wide noindex until launch; crawlers need access to see it.
+// Pruned pages carry noindex (section 208) and must stay crawlable so Google can see it: never block /lists/, /glossary/ or /help/ here.
 // Private areas stay blocked for everyone. A named group replaces the "*" group, so the
 // same disallow list is repeated for each AI crawler.
 const PRIVATE = ["/admin", "/api/", "/checkout", "/download", "/cart", "/review/", "/purchase-request/"];

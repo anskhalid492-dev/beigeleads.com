@@ -1,5 +1,5 @@
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Fragment } from "react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { LEGAL_UPDATED, formatLegalDate, legalDocs, type LegalDoc } from "@/lib/legal/docs";

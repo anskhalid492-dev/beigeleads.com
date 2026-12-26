@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Lock } from "lucide-react";
 
 export type ExplorerSheet = {

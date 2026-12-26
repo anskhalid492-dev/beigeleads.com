@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Package } from "lucide-react";
 import { AddBundleButton } from "./add-bundle-button";
 import { formatUsd } from "@/lib/catalog";

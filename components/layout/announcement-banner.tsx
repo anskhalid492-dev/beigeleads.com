@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useEffect, useState } from "react";
 
 type Banner = { text: string; href: string } | null;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { BadgeCheck, CalendarClock, EyeOff, Mail, ShieldCheck, Wallet, Hourglass, TrendingDown, MailX } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { SolutionFaq } from "@/components/solutions/sections";

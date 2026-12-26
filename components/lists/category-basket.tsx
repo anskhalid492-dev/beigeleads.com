@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { BedDouble, Cpu, HardHat, HeartPulse, House, Landmark, Megaphone, ShoppingBag, Smile, UtensilsCrossed } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { basketSegs, makeBody, settle, step, STEP, type Basket, type Body } from "@/lib/basket-physics";

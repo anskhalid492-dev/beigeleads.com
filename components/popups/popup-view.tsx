@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useEffect, useRef } from "react";
 import { Block, type BlockCtx } from "./blocks";
 import type { Campaign } from "@/lib/popups/types";
@@ -38,14 +38,14 @@ export function PopupView({ c, ctx, href, secondaryHref, onClose, onCta }: Props
   }, [modal, onClose]);
 
   const cta = (
-    <Link href={href(c.cta.href)} onClick={onCta} className="inline-flex min-h-11 items-center justify-center rounded-full bg-purple-600 px-5 text-sm font-bold text-white shadow-sm hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">{c.cta.label}</Link>
+    <Link buyer href={href(c.cta.href)} onClick={onCta} className="inline-flex min-h-11 items-center justify-center rounded-full bg-purple-600 px-5 text-sm font-bold text-white shadow-sm hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">{c.cta.label}</Link>
   );
   if (c.format === "bar") {
     return (
       <div role="region" aria-label={c.headline} className={`${POS.bar} popup-rise border-t border-sand-200 bg-forest-900 px-4 py-3 text-sand-50`}>
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-5 gap-y-2 pr-8 text-sm">
           <p><b>{c.headline}</b> <span className="text-sand-200">{c.body}</span></p>
-          <Link href={href(c.cta.href)} onClick={onCta} className="inline-flex min-h-10 items-center rounded-full bg-purple-600 px-4 font-bold text-white hover:bg-purple-700">{c.cta.label}</Link>
+          <Link buyer href={href(c.cta.href)} onClick={onCta} className="inline-flex min-h-10 items-center rounded-full bg-purple-600 px-4 font-bold text-white hover:bg-purple-700">{c.cta.label}</Link>
         </div>
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full hover:bg-white/10"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
       </div>
@@ -73,7 +73,7 @@ export function PopupView({ c, ctx, href, secondaryHref, onClose, onCta }: Props
         {c.block !== "none" && <div className="mb-5"><Block kind={c.block} ctx={ctx} /></div>}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {cta}
-          {c.secondary && secondaryHref && <Link href={secondaryHref} onClick={onCta} className="text-sm font-semibold text-forest-900 underline underline-offset-4">{c.secondary.label}</Link>}
+          {c.secondary && secondaryHref && <Link buyer href={secondaryHref} onClick={onCta} className="text-sm font-semibold text-forest-900 underline underline-offset-4">{c.secondary.label}</Link>}
           <button type="button" onClick={onClose} className="text-sm text-forest-700 underline underline-offset-4">No thanks</button>
         </div>
       </div>

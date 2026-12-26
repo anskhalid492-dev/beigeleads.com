@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Check, CircleCheck, CircleX, Copy, FileSpreadsheet, FileText, FileType2, Layers, Mail, LockKeyhole, ShieldAlert, ShieldCheck, Sparkles, Trash2, TriangleAlert, UserCheck, Wand2, type LucideIcon } from "lucide-react";
 import type { EvSettings } from "@/lib/ev/settings";
 import { EV_BENEFITS_HERO, EV_FORMATS, EV_PRIVACY, EV_STATUSES, EV_STEPS, EV_WHY } from "@/lib/ev/content";

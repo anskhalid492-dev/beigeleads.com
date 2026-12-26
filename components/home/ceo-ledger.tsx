@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Lock } from "lucide-react";
 import { CEO_COLUMNS, CEO_ROWS } from "@/lib/ceo-sample";
 

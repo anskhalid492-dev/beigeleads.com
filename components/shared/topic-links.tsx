@@ -1,10 +1,11 @@
-import Link from "next/link";
+import { isListed } from "@/lib/seo/recovery/keepers";
+import Link from "@/components/shared/link";
 import { topicLinksFor } from "@/lib/seo/links/clusters";
 
 /** Server-rendered "keep exploring" module: the page's topic hub and the neighbouring topics. Plain crawlable links, no tracking. */
 export function TopicLinks({ path, h1 = "", title = "Keep exploring" }: { path: string; h1?: string; title?: string }) {
   const { own, related } = topicLinksFor(path, h1);
-  const items = [...(own ? [own] : []), ...related];
+  const items = [...(own ? [own] : []), ...related].filter((l) => isListed(l.href));
   if (!items.length) return null;
   return (
     <section aria-labelledby="topic-links-h" className="mx-auto max-w-6xl px-4 py-10">

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowUpRight, MapPin, Search } from "lucide-react";
 import { StateFlag } from "@/components/shared/db-icon";
 import { usState } from "@/lib/us-states";

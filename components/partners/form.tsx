@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import Script from "next/script";
 import { useEffect, useId, useRef, useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";

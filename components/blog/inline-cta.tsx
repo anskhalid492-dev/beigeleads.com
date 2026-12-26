@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Button } from "@/components/ui/button";
 
 export type Cta = { title: string; text: string; label: string; href: string };

@@ -33,14 +33,14 @@ export default async function OurDataPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: "Our Data", url: `${SITE_URL}/our-data`, description: s.seoDescription, isPartOf: { "@type": "WebSite", url: SITE_URL } }} />
       <div className="bg-sand-50"><Breadcrumbs wide items={[{ name: "Our Data", href: "/our-data" }]} /></div>
       <Hero s={s} />
-      <Stats s={s} f={f} />
+      <Stats f={f} />
       <Inside />
       <Coverage f={f} />
       <Industries />
       <Roles />
       <Sourcing />
       <Verification />
-      <Accuracy s={s} />
+      <Accuracy />
       <Freshness />
       <Delivery />
       <Privacy />

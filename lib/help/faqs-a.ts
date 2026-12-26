@@ -445,7 +445,7 @@ export const faqsA: Record<string, FaqPairs> = {
     ["Can I check an older file before sending?", "Yes. Use our [verification service](/email-list-verification)."],
   ],
   "b2b-databases/understanding-data-accuracy-and-limitations": [
-    ["Is the stated accuracy guaranteed for every row?", "No. It is our declared target for how we maintain the list. It is not an independent measurement."],
+    ["Is every row guaranteed to be accurate?", "No. We publish no accuracy percentage. If more than 5% of the emails bounce, the replacement policy applies."],
     ["Why is 100% not possible?", "People change jobs, companies close, some mail servers accept every address and public sources contain errors."],
     ["What do you commit to?", "If more than 5% of emails you send bounce, we replace them or refund in proportion. Claim within 30 days with the bounce report."],
     ["What is not covered?", "Bounces caused by sending from a blocked or brand-new domain."],

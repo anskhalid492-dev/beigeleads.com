@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { isListed } from "@/lib/seo/recovery/keepers";
+import Link from "@/components/shared/link";
 import { FooterCta } from "./footer-cta";
 import { BottomFooter } from "./bottom-footer";
 import { RESOURCE_LINKS } from "@/lib/resources-nav";
@@ -13,7 +14,7 @@ type Column = { title: string; links?: readonly Link_[]; groups?: readonly { hea
 // Legal pages are drafts until written and lawyer-reviewed (CLAUDE.md section 10).
 const compareLabel = (name: string) => (name === "subscription tools" ? "Subscription Tools" : name);
 
-const columns: Column[] = [
+const allColumns: Column[] = [
   {
     title: "Company",
     links: [
@@ -69,6 +70,9 @@ const columns: Column[] = [
     ],
   },
 ];
+
+/** Pages outside the sitemaps are never linked from the footer (section 208). */
+const columns: Column[] = allColumns.map((c) => ({ ...c, links: c.links?.filter(([, href]) => isListed(href)) }));
 
 const linkCls = "font-normal text-sand-200 transition-colors hover:text-sand-50 hover:underline underline-offset-4";
 

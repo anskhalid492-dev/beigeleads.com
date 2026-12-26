@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import type { Cta } from "./inline-cta";
 
 /** Quiet card under the table of contents: one relevant next step, no urgency, no numbers. */

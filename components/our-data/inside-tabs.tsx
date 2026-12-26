@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useId, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { FIELD_CATALOG, FIELD_GROUPS, type FieldGroup } from "@/lib/product-fields";

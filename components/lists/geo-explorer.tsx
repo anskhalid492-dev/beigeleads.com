@@ -1,6 +1,8 @@
 "use client";
+import { isListed } from "@/lib/seo/recovery/keepers";
+import { listsHref } from "@/lib/shop";
 import { ChevronRight, MapPin } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useMemo, useState } from "react";
 import { Flag, StateFlag } from "@/components/shared/db-icon";
 import { usState } from "@/lib/us-states";
@@ -25,7 +27,10 @@ export function GeoExplorer({ tree, industries, productCats, countryProducts = {
 
   const placeCats = ct ? ct.cats : r ? r.cats : c ? [...new Set([...(productCats[c.slug] ?? []), ...c.regions.flatMap((x) => x.cats), ...c.cities.flatMap((x) => x.cats)])] : [];
   const base = c ? `/lists` : "";
-  const hrefFor = (cat: string) => `${base}/${cat}/${c!.slug}${r ? `/${r.slug}` : ""}${ct ? `/${ct.slug}` : ""}`;
+  const hrefFor = (cat: string) => {
+    const page = `${base}/${cat}/${c!.slug}${r ? `/${r.slug}` : ""}${ct ? `/${ct.slug}` : ""}`;
+    return isListed(page) ? page : `${listsHref({ industries: [cat], countries: [c!.slug], state: r?.slug ?? "", city: ct?.slug ?? "" })}#databases`; // pages outside the sitemaps open the filtered catalog instead
+  };
   const cityRegionless = c?.cities.filter((x) => !x.regionSlug) ?? [];
   const cityList = r ? c!.cities.filter((x) => x.regionSlug === r.slug) : [];
 
@@ -57,7 +62,7 @@ export function GeoExplorer({ tree, industries, productCats, countryProducts = {
             <>
               <p className="mb-3 text-sm font-bold text-forest-900">{r ? `Cities in ${r.name}` : c.regions.length ? "States and regions" : "Cities"}</p>
               {!r && c.regions.length === 0 && cityRegionless.length === 0 ? (
-                <div className="rounded-2xl bg-sand-100 p-5 text-sm"><p className="font-semibold text-forest-900">No states or cities are recorded for {c.name} yet.</p><p className="mt-1">{placeCats.length ? "You can still open the country pages on the right." : "No ready-made database exists for this country yet. Tell us what you need."}</p>{!placeCats.length && <Link className="mt-3 inline-flex font-semibold underline" href={`/custom-list?country=other&countryText=${encodeURIComponent(c.name)}`}>Request a {c.name} list</Link>}</div>
+                <div className="rounded-2xl bg-sand-100 p-5 text-sm"><p className="font-semibold text-forest-900">No states or cities are recorded for {c.name} yet.</p><p className="mt-1">{placeCats.length ? "You can still open the country pages on the right." : "No ready-made database exists for this country yet. Tell us what you need."}</p>{!placeCats.length && <Link buyer className="mt-3 inline-flex font-semibold underline" href={`/custom-list?country=other&countryText=${encodeURIComponent(c.name)}`}>Request a {c.name} list</Link>}</div>
               ) : (
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {(r ? cityList : c.regions).filter((x) => match(x.name)).map((x) => <li key={x.slug}><button type="button" className={tile} onClick={() => { setFind(""); if (r) setCity(x.slug); else setRegion(x.slug); }}><span className="flex items-center gap-2">{!r && c.slug === "united-states" && usState(x.name) ? <StateFlag name={x.name} className="h-4 w-6" /> : <MapPin className="size-4 text-forest-500" aria-hidden />}{x.name}</span><ChevronRight className="size-4" aria-hidden /></button></li>)}
@@ -73,9 +78,9 @@ export function GeoExplorer({ tree, industries, productCats, countryProducts = {
             <><p className="display text-2xl">Pick a country to begin.</p><p className="mt-2 text-sm text-sand-200">Only places where we have recorded real inventory are listed. Anything else is a custom list request.</p></>
           ) : (placeCats.length || (!r && (countryProducts[c.slug] ?? []).length)) ? (
             <><p className="display text-2xl">{ct?.name ?? r?.name ?? c.name}</p><p className="mt-1 text-sm text-sand-200">Open the page for an industry</p>
-              <ul className="mt-4 space-y-2">{!r && (countryProducts[c.slug] ?? []).slice(0, 12).map((p) => <li key={p.slug}><Link href={`/lists/${p.slug}`} className="flex items-center justify-between rounded-xl bg-forest-700/70 px-4 py-3 text-sm font-semibold hover:bg-forest-700">{p.name}<ChevronRight className="size-4" aria-hidden /></Link></li>)}{placeCats.map((cat) => <li key={cat}><Link href={hrefFor(cat)} className="flex items-center justify-between rounded-xl bg-forest-700/70 px-4 py-3 text-sm font-semibold hover:bg-forest-700">{name.get(cat) ?? cat} in {ct?.name ?? r?.name ?? c.name}<ChevronRight className="size-4" aria-hidden /></Link></li>)}</ul></>
+              <ul className="mt-4 space-y-2">{!r && (countryProducts[c.slug] ?? []).slice(0, 12).map((p) => <li key={p.slug}><Link buyer href={`/lists/${p.slug}`} className="flex items-center justify-between rounded-xl bg-forest-700/70 px-4 py-3 text-sm font-semibold hover:bg-forest-700">{p.name}<ChevronRight className="size-4" aria-hidden /></Link></li>)}{placeCats.map((cat) => <li key={cat}><Link buyer href={hrefFor(cat)} className="flex items-center justify-between rounded-xl bg-forest-700/70 px-4 py-3 text-sm font-semibold hover:bg-forest-700">{name.get(cat) ?? cat} in {ct?.name ?? r?.name ?? c.name}<ChevronRight className="size-4" aria-hidden /></Link></li>)}</ul></>
           ) : (
-            <><p className="display text-2xl">Nothing recorded here yet.</p><p className="mt-2 text-sm text-sand-200">We do not list a place as a database until real records exist for it.</p><Link href={`/custom-list?country=other&countryText=${encodeURIComponent(c.name)}${r ? `&region=${encodeURIComponent(r.name)}` : ""}`} className="mt-4 inline-flex font-semibold underline">Build My Custom List</Link></>
+            <><p className="display text-2xl">Nothing recorded here yet.</p><p className="mt-2 text-sm text-sand-200">We do not list a place as a database until real records exist for it.</p><Link buyer href={`/custom-list?country=other&countryText=${encodeURIComponent(c.name)}${r ? `&region=${encodeURIComponent(r.name)}` : ""}`} className="mt-4 inline-flex font-semibold underline">Build My Custom List</Link></>
           )}
         </div>
       </div>

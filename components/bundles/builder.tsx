@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Check, Plus, Search, ShoppingCart, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { VolumeLadder } from "@/components/cart/volume-ladder";
@@ -111,7 +111,7 @@ export function BundleBuilder({ countries, categories }: { countries: Facet[]; c
               const cur = chosen(p);
               return (
                 <li key={p.slug} className={`rounded-2xl border bg-white p-4 transition-colors ${on ? "border-forest-900 shadow-[inset_0_0_0_1px_#0F2A1D]" : "border-sand-200"}`}>
-                  <h3 className="font-bold leading-snug text-forest-900"><Link href={`/lists/${p.slug}`} className="hover:underline focus-visible:outline-2 focus-visible:outline-purple-600">{p.name}</Link></h3>
+                  <h3 className="font-bold leading-snug text-forest-900"><Link buyer href={`/lists/${p.slug}`} className="hover:underline focus-visible:outline-2 focus-visible:outline-purple-600">{p.name}</Link></h3>
                   <p className="mt-1 flex items-center gap-1.5 text-xs">{p.countryCode && <Flag code={p.countryCode} className="h-3 w-4" />}{p.categoryName}{p.coverage ? ` · ${p.coverage}` : ""}</p>
                   <fieldset className="mt-3">
                     <legend className="sr-only">Package for {p.name}</legend>

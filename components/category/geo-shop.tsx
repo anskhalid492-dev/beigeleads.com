@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { isListed, listedLists } from "@/lib/seo/recovery/keepers";
+import Link from "@/components/shared/link";
 import { Check, FileSpreadsheet, MapPin } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -90,7 +91,7 @@ export function GeoShopPage({ country, products, view = "main" }: { country: { s
           <h2 className="display text-[2.1rem] leading-[1.02] text-forest-900 sm:text-[2.9rem]">{k} Business Email Lists by City</h2>
           <p className="mt-3 max-w-[60ch]">Every city database has its own page with a masked sample and packages.</p>
           <div className="mt-8"><CityCollection items={cities} countryName={k} /></div>
-          {view === "main" && <p className="mt-6 text-sm"><Link className="font-semibold text-forest-900 underline decoration-purple-600 decoration-2 underline-offset-4" href={`${path}/cities`}>Open the city collection on its own page</Link></p>}
+          {view === "main" && isListed(`${path}/cities`) && <p className="mt-6 text-sm"><Link className="font-semibold text-forest-900 underline decoration-purple-600 decoration-2 underline-offset-4" href={`${path}/cities`}>Open the city collection on its own page</Link></p>}
         </div></section>
       )}
 
@@ -106,7 +107,7 @@ export function GeoShopPage({ country, products, view = "main" }: { country: { s
           <SolutionFaq name={`${k} Business Lists`} items={faqs(k, !!full)} />
         </>
       )}
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: `${k} Business Email Lists`, url: `https://beigeleads.com${path}`, mainEntity: { "@type": "ItemList", itemListElement: [...(full ? [full] : []), ...cityProducts].map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `https://beigeleads.com/lists/${p.slug}`, name: p.name })) } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: `${k} Business Email Lists`, url: `https://beigeleads.com${path}`, mainEntity: { "@type": "ItemList", itemListElement: listedLists([...(full ? [full] : []), ...cityProducts]).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `https://beigeleads.com/lists/${p.slug}`, name: p.name })) } }} />
     </>
   );
 }

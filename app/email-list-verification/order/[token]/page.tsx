@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { publicOrder } from "@/lib/ev/customer";
 import { loadEvSettings } from "@/lib/ev/settings";

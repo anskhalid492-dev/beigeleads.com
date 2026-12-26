@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { BadgeCheck, Briefcase, Check, Crosshair, Megaphone, RefreshCw, Repeat, Search, ShieldCheck, Target, Users, Wallet, Eye, Wrench } from "lucide-react";
 import { h2, wrap } from "@/components/category/parts";
 

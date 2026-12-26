@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { KINDS, catHref as catHrefOf, type Kind } from "@/lib/blog/kind";
 import type { PublicCard } from "@/lib/blog/posts";
 import { AuthorAvatar } from "./avatar";

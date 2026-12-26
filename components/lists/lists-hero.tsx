@@ -1,6 +1,6 @@
 "use client";
 import { Search } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState, useEffect } from "react";
 import { CategoryBasket } from "@/components/lists/category-basket";

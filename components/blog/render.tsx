@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import type { ReactNode } from "react";
 import { headingsOf, type DocNode, type Mark } from "@/lib/blog/doc";
 

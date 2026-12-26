@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { linkFaqAnswer } from "@/lib/faq-links";
 
 /** FAQ answer text with internal links added by `lib/faq-links.ts`. Plain text in, links out. */

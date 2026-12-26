@@ -1,24 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Database, Layers3, MapPinned, ShieldCheck, CalendarCheck2 } from "lucide-react";
 import type { Country, Product } from "@/lib/catalog";
 import { fmtDate, fmtNum } from "./meta";
-
-function Ring({ pct }: { pct: number }) {
-  const r = 42;
-  const c = 2 * Math.PI * r;
-  return (
-    <svg viewBox="0 0 100 100" className="size-28" role="img" aria-label={`${pct} percent`}>
-      <circle cx="50" cy="50" r={r} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="8" />
-      <circle
-        cx="50" cy="50" r={r} fill="none" stroke="var(--color-forest-300)" strokeWidth="8" strokeLinecap="round"
-        strokeDasharray={`${(pct / 100) * c} ${c}`} transform="rotate(-90 50 50)"
-      />
-      <text x="50" y="57" textAnchor="middle" fontSize="22" fontWeight="800" fill="var(--color-sand-50)" style={{ fontStretch: "75%" }}>
-        {pct}%
-      </text>
-    </svg>
-  );
-}
 
 /** Only stats that exist in the product data are drawn (no phone/website counts yet). */
 export function ProductStats({ product, country, cityCount: _cityCount }: { product: Product; country: Country; cityCount: number }) {
@@ -48,15 +31,12 @@ export function ProductStats({ product, country, cityCount: _cityCount }: { prod
                 <p className="display mt-5 text-4xl text-sand-50">Count shown once confirmed</p>
               </div>
             )}
-            {product.accuracyPct !== null && (
               <div className="flex items-center gap-5 border-t border-white/10 pt-6">
-                <Ring pct={product.accuracyPct} />
                 <div>
-                  <p className="flex items-center gap-2 text-lg font-semibold text-sand-50"><ShieldCheck className="size-5 text-forest-300" aria-hidden /> Accuracy</p>
-                  <p className="mt-1 text-sm">95% accurate. If more than 5% of emails bounce, we replace them or refund proportionally. See the <Link href="/legal/refund-replacement" className="font-semibold text-sand-50 underline underline-offset-2">refund policy</Link>.</p>
+                  <p className="flex items-center gap-2 text-lg font-semibold text-sand-50"><ShieldCheck className="size-5 text-forest-300" aria-hidden /> Replacement policy</p>
+                  <p className="mt-1 text-sm">Emails go through SMTP checks. If more than 5% of emails bounce, we replace them or refund proportionally. See the <Link href="/legal/refund-replacement" className="font-semibold text-sand-50 underline underline-offset-2">refund policy</Link>.</p>
                 </div>
               </div>
-            )}
           </div>
           <ul className="divide-y divide-white/10 border-t border-white/10 lg:border-l lg:border-t-0">
             {rows.map(({ icon: Icon, k, v }) => (

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Download, Package, Search, Table2, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 

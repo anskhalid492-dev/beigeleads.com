@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { CartCheckout } from "@/components/cart/checkout-form";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { OPTIONS } from "@/lib/payments/options";

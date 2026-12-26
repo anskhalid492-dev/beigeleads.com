@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight } from "lucide-react";
 import { PRICE_PER_VERIFIED_CONTACT_USD } from "@/lib/creators/config";
 import { DATABASE_STATEMENT, DIMENSIONS, EXAMPLE_QUANTITIES, RESPONSE_HOURS, STEPS } from "@/lib/creators/content";

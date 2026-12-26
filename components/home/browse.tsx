@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight } from "lucide-react";
 import { Flag, IndustryIcon } from "@/components/shared/db-icon";
 import { listsHref } from "@/lib/shop";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PARTNER_HIGHLIGHTS, PARTNER_STEPS, PARTNER_TERMS } from "@/lib/partners/content";

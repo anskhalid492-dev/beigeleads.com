@@ -1,3 +1,4 @@
+import { isListed } from "@/lib/seo/recovery/keepers";
 // The ten labels that drop into the /lists hero basket. A label links ONLY to a page that exists:
 // a catalog industry page, or a published industry-databases subcategory. Anything else stays a plain label.
 import { getChild, getGroup, type TaxGroup } from "@/lib/taxonomy";
@@ -24,6 +25,6 @@ export function basketLabels(industries: { slug: string }[], tax: TaxGroup[]): B
     let href: string | null = null;
     if (i.industry && industries.some((x) => x.slug === i.industry)) href = `/lists/${i.industry}`;
     else if (i.tax && g && g.published !== false) { const c = getChild(g, i.tax); if (c && c.published !== false) href = `/lists/${g.slug}/${c.slug}`; }
-    return { name: i.name, icon: i.icon, href };
+    return { name: i.name, icon: i.icon, href: href && isListed(href) ? href : null };
   });
 }

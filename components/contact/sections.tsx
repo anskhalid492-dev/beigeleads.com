@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ClipboardList, CreditCard, LifeBuoy, Mail, MessageSquareText, ShieldCheck, Waypoints } from "lucide-react";
 import { Button } from "@/components/ui/button";
 

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useState, type ReactNode } from "react";
 import { openPilo } from "@/components/beigepilot/open";
 

@@ -9,7 +9,7 @@ import { PackageDemo } from "@/components/how-it-works/package-demo";
 import { CheckoutIllustration, DeliveryEmail, Step } from "@/components/how-it-works/journey";
 import { Benefits, FinalCta, Head, HowFaq, PurchaseModels, ReadyVsCustom, TrustSection, VerificationPipeline } from "@/components/how-it-works/sections";
 import { hydrateCatalog } from "@/lib/catalog-db";
-import { sampleRowsOf, getCategories, getCountry, getProducts } from "@/lib/catalog";
+import { sampleRowsOf, getCategories, getCountry, getListedProducts } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/site";
 
 import { fitMeta } from "@/lib/seo/fit";
@@ -25,7 +25,7 @@ const metadataRaw: Metadata = {
 export default async function HowItWorksPage() {
   await hydrateCatalog();
   const cats = getCategories();
-  const products = getProducts();
+  const products = getListedProducts();
   const first = products[0];
 
   // Example searches come from the real catalog.

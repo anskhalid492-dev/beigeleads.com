@@ -1,6 +1,6 @@
 "use client";
 import { ArrowUpRight, Building2, Globe2, Search } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useEffect, useState } from "react";
 import { DbBadge } from "@/components/shared/db-icon";
 import type { GeoTree } from "@/lib/shop";
@@ -83,7 +83,7 @@ export function ListsDirectory({ industries, tree, industryCountries, niches, pr
           </div>
 
           <div id="panel-locations" role="tabpanel" aria-labelledby="tab-locations" hidden={tab !== "locations"}>
-            <p className="mb-5 max-w-2xl text-sm">Only places where we have recorded real inventory are listed. Each page is a view of the national list for that industry.</p>
+            <p className="mb-5 max-w-2xl text-sm">Only places where we have recorded real inventory are listed. Pick a place to see the lists that cover it.</p>
             <GeoExplorer tree={tree} industries={industries} productCats={productCats} countryProducts={countryProducts} />
           </div>
         </div>

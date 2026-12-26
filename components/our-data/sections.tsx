@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { isListed } from "@/lib/seo/recovery/keepers";
+import Link from "@/components/shared/link";
 import { ArrowRight, BadgeCheck, Briefcase, CalendarClock, Check, CircleCheck, ClipboardCheck, Database, FileSpreadsheet, FileText, FileType, Fingerprint, Globe2, HeartPulse, Home, Inbox, KeyRound, Layers, Mail, MailCheck, Phone, Scale, Search, ShieldCheck, Sparkles, Store, Tags, Trash2, UserRoundSearch, UserX, Workflow, X, type LucideIcon } from "lucide-react";
 import { Flag } from "@/components/shared/db-icon";
 import { fmtDate } from "@/components/product/meta";
@@ -70,12 +71,10 @@ export function Hero({ s }: { s: OurDataSettings }) {
 }
 
 /** The four statistic cards, placed under the hero. Only real or approved-with-evidence figures. */
-export function Stats({ s, f }: { s: OurDataSettings; f: OurDataFacts }) {
-  const records = approvedValue(s, "records");
-  const accuracy = approvedValue(s, "accuracy");
+export function Stats({ f }: { f: OurDataFacts }) {
   const cards: { icon: LucideIcon; label: string; big: string; note: string }[] = [
-    { icon: Database, label: "Database Size", big: `${records ?? "8B+"} records`, note: "BeigeLeads owns a database of 8B+ business records. Every list page shows its own record count and last-updated date." },
-    { icon: BadgeCheck, label: "Data Accuracy", big: accuracy ?? "5% bounce replacement", note: accuracy ? "Measured accuracy, see our method." : "If more than 5% of emails in a delivered list bounce, we replace them." },
+    { icon: Database, label: "Record Counts", big: "Shown per list", note: "Every list page shows its own record count and last-updated date." },
+    { icon: BadgeCheck, label: "Replacement Policy", big: "5% bounce replacement", note: "If more than 5% of emails in a delivered list bounce, we replace them." },
     { icon: Globe2, label: "Global Coverage", big: "200+ countries", note: "Business data available worldwide, with ready-made databases for many of them." },
     { icon: CalendarClock, label: "Data Freshness", big: "Every 90 days", note: f.newestUpdate ? `Databases are refreshed on this cycle. Newest list update: ${fmtDate(f.newestUpdate)}.` : "Databases are refreshed on this cycle." },
   ];
@@ -154,7 +153,7 @@ export function Industries() {
   return (
     <section className="bg-sand-50 py-20 lg:py-24" id="industries" aria-labelledby="industries-h">
       <div className={wrap}>
-        <Head id="industries-h" title="Industries We Cover" text="Start from the kind of business or contact you sell to. Each card opens that category with its ready-made databases." />
+        <Head id="industries-h" title="Industries We Cover" text="Start from the kind of business or contact you sell to." />
         <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((i) => (
             <li key={i.t}>
@@ -162,7 +161,7 @@ export function Industries() {
                 <span className="grid size-12 place-items-center rounded-xl bg-forest-900 text-sand-50 transition-colors group-hover:bg-purple-600"><i.icon className="size-6" aria-hidden /></span>
                 <h3 className="display mt-5 text-2xl text-forest-900">{i.t}</h3>
                 <p className="mt-2 grow text-forest-700">{i.d}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-forest-900">Browse {i.t.toLowerCase()} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                {isListed(i.href) && <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-forest-900">Browse {i.t.toLowerCase()} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>}
               </Link>
             </li>
           ))}
@@ -296,8 +295,7 @@ export function Verification() {
 }
 
 /** Accuracy: what is promised, what is not, and how a replacement claim works. */
-export function Accuracy({ s }: { s: OurDataSettings }) {
-  const a = approvedValue(s, "accuracy");
+export function Accuracy() {
   const claim: [string, string][] = [["Tell us", "Send the bounce report for the delivered list within the 30-day claim window."], ["We check", "We review the bounces against the list we delivered."], ["Replace or refund", "Bounced emails are replaced, or you get a proportional refund in crypto."], ["Back to 95%", "The list is restored to 95% verified."]];
   return (
     <section className="bg-sand-100 py-20 lg:py-24" id="accuracy" aria-labelledby="accuracy-h">
@@ -320,9 +318,8 @@ export function Accuracy({ s }: { s: OurDataSettings }) {
             </div>
             <div className="rounded-2xl border border-sand-200 bg-white p-6">
               <h3 className="display flex items-center gap-2 text-xl text-forest-900"><Fingerprint className="size-5 text-forest-500" aria-hidden />What it is not</h3>
-              <p className="mt-2 text-forest-700">Accuracy figures on list pages are BeigeLeads&rsquo; clear promise, but BeigeLeads doesn&rsquo;t promise replies or sales.</p>
+              <p className="mt-2 text-forest-700">BeigeLeads publishes no accuracy percentage and doesn&rsquo;t promise replies or sales.</p>
             </div>
-            {a && <div className="rounded-2xl border border-sand-200 bg-white p-6"><h3 className="display flex items-center gap-2 text-xl text-forest-900"><BadgeCheck className="size-5 text-forest-500" aria-hidden />Measured accuracy: {a}</h3><p className="mt-2 text-forest-700">{s.claims.accuracy.evidence}{s.claims.accuracy.evidenceUrl && <> <Link href={s.claims.accuracy.evidenceUrl} className={link}>Method</Link></>}</p></div>}
           </div>
         </div>
         <ol className="mt-5 grid gap-4 md:grid-cols-4">

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 
 type Cat = { id: number | string; slug: string; name: string; posts?: number };
 

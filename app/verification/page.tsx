@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import {
   ArrowRight, CalendarClock, Copy, Eraser, EyeOff, Layers, MailCheck, MapPin, Network, Scale, ShieldCheck, Sparkles, Tags, Trash2, Wand2,
 } from "lucide-react";

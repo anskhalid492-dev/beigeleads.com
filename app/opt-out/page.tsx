@@ -1,6 +1,6 @@
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ApiForm } from "@/components/forms/api-form";
 import { FormPage } from "@/components/shared/form-page";
 

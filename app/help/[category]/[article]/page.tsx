@@ -1,6 +1,6 @@
 import { SITE_EMAIL, SITE_MAILTO } from "@/lib/site-contact";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
@@ -74,7 +74,7 @@ export default async function HelpArticlePage(props: PageProps<"/help/[category]
             {a.cta && !isPolicy && (
               <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-forest-900 p-6">
                 <p className="max-w-sm text-lg font-semibold text-sand-50">Ready to take the next step?</p>
-                <Link href={a.cta.href} className="inline-flex h-11 items-center gap-2 rounded-full bg-purple-600 px-6 font-semibold text-white hover:bg-purple-700">{a.cta.label} <ArrowRight className="size-4" aria-hidden /></Link>
+                <Link buyer href={a.cta.href} className="inline-flex h-11 items-center gap-2 rounded-full bg-purple-600 px-6 font-semibold text-white hover:bg-purple-700">{a.cta.label} <ArrowRight className="size-4" aria-hidden /></Link>
               </div>
             )}
 
@@ -85,7 +85,7 @@ export default async function HelpArticlePage(props: PageProps<"/help/[category]
               <section className="mt-10 xl:hidden" aria-labelledby="rel">
                 <h2 id="rel" className="display text-3xl text-forest-900">Related articles</h2>
                 <ul className="mt-4 divide-y divide-sand-200 rounded-2xl border border-sand-200 bg-white">
-                  {related.map((r) => <li key={r.slug}><Link href={articleHref(r)} className="flex items-center justify-between gap-4 px-5 py-4 font-semibold text-forest-900 hover:bg-sand-50">{r.title}<ArrowRight className="size-4 shrink-0" aria-hidden /></Link></li>)}
+                  {related.map((r) => <li key={r.slug}><Link buyer href={articleHref(r)} className="flex items-center justify-between gap-4 px-5 py-4 font-semibold text-forest-900 hover:bg-sand-50">{r.title}<ArrowRight className="size-4 shrink-0" aria-hidden /></Link></li>)}
                 </ul>
               </section>
             )}
@@ -103,7 +103,7 @@ export default async function HelpArticlePage(props: PageProps<"/help/[category]
               {related.length > 0 && (
                 <div>
                   <p className="text-sm font-bold text-forest-900">Related articles</p>
-                  <ul className="mt-3 space-y-2 text-sm">{related.map((r) => <li key={r.slug}><Link href={articleHref(r)} className="underline-offset-4 hover:text-forest-900 hover:underline">{r.title}</Link></li>)}</ul>
+                  <ul className="mt-3 space-y-2 text-sm">{related.map((r) => <li key={r.slug}><Link buyer href={articleHref(r)} className="underline-offset-4 hover:text-forest-900 hover:underline">{r.title}</Link></li>)}</ul>
                 </div>
               )}
               <div className="text-sm">

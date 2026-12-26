@@ -1,5 +1,5 @@
 import { questionHeading } from "@/lib/glossary/clean";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, ArrowUpRight, BookOpen, Lightbulb } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { JsonLd } from "@/components/shared/json-ld";

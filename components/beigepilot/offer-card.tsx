@@ -1,7 +1,7 @@
 "use client";
 // "Special BeigePilot Offer" card. The percentage comes from the server; "Apply My Discount" asks the server again and shows success only
 // after it confirms. There is no countdown and no scarcity: only the real validity time.
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useState } from "react";
 import { Check, Sparkles, TriangleAlert } from "lucide-react";
 import { useCart } from "@/lib/cart/client";

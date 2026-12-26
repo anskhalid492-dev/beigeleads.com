@@ -1,3 +1,4 @@
+import { gridLists, isListed } from "@/lib/seo/recovery/keepers";
 import { hydrateCatalog } from "@/lib/catalog-db";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -48,16 +49,16 @@ export default async function CategoryPage(props: PageProps<"/lists/[category]">
   if (found && found.slug !== category) permanentRedirect(`/lists/${found.slug}`); // old slug of a renamed product
   if (found) return <ProductPageView slug={category} />;
   const flat = countryFromFlat(category);
-  if (flat) return <GeoShopPage country={flat} products={(await loadListsData()).products} />;
+  if (flat) return <GeoShopPage country={flat} products={gridLists((await loadListsData()).products)} />;
   const tax = await resolveTax(category);
-  if (tax) return <TaxonomyPage {...tax} products={(await loadListsData()).products} industries={taxIndustries()} />;
-  if (category === LOCAL_SLUG) return <LocalBusinessesPage products={(await loadListsData()).products.filter((x) => x.categorySlug === LOCAL_SLUG)} />;
+  if (tax) return <TaxonomyPage {...tax} products={gridLists((await loadListsData()).products)} industries={taxIndustries()} />;
+  if (category === LOCAL_SLUG) return <LocalBusinessesPage products={gridLists((await loadListsData()).products.filter((x) => x.categorySlug === LOCAL_SLUG))} />;
   const c = getCategory(category);
   if (!c) notFound();
   if (c.imported) {
     const rows = (await loadListsData()).products.filter((p) => p.categorySlug === c.slug || !!p.extraCats?.includes(c.slug));
     if (!rows.length) notFound();
-    return <ImportedCategoryPage c={c} products={rows} />;
+    return <ImportedCategoryPage c={c} products={gridLists(rows)} />;
   }
 
   const countries = getCountries();
@@ -80,7 +81,7 @@ export default async function CategoryPage(props: PageProps<"/lists/[category]">
   // Every industry uses the shopping landing page.
   const rows = (await loadListsData()).products.filter((p) => p.categorySlug === c.slug || !!p.extraCats?.includes(c.slug));
   if (!rows.length) notFound(); // every list of this industry was filed elsewhere (e.g. Local Businesses Database)
-  return <IndustryPage c={c} products={rows} geo={geo.map((g) => ({ name: g.k.name, regions: g.regions, cities: g.cities }))} />;
+  return <IndustryPage c={c} products={gridLists(rows)} geo={geo.map((g) => ({ name: g.k.name, regions: g.regions.filter((x) => isListed(x.href)), cities: g.cities.filter((x) => isListed(x.href)) }))} />;
 }
 
 export async function generateMetadata(...args: Parameters<typeof generateMetadataRaw>) { return fitMeta(await generateMetadataRaw(...args)); }

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useState, useSyncExternalStore } from "react";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 

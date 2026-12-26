@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, Check } from "lucide-react";
 import { BrandLogo } from "@/components/shared/brand-logo";
 

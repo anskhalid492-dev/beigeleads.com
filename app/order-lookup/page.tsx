@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowRight, Mail, ShieldCheck, Hash } from "lucide-react";
 import { OrderLookupForm } from "@/components/orders/lookup-form";
 import { SolutionFaq } from "@/components/solutions/sections";

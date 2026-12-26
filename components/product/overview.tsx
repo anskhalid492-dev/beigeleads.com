@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { isListed } from "@/lib/seo/recovery/keepers";
+import { listsHref } from "@/lib/shop";
+import Link from "@/components/shared/link";
 import type { Category, Country, Product } from "@/lib/catalog";
 import { productOverview } from "@/lib/product-seo";
 
@@ -22,7 +24,7 @@ export function ProductOverview({ product, category, country }: { product: Produ
           </p>
           <p>
             Looking for a different place or size? Browse all{" "}
-            <Link href={`/lists/${category.slug}`} className={link}>{category.name.toLowerCase()} lists</Link> or{" "}
+            <Link href={isListed(`/lists/${category.slug}`) ? `/lists/${category.slug}` : listsHref({ industries: [category.slug] })} className={link}>{category.name.toLowerCase()} lists</Link> or{" "}
             <Link href="/custom-list" className={link}>build a custom {o.s} list</Link>.
           </p>
         </div>

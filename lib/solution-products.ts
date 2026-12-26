@@ -1,4 +1,5 @@
-import { getProduct, getProducts, type Product } from "@/lib/catalog";
+import { listedLists } from "@/lib/seo/recovery/keepers";
+import { getListedProducts, getProduct, type Product } from "@/lib/catalog";
 import { isRealProduct } from "@/lib/cart/model";
 import type { Solution } from "@/lib/solutions";
 
@@ -8,8 +9,8 @@ const hash = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.char
 
 export function solutionProducts(s: Solution, max = 3): Product[] {
   const own = s.productSlugs.flatMap((x) => { const p = getProduct(x); return p ? [p] : []; });
-  if (NICHE.has(s.slug)) return own.slice(0, max);
-  const real = getProducts().filter(isRealProduct);
+  if (NICHE.has(s.slug)) return listedLists(own).slice(0, max);
+  const real = getListedProducts().filter(isRealProduct);
   if (!real.length) return own.slice(0, max);
   // One list per category first, so the three cards cover different industries.
   const seen = new Set<string>(); const pool: Product[] = [];
